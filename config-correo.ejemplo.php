@@ -19,8 +19,8 @@ return array(
     'contrasena' => 'ESCRIBIR_AQUI_EN_EL_SERVIDOR',
     'remitente'  => 'info@tupsicologoenmadrid.es',
 
-    // Adónde llegan los mensajes (hoy el WordPress los manda a este Gmail).
-    'para'       => 'tupsicologoenmadrid@gmail.com',
+    // Adónde llegan los mensajes (decidido 2026-11-30: a info@, que ya está asociado a su Gmail).
+    'para'       => 'info@tupsicologoenmadrid.es',
 
     // Texto al azar cualquiera; solo sirve para no guardar las IP tal cual en el límite de envíos.
     'clave_limite' => 'cambiar-por-un-texto-largo-al-azar',
