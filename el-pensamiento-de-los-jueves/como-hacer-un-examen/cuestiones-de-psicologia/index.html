@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><!-- versión de pruebas (GitHub Pages): la versión del traslado se genera con herramientas/jueves.py --traslado -->
+<title>Cómo hacer un examen · El pensamiento de los jueves</title>
+<meta name="description" content="PARA CUALQUIER EXAMEN: Ves al servicio antes del examen… no vaya a ser que …. Y Recuérdate a ti mismo que estás preparado y que lo vas a hacer bien. SI…">
+<link rel="stylesheet" href="../../../fuentes/fuentes.css">
+<link rel="stylesheet" href="../../../comun.css">
+<script>try{var t=localStorage.getItem('symploke-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF; --ink:#10241C; --ink2:#33433C; --brand:#009966; --brandink:#007A50;
+  --line:#DCEBE4; --soft:#EEF8F3; --btntext:#FFFFFF; --field:#F1F4F2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+    --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+  --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0;color:var(--ink)}
+.nav{position:sticky;top:0;z-index:20;height:96px;display:flex;align-items:center;gap:14px;padding:0 clamp(20px,4.5vw,64px) 0 clamp(14px,1.8vw,26px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:14px;font-family:'DM Serif Display',Georgia,serif;font-size:38px;line-height:1;color:var(--brandink);text-decoration:none}
+.links{margin-left:auto;display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--ink2)}
+.links a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 17px/1 'DM Sans',sans-serif;padding:18px 30px;border-radius:999px;border:2px solid var(--brand);text-decoration:none;cursor:pointer;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--btnbg,var(--brand));color:var(--btntext)}
+.btn.ghost{background:transparent;color:var(--brandink);padding:16px 28px}
+.btn.small{font-size:15px;padding:12px 22px}
+footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
+
+/* «El pensamiento de los jueves» (herramientas/jueves.py, 2026-11-30): archivo por años y textos del blog antiguo */
+.pj{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,88px) clamp(20px,4.5vw,64px) clamp(64px,8vw,100px)}
+.pj .k{display:inline-block;margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--brandink);text-decoration:none}
+.pj a.k:hover{text-decoration:underline;text-underline-offset:4px}
+.pj h1{font-size:clamp(38px,3.6vw,52px);line-height:1;letter-spacing:-.5px;margin:0 0 14px}
+.pj .meta{margin:0 0 32px;color:var(--ink2);font-size:15px}
+/* archivo */
+.anios{position:sticky;top:96px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:12px 0;background:var(--bg)}
+.anios a{font-size:14px;font-weight:600;color:var(--brandink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px}
+.anios a:hover{border-color:var(--brand);background:var(--soft)}
+.anios button{font:600 14px/1 'DM Sans',sans-serif;color:var(--btntext);background:var(--btnbg,var(--brand));border:1.5px solid var(--brand);border-radius:999px;padding:8px 14px;cursor:pointer}
+.anios button[aria-pressed="true"]{background:transparent;color:var(--brandink)}
+.lista li.oc{display:none}
+.mas{display:block;margin:14px 0 0;font:600 15px/1 'DM Sans',sans-serif;color:var(--brandink);background:transparent;border:2px solid var(--brand);border-radius:999px;padding:11px 20px;cursor:pointer}
+.mas:hover{background:var(--soft)}
+.anio{scroll-margin-top:170px}
+.anio h2{font-size:clamp(28px,2.6vw,36px);margin:36px 0 6px;display:flex;align-items:baseline;gap:12px}
+.anio h2 small{font:500 14px/1 'DM Sans',sans-serif;color:var(--ink2)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
+.lista time{color:var(--ink2);font-size:14px;padding-top:2px;white-space:nowrap}
+.lista a{color:var(--ink);text-decoration:none}
+.lista a:hover{color:var(--brandink);text-decoration:underline;text-underline-offset:3px}
+.volver{display:inline-block;margin-top:40px;font-weight:600;color:var(--brandink)}
+/* texto */
+.texto{font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:var(--ink)}
+.texto p{margin:0 0 1em}
+.texto h3{font-size:clamp(22px,2vw,27px);margin:1.4em 0 .5em}
+.texto blockquote{margin:1.2em 0;padding:0 0 0 18px;border-left:3px solid var(--hero,#5FE3A8);color:var(--ink2)}
+.texto ul,.texto ol{margin:0 0 1em;padding-left:1.3em}
+.texto a{color:var(--brandink)}
+.sigue{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:48px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.sigue a{display:block;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.35}
+.sigue a span{display:block;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--brandink);margin-bottom:4px}
+.sigue a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.sigue strong{font-weight:500}
+.sigue .sig{text-align:right;grid-column:2}
+@media (max-width:860px){ .anios{top:76px} .anio{scroll-margin-top:150px} }
+@media (max-width:560px){ .sigue{grid-template-columns:1fr} .sigue .sig{grid-column:1;text-align:left} .lista li{grid-template-columns:4.6em 1fr;font-size:16px} }
+@media (max-width:860px){
+  .links{display:none}
+  .brand{font-size:26px;gap:8px}
+  .brand svg{width:48px;height:48px}
+  .nav{height:76px}
+  .nav .btn.small{margin-left:auto;white-space:nowrap;padding:10px 14px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../../test1.html" aria-label="Symploké, inicio">
+    <svg width="64" height="64" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="44" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="86" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="128" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="29.5" y="41.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="44" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="83.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="86" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="125.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="128" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="41.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="41.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="83.5" y="86" width="33" height="28" style="fill:var(--bg)"></rect><rect x="85.4" y="82.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect></g></svg>
+    Symploké
+  </a>
+  <nav class="links" aria-label="Principal"><a href="../../../test1.html#como">Cómo trabajamos</a><a href="../../../terapia.html">Terapias</a><a href="../../../quienes-somos.html">Quiénes somos</a><a href="../../../blog.html">Blog</a></nav>
+  <a class="btn primary small" href="../../../contacto.html"><span>Pedir<span class="nav-largo"> primera</span> cita</span></a>
+</header>
+
+<main class="pj">
+  <a class="k" href="../../">El pensamiento de los jueves</a>
+  <h1>Cómo hacer un examen</h1>
+  <p class="meta"><time datetime="2019-10-26">26 de octubre de 2019</time></p>
+  <div class="texto">
+<p>PARA CUALQUIER EXAMEN:</p>
+<ul>
+<li><strong>Ves al servicio </strong>antes del examen… no vaya a ser que ….</li>
+</ul>
+<p>Y Recuérdate a ti mismo que estás preparado y que lo vas a hacer bien. SI HAS ESTUDIADO, por poco que sea, ASI SERA.</p>
+<p>2) Un examen siempre ha de ser realizado en un <strong>tiempo finito</strong>: Consulta el reloj y controla ese tiempo.</p>
+<p>3) <strong>Manten tu mesa ordenada</strong>: lo que hagas en sucio, debes hacerlo como si fuera en limpio para luego enterarte de lo  que tienes que copiar.</p>
+<p>4) <strong>Escribir siempre con bolígrafo azul o negro</strong>: No usar nunca colores claros y menos Rojo. El rojo es con el que normalmente van a corregir a si que lo mismo si lo utilizas el profesor se pone de mala ….</p>
+<p>5) <strong>Llevar varios bolígrafos</strong> por si uno falla.</p>
+<p>6) <strong>Llevar reloj</strong> para saber en todo momento con cuanto tiempo contamos para el resto del examen</p>
+<p>7) <strong>Lee cada pregunta completamente y despacio</strong>: Por no leer bien una pregunta a veces no entendemos lo qué se nos está pidiendo. Si tienes alguna duda y puedes preguntar házlo, pero después de leer bien la pregunta. Por desgracia, es muy frecuente preguntar algo que ya estaba en el enunciado de la pregunta.</p>
+<p>Incluso, en una hoja aparte, puedes tomarte alguna nota del numero de la preguntar y apuntar algunas ideas que vas a usar luego en esa pregunta para que no se te olviden. OJO A LAS PREGUNTAS DOBLES O TRIPLES, YA QUE AUTOMATICAMENTE SE CONVIERTEN EN 2 O 3 PREGUNTAS.</p>
+<p>8) <strong>Pensar antes de escribir</strong>: Antes de escribir dedica unos momentos a estructurar la respuesta mentalmente. No te tires a escribir porque te lo sepas.Ganarás el tiempo que luego perderías en reordenar las ideas, corregir y tachar.</p>
+<p>9) <strong>En general no es recomendable dejar en blanco una pregunta</strong>, salvo que decididamente no tengas ninguna idea al respecto. Si tiene alguna idea intenta sacarle provecho. Es posible que lo que te preguntan puedas relacionarlo con otro tema.</p>
+<p>10)<strong> Buena letra</strong>: Ten en cuenta que será otra persona la que tendrá que leer tu examen. Debemos esforzarnos por escribir con una letra clara y con un tamaño adecuado.</p>
+<p>11) <strong>Ortografía</strong>: Se debe cuidar mucho la ortografía, las tildes y los signos de puntuación. Un texto sin signos de puntuación o si los tiene mal situados será dificil de entender por el profesor que tenga que corregir el examen.</p>
+<p>12) <strong>Estilo</strong>: Además de escribir con buena letra y cuidar la ortografía es muy importante el estilo del texto:</p>
+<ul>
+<li>Dejar márgenes</li>
+<li>Enumerar claramente cada respuesta</li>
+<li>Dentro de la pregunta es importante destacar las palabras clave del texto con un subrayado, aunque no es recomendable usar varios colores y hacer un examen multicolor.</li>
+<li>Al final de cada pregunta conviene dejar un buen espacio en blanco por si después queremos añadir algo más.</li>
+<li>Si al añadir algo a una pregunta se nos agota el espacio reservado para ella podremos usar otro folio indicando «Sigue en folio N», y en el folio N indicar «Continuación de la pregunta X del folio Y», de forma que quede totalmente claro.</li>
+</ul>
+<p>13)<strong> Piensa en la persona que luego corregirá tu examen</strong>: Como le gustan las cosas, que es lo que ha machacado en clase, etc y haz el examen como a EL LE GUSTA. Es una estrategia que te puede subir la nota medio o un punto.</p>
+<p>14) Si has escrito algo que no acaba de quedar lo suficientemente claro, acláralo todo lo posible para dar a entender lo que realmente quieres decir. <strong>Se te  corregirá por lo que ha puesto en el examen y no por lo que quisiste poner</strong>.</p>
+<p>15) Antes de entregar y si tienes tiempo<strong> repasa las respuestas y complételas si se le ha olvidado algo o hay alguna parte que no está demasiado clara</strong>.</p>
+<p>16) REPASA EL EXAMEN: Debes estar seguro de haber respondido todas las preguntas. OJO a todas. Ya hemos dicho que hay preguntas que son dobles y se nos puede haber olvidado responder a la segunda parte de una misma pregunta. Es decir que nos llevamos la respuesta en el bolsillo y no nos puntua sabiendola.</p>
+<p><strong>SI EL EXAMEN ES DE PROBLEMAS:<br>
+</strong><strong>Los 5 primeros minutos antes del examen procura no hablar con nadie. </strong>Parece que los cinco primeros minutos antes del examen, todo el mundo empieza a preguntarse cosas. Uno pregunta a otro, tal formula o tal o cual definición. Y si por casualidad no te acuerdas, te puede chafar el examen.</p>
+<p>TU SABES LO QUE SABES, y eso no te lo va a quitar nadie, así que no hagas caso de ninguna de esas preguntas en esos 5 minutos.</p>
+<p><strong>Lee atentamente todos los problemas del examen</strong>. Leelos despacio, dandote cuenta de que trata el problema. Descubriéndo qué te piden calcular.</p>
+<p>OJO: Lee cuidadosamente, ya que muchas veces en un problema te piden calcular 2 o 3 cosas, por lo tanto cuando calcules una, vuelvelo a leer para ver si te piden más.</p>
+<p><strong>Empieza siempre por lo más fácil y rápido</strong> para ir ganando confianza, un examen es al menos en un 30% estar bien mentalmente. Hay que ir soltándose, tranquilizándose y cogiendo moral.</p>
+<p><strong>No hagas el examen a toda velocidad.</strong> Hazlo una sola vez a un ritmo razonable y pensando en lo que estás haciendo.</p>
+<p><strong>Mira si los resultados son lógicos</strong>. Si te sale una masa negativa, por ejemplo, ya sabes que algo no va bien.<br>
+<strong>Utiliza todo el material que necesites</strong>. Hay que darse cuenta de que un ejercicio que te puede 10 minutos hacerlo y ocupar varios folios en sucio o en limpio. Nadie va a decir nada ni tiene derecho a hacerlo por utilizar cuantos folios necesites para HACER BIEN UN PROBLEMA.</p>
+<p><strong>SI EL EXAMEN ES DE PREGUNTAS Y TIENES QUE ESCRIBIR BASTANTE:</strong></p>
+<p>Antes de escribir:</p>
+<ul>
+<li>Establece un tiempo para responder a cada pregunta, para revisar y para editar tus respuestas.</li>
+<li>Deja espacio en blanco y continua con la siguiente. Las preguntas que queden incompletas las puedes terminar en el tiempo que destines para revisar el examen.</li>
+<li>Seis preguntas incompletas generalmente recibirán más puntos que tres preguntas completas.</li>
+<li>Pon atención a la manera en que la pregunta está formulada. (<strong>Comparar</strong>, criticar, <strong>dar opinión</strong>, etc. sobre todo en la asignatura de lengua, historia, musica, etc.)</li>
+<li>Las respuestas vendrán inmediatamente para ciertas preguntas, cuando esto ocurra, escribe palabras claves o haz alguna lista que te ayudarán a refrescar tu memoria de manera posterior. De lo contrario estas ideas podrían verse bloqueadas cuando tengas que escribir la respuesta. Esto te ayudará a reducir los nervios y el stress durante el examen.</li>
+<li>Haz un breve bosquejo de cada pregunta anotando las ideas que quieres escribir. Después numéralas para indicar el orden en el que serán utilizadas.</li>
+<li>A los maestros les gusta ver claridad, una respuesta completa, compacta y organizada. En un examen tipo ensayo lo que se busca es que se presente bien lo que sabes: manera clara.</li>
+</ul>
+<p>Desarrollando tu respuesta a cada pregunta:</p>
+<ul>
+<li>Comienza <strong>cada párrafo</strong> con un punto clave. Por ejemplo: ¿Partes de la neurona?</li>
+</ul>
+<p>Tú contestarias: Cuerpo, Dendritas y Axon.</p>
+<p>Y despues desarrollarias cada punto: El cuerpo</p>
+<ul>
+<li>Desarrolla <strong>cada punto</strong> en un párrafo completo.</li>
+<li>Usa letra legible, así como oraciones y párrafos completos.</li>
+<li>Es preferible dar respuestas cualitativas cuando dudes respecto a algo. Es mejor decir: “Hacia finales del siglo XIX” que decir “En 1894” cuando no puedes recordar exactamente el año. En la mayoría de los casos, sólo se requiere el tiempo aproximado; 1894 puede estar incorrecto y será marcado de la misma forma.</li>
+</ul>
+<p>Qué hacer si te sobra tiempo:</p>
+<ul>
+<li>Termina aquellas preguntas que no completaste anteriormente.</li>
+<li>Tómate tiempo para revisar todas las preguntas.</li>
+<li>Corrige la ortografía, palabras y oraciones incompletas.</li>
+</ul>
+  </div>
+  <nav class="sigue" aria-label="Más textos"><a href="../../el-desasosiego-2/cuestiones-de-psicologia/"><span>← Anterior</span><strong>El desasosiego</strong></a><a class="sig" href="../../la-identidad/cuestiones-de-psicologia/"><span>Siguiente →</span><strong>La identidad</strong></a></nav>
+  <a class="volver" href="../../">Ver todos los textos</a>
+</main>
+<footer class="pie">
+  <div class="pie-grid">
+    <div><p class="pie-logo">Symploké</p><p>Psicología en Madrid centro y online.<br>Presencial en Koiné.</p></div>
+    <div><p class="pie-tit">Dónde</p><p>Calle de Martín de Vargas, 5<br>28005 Madrid<br>Metro Embajadores</p><p class="pie-mas"><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20de%20Mart%C3%ADn%20de%20Vargas%205%2C%2028005%20Madrid" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a></p></div>
+    <div><p class="pie-tit">Contacto</p><p><a href="tel:+34696519162">696 519 162</a><br><a href="https://wa.me/34696519162" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:info@tupsicologoenmadrid.es">info@tupsicologoenmadrid.es</a></p><p class="pie-mas">Lunes a sábado, de 8:00 a 22:00</p></div>
+    <nav aria-label="Pie"><p class="pie-tit">La web</p><p><a href="../../../terapia.html">Terapias</a><br><a href="../../../quienes-somos.html">Quiénes somos</a><br><a href="../../../blog.html">Blog</a><br><a href="../../../contacto.html">Pedir primera cita</a><br><a href="../../../privacidad.html">Política de privacidad</a><br><a href="../../../aviso-legal.html">Aviso legal</a></p></nav>
+  </div>
+  <div class="pie-legal"><span>Daniel de la Torre Díaz · Psicólogo general sanitario · Colegiado M-28688</span><span>Centro sanitario autorizado nº CS19975 · © 2013–<span data-anio>2026</span> Symploké</span></div>
+</footer>
+<script>/* año final automático en el pie; la web tupsicologoenmadrid.es es de 2013 */document.querySelectorAll("[data-anio]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+
+<script src="../../../vendor/lenis.min.js"></script>
+<script src="../../../comun.js"></script>
+</body>
+</html>

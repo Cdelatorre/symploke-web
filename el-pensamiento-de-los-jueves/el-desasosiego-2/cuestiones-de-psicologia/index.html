@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><!-- versión de pruebas (GitHub Pages): la versión del traslado se genera con herramientas/jueves.py --traslado -->
+<title>El desasosiego · El pensamiento de los jueves</title>
+<meta name="description" content="En la vida de cualquiera, en la de todos –de esto no se libra ninguno, ni nadie- en algunos momentos, o en muchos, se ha podido hacer presente esto que…">
+<link rel="stylesheet" href="../../../fuentes/fuentes.css">
+<link rel="stylesheet" href="../../../comun.css">
+<script>try{var t=localStorage.getItem('symploke-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF; --ink:#10241C; --ink2:#33433C; --brand:#009966; --brandink:#007A50;
+  --line:#DCEBE4; --soft:#EEF8F3; --btntext:#FFFFFF; --field:#F1F4F2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+    --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+  --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0;color:var(--ink)}
+.nav{position:sticky;top:0;z-index:20;height:96px;display:flex;align-items:center;gap:14px;padding:0 clamp(20px,4.5vw,64px) 0 clamp(14px,1.8vw,26px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:14px;font-family:'DM Serif Display',Georgia,serif;font-size:38px;line-height:1;color:var(--brandink);text-decoration:none}
+.links{margin-left:auto;display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--ink2)}
+.links a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 17px/1 'DM Sans',sans-serif;padding:18px 30px;border-radius:999px;border:2px solid var(--brand);text-decoration:none;cursor:pointer;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--btnbg,var(--brand));color:var(--btntext)}
+.btn.ghost{background:transparent;color:var(--brandink);padding:16px 28px}
+.btn.small{font-size:15px;padding:12px 22px}
+footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
+
+/* «El pensamiento de los jueves» (herramientas/jueves.py, 2026-11-30): archivo por años y textos del blog antiguo */
+.pj{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,88px) clamp(20px,4.5vw,64px) clamp(64px,8vw,100px)}
+.pj .k{display:inline-block;margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--brandink);text-decoration:none}
+.pj a.k:hover{text-decoration:underline;text-underline-offset:4px}
+.pj h1{font-size:clamp(38px,3.6vw,52px);line-height:1;letter-spacing:-.5px;margin:0 0 14px}
+.pj .meta{margin:0 0 32px;color:var(--ink2);font-size:15px}
+/* archivo */
+.anios{position:sticky;top:96px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:12px 0;background:var(--bg)}
+.anios a{font-size:14px;font-weight:600;color:var(--brandink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px}
+.anios a:hover{border-color:var(--brand);background:var(--soft)}
+.anios button{font:600 14px/1 'DM Sans',sans-serif;color:var(--btntext);background:var(--btnbg,var(--brand));border:1.5px solid var(--brand);border-radius:999px;padding:8px 14px;cursor:pointer}
+.anios button[aria-pressed="true"]{background:transparent;color:var(--brandink)}
+.lista li.oc{display:none}
+.mas{display:block;margin:14px 0 0;font:600 15px/1 'DM Sans',sans-serif;color:var(--brandink);background:transparent;border:2px solid var(--brand);border-radius:999px;padding:11px 20px;cursor:pointer}
+.mas:hover{background:var(--soft)}
+.anio{scroll-margin-top:170px}
+.anio h2{font-size:clamp(28px,2.6vw,36px);margin:36px 0 6px;display:flex;align-items:baseline;gap:12px}
+.anio h2 small{font:500 14px/1 'DM Sans',sans-serif;color:var(--ink2)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
+.lista time{color:var(--ink2);font-size:14px;padding-top:2px;white-space:nowrap}
+.lista a{color:var(--ink);text-decoration:none}
+.lista a:hover{color:var(--brandink);text-decoration:underline;text-underline-offset:3px}
+.volver{display:inline-block;margin-top:40px;font-weight:600;color:var(--brandink)}
+/* texto */
+.texto{font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:var(--ink)}
+.texto p{margin:0 0 1em}
+.texto h3{font-size:clamp(22px,2vw,27px);margin:1.4em 0 .5em}
+.texto blockquote{margin:1.2em 0;padding:0 0 0 18px;border-left:3px solid var(--hero,#5FE3A8);color:var(--ink2)}
+.texto ul,.texto ol{margin:0 0 1em;padding-left:1.3em}
+.texto a{color:var(--brandink)}
+.sigue{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:48px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.sigue a{display:block;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.35}
+.sigue a span{display:block;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--brandink);margin-bottom:4px}
+.sigue a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.sigue strong{font-weight:500}
+.sigue .sig{text-align:right;grid-column:2}
+@media (max-width:860px){ .anios{top:76px} .anio{scroll-margin-top:150px} }
+@media (max-width:560px){ .sigue{grid-template-columns:1fr} .sigue .sig{grid-column:1;text-align:left} .lista li{grid-template-columns:4.6em 1fr;font-size:16px} }
+@media (max-width:860px){
+  .links{display:none}
+  .brand{font-size:26px;gap:8px}
+  .brand svg{width:48px;height:48px}
+  .nav{height:76px}
+  .nav .btn.small{margin-left:auto;white-space:nowrap;padding:10px 14px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../../test1.html" aria-label="Symploké, inicio">
+    <svg width="64" height="64" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="44" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="86" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="128" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="29.5" y="41.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="44" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="83.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="86" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="125.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="128" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="41.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="41.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="83.5" y="86" width="33" height="28" style="fill:var(--bg)"></rect><rect x="85.4" y="82.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect></g></svg>
+    Symploké
+  </a>
+  <nav class="links" aria-label="Principal"><a href="../../../test1.html#como">Cómo trabajamos</a><a href="../../../terapia.html">Terapias</a><a href="../../../quienes-somos.html">Quiénes somos</a><a href="../../../blog.html">Blog</a></nav>
+  <a class="btn primary small" href="../../../contacto.html"><span>Pedir<span class="nav-largo"> primera</span> cita</span></a>
+</header>
+
+<main class="pj">
+  <a class="k" href="../../">El pensamiento de los jueves</a>
+  <h1>El desasosiego</h1>
+  <p class="meta"><time datetime="2019-10-25">25 de octubre de 2019</time></p>
+  <div class="texto">
+<p>En la vida de cualquiera, en la de todos –de esto no se libra ninguno, ni nadie- en algunos momentos, o en muchos, se ha podido hacer presente esto que familiarmente llamamos desasosiego.</p>
+<p>Estar desasosegado, siempre lleva consigo la presencia real o mental de aquello que nos desasosiega, sea esto lo que fuere; cualquier cosa puede procurarnos este malestar.</p>
+<p>Este sentimiento, de desazón más o menos intenso, se nos hace presente no sin un por qué…  cada cual sabe “lo suyo”, y exclusivamente con una finalidad: crear la necesidad de que desaparezca aquello que de un modo u otro nos inquieta.</p>
+<p>El desasosiego –a tenor de los manuales-, suele identificarse con estados de agitación, de inquietud o de zozobra del ánimo.  El ánimo…  eso que emana del  alma y que en los albores del tercer milenio… ya casi ha sido olvidada.  Hoy parece no interesar más que su doble, el cuerpo, relegándola a algún lugar en el que pronto “será historia”. Ya ni los psicólogos se atreven a nombrar lo que es objeto de su estudio, incluso los teólogos la esquivan para no ser tildados de dualistas o por la simple fatiga que han dejado siglos de controversias.   Y sin embargo… ¿qué es lo que se serena… y qué lo que se  desasosiega?</p>
+<p>Bastantes expertos –los he oído y leído- también pasan por alto el ánimo, e identifican, sin serlo, el desasosiego con la angustia, angustia que por otro lado los textos especializados, creo que con pérfida intención, la hacen aparecer como síntoma en la mayoría de los estados mentales contrariados, también a la ansiedad, su hermana pequeña, dando juego así a las farmacéuticas, que vienen a hacer “su agosto” a base de sustancias tranquilizadoras… del ánimo.</p>
+<p>La desazón, la pesadumbre, la congoja, la inquietud, la preocupación y otros asuntos sentimentales que conciernen al terreno de lo anímico, como el sosiego y su contrario, son estados que sobrevienen a todos, y nos ocurren a unos y otros,  casi cada día, cuando no a cada momento.</p>
+<p>La simple relación interpersonal,  ya tiende a producir desasosiego, porque lo queramos o no, en toda relación, siempre se pone en cuestión uno mismo y eso siempre es inquietante.</p>
+<p>Por no se sabe muy bien que suceder, estos estados se han ido convirtiendo en molestias a las que deseamos renunciar, y que al ser “consultadas” con frecuencia, han derivado en trastornos, sin serlo muchas veces, simplemente, porque la psicopatología, siempre que puede, procura aumentar su expositor y adquirir mayores cuotas en el mercado de la enfermedad.  Se me ocurre que, quizá la OMS, pueda ser cómplice de este asunto, cuando de manera imprudente, define la salud -todos lo sabemos- como el bienestar físico, psíquico y social…  sin reparar en lo imposible de su alcance, y de tal manera que como consecuencia de lo que define, nos ha convertido a todos…  en enfermos.</p>
+<p>Deseamos vivir en sosiego, y sin embargo la vida se va escribiendo para que la vivamos de forma muy contraria… no sin sobresaltos, cual sería lo deseable, sino “sobre-abismos” derivados de la incertidumbre que traslada su inquietud a los terrenos del desasosiego&#8230;  Serán  paradojas de la existencia.</p>
+<p>Antes, no hace tanto,  las creencias religiosas intimas y personales (cada cual las suyas –no faltaba más-)  daban cuenta y asilo a un mismo tiempo, a quienes les acaecían estos sentimientos que le hacían zozobrar, al tiempo que  “el médico de cabecera”,  atendía a nuestras cuitas y calmaba con simplicidad, aunque de momento, el desasosiego del que éramos presa con un “eso son los nervios”…  sentencia que tenía significado equivalente a  “no tener nada… ”.</p>
+<p>Luego, como el desasosiego y la desazón tendían a persistir, uno se inclinaba por ir al  “médico de los nervios”, que atendía este mal-estar,  ahora, ya sí, como enfermedad (de algo hay que vivir), y prescribía, según los momentos de la historia, desde aguas termales y cambios de aires, hasta las benzodiacepinas más ilustres, pasando naturalmente por distintas sustancias herbáceas  y  el agua de azahar.</p>
+<p>Después aparecimos  los psicólogos, que  hemos buscado el ejercicio de esto nuestro, en una  profesión que nos parecía laica, e incluso provista de cierta dosis de anti-clerecía, y hete aquí que, muchísimas veces, acabamos convertidos en indulgentes confesores,  porque   buena parte de las consultas,  las componen los problemas cotidianos en los que se manifiesta  la mala conciencia y el desasosiego consiguiente,  este último etiquetado de  ansiedad, aunque realmente se trate de un malestar íntimo, y no otra cosa.</p>
+<p>El desasosiego, no tendría por qué ser un trastorno, y sin embargo va  adquiriendo carácter de tal.  Siéndolo… procura pingües beneficios a unos y a otros.</p>
+<p>Muchos sentimientos personales de este corte, aunque comparecen en la clínica bajo la apariencia de angustia, miedo y desazón, no son sino moderadas indigestiones mentales, las más de las veces producidas por el peso de la cosmética moral del momento.</p>
+<p>Otras veces, en todos se ha hecho presente lo que digo, nos produce este sentimiento,  el hecho de valorar lo que uno hizo, comparándolo con lo que «debió hacer» y la no coincidencia revierte en padecer desasosiego. Ocurre así porque una parte de mí se constituye en ser así como hice, lo que viene a significar que valgo ante mí mismo y ante los demás según lo hecho… ¿cómo no sentir inquietud al ser juzgados por uno mismo y por los próximos?</p>
+<p>En ocasiones,  el desasosiego, no es otra cosa que pequeñas  dispepsias consecuencia de un empacho de eticidad, que antes se resolvían con una confesión rutinaria, y que se han convertido,  no sabemos muy bien por qué,  en objeto de búsqueda de tratamiento y consejo facilitado por un especialista dispuesto, eso sí, a aceptar como “enfermos” a simples penitentes ávidos de excusa. Y es que en muchas más ocasiones de las que pensamos, y sin saberlo del todo,  las gentes acuden a consulta buscando absolución antes que cura.</p>
+<p>Vienen a que se les trate, sin duda, pero sobre todo a que se les exima de aquello que ahora inquieta su alma. Y para este fin, ya estaba la confesión sacramental, como antes he referido. Porque en su seno, uno examinaba la conciencia, proponía la enmienda, contaba… lo que podía, se le administraba una hostia (con perdón) y quedaba así  liberado de la mórbida carga con una agridulce penitencia. Es decir, que pasada su pequeña contrición, el afligido se podía marchar ya sosegado, exento  de responsabilidad y dispuesto a seguir confesando la misma falta cuantas veces la tentación le persiguiera.</p>
+<p>La clínica, por contra, no alcanza esta sublime perfección, aunque lo intente con porfía, y así en las consultas, estos consumidores, a veces crónicos, de comprensión y consejo, también encuentran fácil disculpa, dado que pueden atribuir sus males a algún defecto de aprendizaje, un trauma de sabe Dios cuando,  o a cualquier hipótesis disfuncional de algún alojamiento nervioso.  Además, nuestras  palabras van a intentar animarles sin censura,  y a hacerles ver que los sufrimientos son universales, que la inquietud es producto del estrés social y que cualquiera tiene malos días. Para penitencia disponemos de ejercicios de autoayuda y, si es necesario, de alguna que otra píldora.</p>
+<p>A la vista de las circunstancias, lo más sensato sería  renunciar al poder que la sociedad ha confiado a los especialistas y devolver a los confesores la dirección de conciencia que…  a la chita callando…  les vamos usurpando… y que tanto consuelo y sosiego han procurado.</p>
+<p>Ahora, con permiso, voy a retirarme con Fray Luis, si es que consigo encontrar los parajes en los que pudo tener lugar esa “descansada vida…” que en clave de “oda” nos regaló hace ya… bastante.</p>
+  </div>
+  <nav class="sigue" aria-label="Más textos"><a href="../../la-estulticia/cosas-de-psicologia/"><span>← Anterior</span><strong>La estulticia</strong></a><a class="sig" href="../../como-hacer-un-examen/cuestiones-de-psicologia/"><span>Siguiente →</span><strong>Cómo hacer un examen</strong></a></nav>
+  <a class="volver" href="../../">Ver todos los textos</a>
+</main>
+<footer class="pie">
+  <div class="pie-grid">
+    <div><p class="pie-logo">Symploké</p><p>Psicología en Madrid centro y online.<br>Presencial en Koiné.</p></div>
+    <div><p class="pie-tit">Dónde</p><p>Calle de Martín de Vargas, 5<br>28005 Madrid<br>Metro Embajadores</p><p class="pie-mas"><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20de%20Mart%C3%ADn%20de%20Vargas%205%2C%2028005%20Madrid" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a></p></div>
+    <div><p class="pie-tit">Contacto</p><p><a href="tel:+34696519162">696 519 162</a><br><a href="https://wa.me/34696519162" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:info@tupsicologoenmadrid.es">info@tupsicologoenmadrid.es</a></p><p class="pie-mas">Lunes a sábado, de 8:00 a 22:00</p></div>
+    <nav aria-label="Pie"><p class="pie-tit">La web</p><p><a href="../../../terapia.html">Terapias</a><br><a href="../../../quienes-somos.html">Quiénes somos</a><br><a href="../../../blog.html">Blog</a><br><a href="../../../contacto.html">Pedir primera cita</a><br><a href="../../../privacidad.html">Política de privacidad</a><br><a href="../../../aviso-legal.html">Aviso legal</a></p></nav>
+  </div>
+  <div class="pie-legal"><span>Daniel de la Torre Díaz · Psicólogo general sanitario · Colegiado M-28688</span><span>Centro sanitario autorizado nº CS19975 · © 2013–<span data-anio>2026</span> Symploké</span></div>
+</footer>
+<script>/* año final automático en el pie; la web tupsicologoenmadrid.es es de 2013 */document.querySelectorAll("[data-anio]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+
+<script src="../../../vendor/lenis.min.js"></script>
+<script src="../../../comun.js"></script>
+</body>
+</html>

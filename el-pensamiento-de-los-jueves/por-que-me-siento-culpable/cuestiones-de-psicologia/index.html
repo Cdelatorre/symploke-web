@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><!-- versión de pruebas (GitHub Pages): la versión del traslado se genera con herramientas/jueves.py --traslado -->
+<title>¿Por qué me siento culpable? · El pensamiento de los jueves</title>
+<meta name="description" content="¿Por qué me siento culpable? En términos generales, podemos decir que en cualquier persona se plantea cuando decide entre el hacer lo que debe , y, el…">
+<link rel="stylesheet" href="../../../fuentes/fuentes.css">
+<link rel="stylesheet" href="../../../comun.css">
+<script>try{var t=localStorage.getItem('symploke-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF; --ink:#10241C; --ink2:#33433C; --brand:#009966; --brandink:#007A50;
+  --line:#DCEBE4; --soft:#EEF8F3; --btntext:#FFFFFF; --field:#F1F4F2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+    --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+  --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0;color:var(--ink)}
+.nav{position:sticky;top:0;z-index:20;height:96px;display:flex;align-items:center;gap:14px;padding:0 clamp(20px,4.5vw,64px) 0 clamp(14px,1.8vw,26px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:14px;font-family:'DM Serif Display',Georgia,serif;font-size:38px;line-height:1;color:var(--brandink);text-decoration:none}
+.links{margin-left:auto;display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--ink2)}
+.links a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 17px/1 'DM Sans',sans-serif;padding:18px 30px;border-radius:999px;border:2px solid var(--brand);text-decoration:none;cursor:pointer;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--btnbg,var(--brand));color:var(--btntext)}
+.btn.ghost{background:transparent;color:var(--brandink);padding:16px 28px}
+.btn.small{font-size:15px;padding:12px 22px}
+footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
+
+/* «El pensamiento de los jueves» (herramientas/jueves.py, 2026-11-30): archivo por años y textos del blog antiguo */
+.pj{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,88px) clamp(20px,4.5vw,64px) clamp(64px,8vw,100px)}
+.pj .k{display:inline-block;margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--brandink);text-decoration:none}
+.pj a.k:hover{text-decoration:underline;text-underline-offset:4px}
+.pj h1{font-size:clamp(38px,3.6vw,52px);line-height:1;letter-spacing:-.5px;margin:0 0 14px}
+.pj .meta{margin:0 0 32px;color:var(--ink2);font-size:15px}
+/* archivo */
+.anios{position:sticky;top:96px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:12px 0;background:var(--bg)}
+.anios a{font-size:14px;font-weight:600;color:var(--brandink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px}
+.anios a:hover{border-color:var(--brand);background:var(--soft)}
+.anios button{font:600 14px/1 'DM Sans',sans-serif;color:var(--btntext);background:var(--btnbg,var(--brand));border:1.5px solid var(--brand);border-radius:999px;padding:8px 14px;cursor:pointer}
+.anios button[aria-pressed="true"]{background:transparent;color:var(--brandink)}
+.lista li.oc{display:none}
+.mas{display:block;margin:14px 0 0;font:600 15px/1 'DM Sans',sans-serif;color:var(--brandink);background:transparent;border:2px solid var(--brand);border-radius:999px;padding:11px 20px;cursor:pointer}
+.mas:hover{background:var(--soft)}
+.anio{scroll-margin-top:170px}
+.anio h2{font-size:clamp(28px,2.6vw,36px);margin:36px 0 6px;display:flex;align-items:baseline;gap:12px}
+.anio h2 small{font:500 14px/1 'DM Sans',sans-serif;color:var(--ink2)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
+.lista time{color:var(--ink2);font-size:14px;padding-top:2px;white-space:nowrap}
+.lista a{color:var(--ink);text-decoration:none}
+.lista a:hover{color:var(--brandink);text-decoration:underline;text-underline-offset:3px}
+.volver{display:inline-block;margin-top:40px;font-weight:600;color:var(--brandink)}
+/* texto */
+.texto{font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:var(--ink)}
+.texto p{margin:0 0 1em}
+.texto h3{font-size:clamp(22px,2vw,27px);margin:1.4em 0 .5em}
+.texto blockquote{margin:1.2em 0;padding:0 0 0 18px;border-left:3px solid var(--hero,#5FE3A8);color:var(--ink2)}
+.texto ul,.texto ol{margin:0 0 1em;padding-left:1.3em}
+.texto a{color:var(--brandink)}
+.sigue{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:48px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.sigue a{display:block;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.35}
+.sigue a span{display:block;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--brandink);margin-bottom:4px}
+.sigue a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.sigue strong{font-weight:500}
+.sigue .sig{text-align:right;grid-column:2}
+@media (max-width:860px){ .anios{top:76px} .anio{scroll-margin-top:150px} }
+@media (max-width:560px){ .sigue{grid-template-columns:1fr} .sigue .sig{grid-column:1;text-align:left} .lista li{grid-template-columns:4.6em 1fr;font-size:16px} }
+@media (max-width:860px){
+  .links{display:none}
+  .brand{font-size:26px;gap:8px}
+  .brand svg{width:48px;height:48px}
+  .nav{height:76px}
+  .nav .btn.small{margin-left:auto;white-space:nowrap;padding:10px 14px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../../test1.html" aria-label="Symploké, inicio">
+    <svg width="64" height="64" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="44" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="86" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="128" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="29.5" y="41.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="44" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="83.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="86" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="125.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="128" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="41.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="41.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="83.5" y="86" width="33" height="28" style="fill:var(--bg)"></rect><rect x="85.4" y="82.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect></g></svg>
+    Symploké
+  </a>
+  <nav class="links" aria-label="Principal"><a href="../../../test1.html#como">Cómo trabajamos</a><a href="../../../terapia.html">Terapias</a><a href="../../../quienes-somos.html">Quiénes somos</a><a href="../../../blog.html">Blog</a></nav>
+  <a class="btn primary small" href="../../../contacto.html"><span>Pedir<span class="nav-largo"> primera</span> cita</span></a>
+</header>
+
+<main class="pj">
+  <a class="k" href="../../">El pensamiento de los jueves</a>
+  <h1>¿Por qué me siento culpable?</h1>
+  <p class="meta"><time datetime="2018-10-27">27 de octubre de 2018</time></p>
+  <div class="texto">
+<p>¿Por qué me siento culpable? En términos generales, podemos decir que en cualquier persona se plantea cuando decide entre <em>el hacer lo que debe</em>, y, <em>el hacer lo que no debe.</em> Esto es: en muchas ocasiones, cualquiera de nosotros tiene que decidir, y decidimos conforme al lugar o contexto en el que estamos, y que tiene unas normas morales, legales, o simplemente que proceden de la costumbre. Estamos en una realidad concreta (con sus patrones académicos, familiares, de relaciones con los demás, de imposiciones legales, etc.) y solo podemos decidir en ella.</p>
+<p>Si decidimos en contra de lo que esa realidad nos impone, nos sentimos culpables, porque estamos haciendo algo en contra de ella.</p>
+<p>Dicho esto, se puede definir <strong>la culpa</strong> como una especie de ansiedad constante que la persona experimenta como consecuencia de una acción “mal hecha” en el entorno en el que se desenvuelve.</p>
+<p><strong>¿Qué implica la culpa ante los demás?<br>
+</strong>Podemos decir, que una acción no considerada correcta por los demás, es interpretada precisamente así: por el valor positivo o negativo que los demás, como he dicho antes le dan a mi manera de hacer. Los demás juzgan, la opinión pública, todos lo sabemos, también lo hace, incluso antes de que la justicia, por ejemplo, llegue a conclusiones o emita un veredicto final.</p>
+<p>En el hacer cotidiano, suele ser el entorno, esto es, la familia, los amigos o compañeros los que califican mi acción como buena, mala o indiferente. Cuando es calificada como una acción que va en contra del grupo o que egoístamente favorece solo a quien la lleva a cabo, se califica como una mala acción, y el hacérselo ver a quien la cometió le convierte en culpable.</p>
+<p>Los juicios de valor de los demás, (familia, mis educadores, colegas, mis compañeros…), conllevan un resultado hacia quien hizo lo que no estaba permitido hacer, y consecuentemente una conducta de rechazo social hacia su autor.</p>
+<p><strong>¿Cómo se vive la culpa?<br>
+</strong>La experiencia personal de la culpa, es decir, a como una persona vivencia la culpa se da en la propia conciencia de uno mismo. Uno tiene como una mala conciencia por haber hecho que los demás han considerado como “malo” y que produce en quien se siente culpable una sensación de tristeza, ansiedad o angustia, todo ello en entremezclado. Hay en el culpable como un ánimo semi-ausente, un peso que se ha echado uno encima muchas veces imposible de deshacerse de él sin ayuda y esto viene a ocurrir así, porque la causa de la culpa no solo <strong><em>está siempre presente</em></strong>, sino que es imposible desligarla de nuestra propia conciencia.</p>
+<p><strong>Sintomatología de la culpa<br>
+</strong>En la culpa, de no tratarse, se percibe que no se resuelve, que no avanza que es como un mal pensamiento que nos acompaña de manera interrumpida.</p>
+<p>Esto es muestra de la profunda modificación que la totalidad de la persona experimenta en la vivencia de culpa. Incluso, el acontecer corporal: el sueño, el apetito sexual, el apetito general, etc., se alteran a merced de la preocupación que la culpa entraña.</p>
+<p>Tras la experiencia de la culpa, el sujeto adquiere conciencia de la importancia de su acción y de sus consecuencias. Consecuencias para sí mismo, y para los demás.</p>
+<p>En resumidas cuentas, la culpa, o el sentimiento de culpa, debe ser considerado <strong>como un error</strong> en nuestra forma de actuar sobre la realidad. Realidad que está compuesta por los otros. Esto implica, en primer lugar, saber que somos capaces de <em>errar ante la realidad</em>,  y por lo tanto, es necesario prestar mayor atención y reflexión sobre esa realidad en la que me desenvuelvo, para <em>evitar errores </em>en mi actuación sobre ella. Además, y en segundo lugar, intentar la inmediata corrección de esa mi realidad mediante un nuevo modo de hacer, que por mi error anterior (que por mi culpa) fue modificada</p>
+<p><strong>Tratamiento de la culpa</strong></p>
+<ol>
+<li>En un primer momento, hay que atender a la preocupación por lo hecho. Dar dimensión y relativizar lo que para quien consulta supone el hecho o hechos culpables.</li>
+</ol>
+<ol>
+<li>En segundo lugar, hay que abordar la preocupación por mantener en secreto lo hecho. El culpable mantiene siempre silencio sobre su acto y conviene trabajar la importancia que supone dar visibilidad a las razones que le llevaron a su acción.</li>
+</ol>
+<ol>
+<li>En tercer lugar, debemos trabajar la necesidad de dejar de ser culpable. Dejar de serlo, es la única vía de liberación para quien se siente perseguido por lo que hizo.</li>
+</ol>
+<ol>
+<li>Dejar de ser culpable, exige, necesariamente, la confesión <em>mí culpa</em>. No hay otro camino para la calma de ese peso que uno siente encima que su verbalización ante quien se cometió el hecho que nos hace sentir culpables. Es una condición absolutamente necesaria para su reparación.</li>
+</ol>
+<ol>
+<li>Pero, además de <strong><em>ex-culparse</em></strong>, es necesaria una reparación. Esto es, requiere dejar de hacer lo que se ha hecho, podríamos decir que se requiere un nuevo hacer distinto y no culpable. O lo que es lo mismo, el intentar instalar en el paciente un <strong><em>nuevo hacer</em></strong>, que repare la culpa que le angustia y le perturba. No hay solo que arrepentirse de lo hecho, sino, simple y llanamente hacer de modo que, a partir de ahora. </li>
+</ol>
+<p>Estas son algunos consejos prácticos para aliviar la culpa. Naturalmente no sustituyen a una psicoterapia, pero desde Psicólogos Madrid Centro, deseamos que puedan ayudarte.</p>
+  </div>
+  <nav class="sigue" aria-label="Más textos"><a href="../../la-psicoterapia-es-un-trabajo-entre-dos/cuestiones-de-psicologia/"><span>← Anterior</span><strong>La psicoterapia es un trabajo entre dos</strong></a><a class="sig" href="../../el-paciente-con-depresion/cuestiones-de-psicologia/"><span>Siguiente →</span><strong>El paciente con depresión</strong></a></nav>
+  <a class="volver" href="../../">Ver todos los textos</a>
+</main>
+<footer class="pie">
+  <div class="pie-grid">
+    <div><p class="pie-logo">Symploké</p><p>Psicología en Madrid centro y online.<br>Presencial en Koiné.</p></div>
+    <div><p class="pie-tit">Dónde</p><p>Calle de Martín de Vargas, 5<br>28005 Madrid<br>Metro Embajadores</p><p class="pie-mas"><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20de%20Mart%C3%ADn%20de%20Vargas%205%2C%2028005%20Madrid" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a></p></div>
+    <div><p class="pie-tit">Contacto</p><p><a href="tel:+34696519162">696 519 162</a><br><a href="https://wa.me/34696519162" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:info@tupsicologoenmadrid.es">info@tupsicologoenmadrid.es</a></p><p class="pie-mas">Lunes a sábado, de 8:00 a 22:00</p></div>
+    <nav aria-label="Pie"><p class="pie-tit">La web</p><p><a href="../../../terapia.html">Terapias</a><br><a href="../../../quienes-somos.html">Quiénes somos</a><br><a href="../../../blog.html">Blog</a><br><a href="../../../contacto.html">Pedir primera cita</a><br><a href="../../../privacidad.html">Política de privacidad</a><br><a href="../../../aviso-legal.html">Aviso legal</a></p></nav>
+  </div>
+  <div class="pie-legal"><span>Daniel de la Torre Díaz · Psicólogo general sanitario · Colegiado M-28688</span><span>Centro sanitario autorizado nº CS19975 · © 2013–<span data-anio>2026</span> Symploké</span></div>
+</footer>
+<script>/* año final automático en el pie; la web tupsicologoenmadrid.es es de 2013 */document.querySelectorAll("[data-anio]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+
+<script src="../../../vendor/lenis.min.js"></script>
+<script src="../../../comun.js"></script>
+</body>
+</html>

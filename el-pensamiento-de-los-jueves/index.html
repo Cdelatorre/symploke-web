@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><!-- versión de pruebas (GitHub Pages): la versión del traslado se genera con herramientas/jueves.py --traslado -->
+<title>El pensamiento de los jueves · Symploké</title>
+<meta name="description" content="Archivo del blog «El pensamiento de los jueves» (2014–2023): 455 textos ordenados por fecha.">
+<link rel="stylesheet" href="../fuentes/fuentes.css">
+<link rel="stylesheet" href="../comun.css">
+<script>try{var t=localStorage.getItem('symploke-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF; --ink:#10241C; --ink2:#33433C; --brand:#009966; --brandink:#007A50;
+  --line:#DCEBE4; --soft:#EEF8F3; --btntext:#FFFFFF; --field:#F1F4F2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+    --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+  --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0;color:var(--ink)}
+.nav{position:sticky;top:0;z-index:20;height:96px;display:flex;align-items:center;gap:14px;padding:0 clamp(20px,4.5vw,64px) 0 clamp(14px,1.8vw,26px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:14px;font-family:'DM Serif Display',Georgia,serif;font-size:38px;line-height:1;color:var(--brandink);text-decoration:none}
+.links{margin-left:auto;display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--ink2)}
+.links a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 17px/1 'DM Sans',sans-serif;padding:18px 30px;border-radius:999px;border:2px solid var(--brand);text-decoration:none;cursor:pointer;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--btnbg,var(--brand));color:var(--btntext)}
+.btn.ghost{background:transparent;color:var(--brandink);padding:16px 28px}
+.btn.small{font-size:15px;padding:12px 22px}
+footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
+
+/* «El pensamiento de los jueves» (herramientas/jueves.py, 2026-11-30): archivo por años y textos del blog antiguo */
+.pj{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,88px) clamp(20px,4.5vw,64px) clamp(64px,8vw,100px)}
+.pj .k{display:inline-block;margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--brandink);text-decoration:none}
+.pj a.k:hover{text-decoration:underline;text-underline-offset:4px}
+.pj h1{font-size:clamp(38px,3.6vw,52px);line-height:1;letter-spacing:-.5px;margin:0 0 14px}
+.pj .meta{margin:0 0 32px;color:var(--ink2);font-size:15px}
+/* archivo */
+.anios{position:sticky;top:96px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:12px 0;background:var(--bg)}
+.anios a{font-size:14px;font-weight:600;color:var(--brandink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px}
+.anios a:hover{border-color:var(--brand);background:var(--soft)}
+.anios button{font:600 14px/1 'DM Sans',sans-serif;color:var(--btntext);background:var(--btnbg,var(--brand));border:1.5px solid var(--brand);border-radius:999px;padding:8px 14px;cursor:pointer}
+.anios button[aria-pressed="true"]{background:transparent;color:var(--brandink)}
+.lista li.oc{display:none}
+.mas{display:block;margin:14px 0 0;font:600 15px/1 'DM Sans',sans-serif;color:var(--brandink);background:transparent;border:2px solid var(--brand);border-radius:999px;padding:11px 20px;cursor:pointer}
+.mas:hover{background:var(--soft)}
+.anio{scroll-margin-top:170px}
+.anio h2{font-size:clamp(28px,2.6vw,36px);margin:36px 0 6px;display:flex;align-items:baseline;gap:12px}
+.anio h2 small{font:500 14px/1 'DM Sans',sans-serif;color:var(--ink2)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
+.lista time{color:var(--ink2);font-size:14px;padding-top:2px;white-space:nowrap}
+.lista a{color:var(--ink);text-decoration:none}
+.lista a:hover{color:var(--brandink);text-decoration:underline;text-underline-offset:3px}
+.volver{display:inline-block;margin-top:40px;font-weight:600;color:var(--brandink)}
+/* texto */
+.texto{font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:var(--ink)}
+.texto p{margin:0 0 1em}
+.texto h3{font-size:clamp(22px,2vw,27px);margin:1.4em 0 .5em}
+.texto blockquote{margin:1.2em 0;padding:0 0 0 18px;border-left:3px solid var(--hero,#5FE3A8);color:var(--ink2)}
+.texto ul,.texto ol{margin:0 0 1em;padding-left:1.3em}
+.texto a{color:var(--brandink)}
+.sigue{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:48px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.sigue a{display:block;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.35}
+.sigue a span{display:block;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--brandink);margin-bottom:4px}
+.sigue a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.sigue strong{font-weight:500}
+.sigue .sig{text-align:right;grid-column:2}
+@media (max-width:860px){ .anios{top:76px} .anio{scroll-margin-top:150px} }
+@media (max-width:560px){ .sigue{grid-template-columns:1fr} .sigue .sig{grid-column:1;text-align:left} .lista li{grid-template-columns:4.6em 1fr;font-size:16px} }
+@media (max-width:860px){
+  .links{display:none}
+  .brand{font-size:26px;gap:8px}
+  .brand svg{width:48px;height:48px}
+  .nav{height:76px}
+  .nav .btn.small{margin-left:auto;white-space:nowrap;padding:10px 14px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../test1.html" aria-label="Symploké, inicio">
+    <svg width="64" height="64" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="44" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="86" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="128" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="29.5" y="41.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="44" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="83.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="86" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="125.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="128" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="41.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="41.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="83.5" y="86" width="33" height="28" style="fill:var(--bg)"></rect><rect x="85.4" y="82.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect></g></svg>
+    Symploké
+  </a>
+  <nav class="links" aria-label="Principal"><a href="../test1.html#como">Cómo trabajamos</a><a href="../terapia.html">Terapias</a><a href="../quienes-somos.html">Quiénes somos</a><a href="../blog.html">Blog</a></nav>
+  <a class="btn primary small" href="../contacto.html"><span>Pedir<span class="nav-largo"> primera</span> cita</span></a>
+</header>
+
+<main class="pj">
+  <h1>El pensamiento de los jueves</h1>
+  <p class="meta">455 textos · 2014–2023</p>
+  <nav class="anios" aria-label="Ir a un año"><a href="#a2014">2014</a><a href="#a2015">2015</a><a href="#a2016">2016</a><a href="#a2017">2017</a><a href="#a2018">2018</a><a href="#a2019">2019</a><a href="#a2020">2020</a><a href="#a2021">2021</a><a href="#a2022">2022</a><a href="#a2023">2023</a><button type="button" id="todos" aria-pressed="false">Ver todos</button></nav>
+  <section class="anio" id="a2014" aria-labelledby="h2014"><h2 id="h2014">2014 <small>11 textos</small></h2><ul class="lista">
+    <li><time datetime="2014-10-14">14 oct.</time><a href="reflexion-de-prueba/reflexiones-personales/">El otro</a></li>
+    <li><time datetime="2014-10-25">25 oct.</time><a href="el-tiempo/sin-categoria/">El tiempo</a></li>
+    <li><time datetime="2014-10-25">25 oct.</time><a href="psicologos/sin-categoria/">Psicólogos</a></li>
+    <li><time datetime="2014-10-29">29 oct.</time><a href="la-psicopatologia/sin-categoria/">La psicopatología</a></li>
+    <li><time datetime="2014-11-06">6 nov.</time><a href="usted-perdone/sin-categoria/">Usted perdone</a></li>
+    <li><time datetime="2014-11-12">12 nov.</time><a href="la-intuicion/sin-categoria/">La Intuición</a></li>
+    <li><time datetime="2014-11-19">19 nov.</time><a href="aires/sin-categoria/">Aires…</a></li>
+    <li><time datetime="2014-11-26">26 nov.</time><a href="symploke/sin-categoria/">Symploké</a></li>
+    <li><time datetime="2014-11-30">30 nov.</time><a href="la-intimidad/sin-categoria/">La vida mental – La intimidad</a></li>
+    <li><time datetime="2014-12-10">10 dic.</time><a href="la-normalidad/sin-categoria/">La normalidad</a></li>
+    <li><time datetime="2014-12-20">20 dic.</time><a href="estres-laboral/sin-categoria/">Estrés laboral</a></li>
+  </ul><button type="button" class="mas">Cargar más</button></section>
+  <section class="anio" id="a2015" aria-labelledby="h2015"><h2 id="h2015">2015 <small>52 textos</small></h2><ul class="lista">
+    <li><time datetime="2015-01-15">15 ene.</time><a href="para-toda-la-vida/sin-categoria/">Para toda la vida</a></li>
+    <li><time datetime="2015-01-22">22 ene.</time><a href="en-psicologia/sin-categoria/">En Psicología</a></li>
+    <li><time datetime="2015-01-28">28 ene.</time><a href="sexo/sin-categoria/">Sexo</a></li>
+    <li><time datetime="2015-02-05">5 feb.</time><a href="como-estas/sin-categoria/">¿Cómo estás?</a></li>
+    <li><time datetime="2015-02-11">11 feb.</time><a href="la-psicoterapia/sin-categoria/">La psicoterapia</a></li>
+    <li><time datetime="2015-02-18">18 feb.</time><a href="pensar-los-pensamientos/sin-categoria/">Pensar los pensamientos</a></li>
+    <li><time datetime="2015-02-26">26 feb.</time><a href="un-mundo/sin-categoria/">Un mundo</a></li>
+    <li><time datetime="2015-03-05">5 mar.</time><a href="nacer/sin-categoria/">Nacer</a></li>
+    <li><time datetime="2015-03-11">11 mar.</time><a href="el-tratamiento-psicologico/sin-categoria/">El tratamiento psicológico</a></li>
+    <li><time datetime="2015-03-25">25 mar.</time><a href="culpa-y-verguenza/sin-categoria/">Culpa y vergüenza</a></li>
+    <li><time datetime="2015-04-09">9 abr.</time><a href="conocerse/sin-categoria/">Conocerse</a></li>
+    <li><time datetime="2015-04-15">15 abr.</time><a href="en-psicologia-2/sin-categoria/">En Psicoterapia</a></li>
+    <li><time datetime="2015-04-22">22 abr.</time><a href="la-indecision/sin-categoria/">La Indecisión</a></li>
+    <li><time datetime="2015-04-29">29 abr.</time><a href="los-listos/sin-categoria/">Los «listos»</a></li>
+    <li><time datetime="2015-05-07">7 may.</time><a href="sufrir/sin-categoria/">Sufrir</a></li>
+    <li><time datetime="2015-05-14">14 may.</time><a href="sin-palabras/sin-categoria/">Sin Palabras</a></li>
+    <li><time datetime="2015-05-21">21 may.</time><a href="la-venganza/sin-categoria/">La venganza</a></li>
+    <li><time datetime="2015-05-30">30 may.</time><a href="la-vida/sin-categoria/">La vida</a></li>
+    <li><time datetime="2015-05-31">31 may.</time><a href="la-ansiedad-en-ninos/sin-categoria/">La ansiedad en niños</a></li>
+    <li><time datetime="2015-05-31">31 may.</time><a href="ansiedad-en-el-adulto/sin-categoria/">Ansiedad en el adulto</a></li>
+    <li><time datetime="2015-06-02">2 jun.</time><a href="la-ansiedad-en-la-entrevista-de-trabajo/sin-categoria/">La ansiedad en la entrevista de trabajo</a></li>
+    <li><time datetime="2015-06-02">2 jun.</time><a href="ansiedad-ante-los-examenes/sin-categoria/">Ansiedad ante los exámenes</a></li>
+    <li><time datetime="2015-06-05">5 jun.</time><a href="ansiedad-generalizada/sin-categoria/">Ansiedad generalizada</a></li>
+    <li><time datetime="2015-06-12">12 jun.</time><a href="cordura-y-locura/sin-categoria/">Cordura y Locura</a></li>
+    <li><time datetime="2015-06-17">17 jun.</time><a href="psicologia-y-conducta/sin-categoria/">Psicología y conducta</a></li>
+    <li><time datetime="2015-06-23">23 jun.</time><a href="el-trastorno-por-deficit-de-atencion-e-hiperactividad/sin-categoria/">Trastorno por déficit de atención (e hiperactividad)</a></li>
+    <li><time datetime="2015-06-24">24 jun.</time><a href="la-felicidad/sin-categoria/">Sobre la felicidad</a></li>
+    <li><time datetime="2015-06-24">24 jun.</time><a href="el-duelo/sin-categoria/">El duelo</a></li>
+    <li><time datetime="2015-07-08">8 jul.</time><a href="medio-solos/sin-categoria/">Medio solos</a></li>
+    <li><time datetime="2015-07-10">10 jul.</time><a href="no-conocemos-el-cerebro/sin-categoria/">Discurso: No conocemos el cerebro</a></li>
+    <li><time datetime="2015-07-11">11 jul.</time><a href="cinco-claves-para-hablar-en-publico-sin-nervios/sin-categoria/">Discurso: Cinco claves para hablar en público sin nervios</a></li>
+    <li><time datetime="2015-07-16">16 jul.</time><a href="trastorno-mental-grave/sin-categoria/">Discurso: Sobre el Trastorno Mental y Psicoterapia</a></li>
+    <li><time datetime="2015-07-18">18 jul.</time><a href="decir-si-cuando-queremos-decir-no/sin-categoria/">Decir SI, cuando queremos decir NO</a></li>
+    <li><time datetime="2015-07-21">21 jul.</time><a href="lo-traumatico-y-la-vivencia-del-tiempo-psicologico/sin-categoria/">Lo traumático y la vivencia del tiempo psicológico</a></li>
+    <li><time datetime="2015-07-24">24 jul.</time><a href="erecciones-emocionales/sin-categoria/">Erecciones emocionales</a></li>
+    <li><time datetime="2015-07-26">26 jul.</time><a href="la-experiencia-del-tiempo/sin-categoria/">La experiencia del tiempo</a></li>
+    <li><time datetime="2015-07-27">27 jul.</time><a href="empleo-y-desempleo-cv-coach/sin-categoria/">Empleo y desempleo: CV Coach</a></li>
+    <li><time datetime="2015-08-05">5 ago.</time><a href="discurso-sobre-los-aspectos-psicologicos-de-la-escritura/sin-categoria/">Discurso sobre los aspectos psicológicos de la escritura</a></li>
+    <li><time datetime="2015-08-13">13 ago.</time><a href="consultas-frecuentes-en-la-clinica/sin-categoria/">Consultas frecuentes en la clínica</a></li>
+    <li><time datetime="2015-09-01">1 sept.</time><a href="cambiar-de-aires/sin-categoria/">Cambiar de aires</a></li>
+    <li><time datetime="2015-09-05">5 sept.</time><a href="la-masturbacion-autosatisfaccion-sexual/sin-categoria/">La masturbación: autosatisfacción sexual</a></li>
+    <li><time datetime="2015-09-11">11 sept.</time><a href="sobre-el-suicidio/sin-categoria/">Sobre el suicidio</a></li>
+    <li><time datetime="2015-09-17">17 sept.</time><a href="buenas-maneras/sin-categoria/">Buenas maneras</a></li>
+    <li><time datetime="2015-09-24">24 sept.</time><a href="lo-imprevisto/sin-categoria/">Lo imprevisto</a></li>
+    <li><time datetime="2015-10-01">1 oct.</time><a href="la-empatia/sin-categoria/">La empatía</a></li>
+    <li><time datetime="2015-10-08">8 oct.</time><a href="la-autoestima-el-autovalor/sin-categoria/">La autoestima. El autovalor.</a></li>
+    <li><time datetime="2015-10-17">17 oct.</time><a href="tiempo-y-trauma/sin-categoria/">Tiempo y Trauma</a></li>
+    <li><time datetime="2015-10-25">25 oct.</time><a href="no-ha-sido-un-placer/sin-categoria/">No ha sido un placer</a></li>
+    <li><time datetime="2015-10-29">29 oct.</time><a href="la-consulta-del-psicologo/sin-categoria/">La consulta del Psicólogo</a></li>
+    <li><time datetime="2015-11-06">6 nov.</time><a href="mitos/sin-categoria/">Mitos</a></li>
+    <li><time datetime="2015-11-12">12 nov.</time><a href="bobos-y-locos/sin-categoria/">Bobos y Locos</a></li>
+    <li><time datetime="2015-11-29">29 nov.</time><a href="la-inquietud/sin-categoria/">La Inquietud</a></li>
+  </ul><button type="button" class="mas">Cargar más</button></section>
+  <section class="anio" id="a2016" aria-labelledby="h2016"><h2 id="h2016">2016 <small>32 textos</small></h2><ul class="lista">
+    <li><time datetime="2016-01-14">14 ene.</time><a href="1201-2/sin-categoria/">Navidad</a></li>
+    <li><time datetime="2016-01-24">24 ene.</time><a href="mejor-no-tener-100-anos/sin-categoria/">Mejor no tener 100 años</a></li>
+    <li><time datetime="2016-01-29">29 ene.</time><a href="1209-2/sin-categoria/">En la consulta</a></li>
+    <li><time datetime="2016-02-11">11 feb.</time><a href="sentido-comun/sin-categoria/">Sentido común</a></li>
+    <li><time datetime="2016-02-14">14 feb.</time><a href="los-test/sin-categoria/">Los «test»</a></li>
+    <li><time datetime="2016-02-20">20 feb.</time><a href="la-diferenciacion-sexual/sin-categoria/">La diferenciación sexual</a></li>
+    <li><time datetime="2016-02-25">25 feb.</time><a href="locura-y-fe/sin-categoria/">Locura y Fe</a></li>
+    <li><time datetime="2016-03-05">5 mar.</time><a href="hablando/sin-categoria/">Hablando</a></li>
+    <li><time datetime="2016-03-13">13 mar.</time><a href="el-oficio-mas-antiguo-del-mundo/sin-categoria/">El oficio más antiguo del mundo</a></li>
+    <li><time datetime="2016-03-19">19 mar.</time><a href="la-enfernedad/sin-categoria/">La enfernedad</a></li>
+    <li><time datetime="2016-04-04">4 abr.</time><a href="el-deseo/sin-categoria/">El deseo</a></li>
+    <li><time datetime="2016-04-15">15 abr.</time><a href="el-psicologo/sin-categoria/">El Psicólogo</a></li>
+    <li><time datetime="2016-04-24">24 abr.</time><a href="sin-tiempo/sin-categoria/">Sin tiempo</a></li>
+    <li><time datetime="2016-05-01">1 may.</time><a href="los-buenos-sentimientos/sin-categoria/">Los buenos sentimientos</a></li>
+    <li><time datetime="2016-05-08">8 may.</time><a href="danos-personales/sin-categoria/">Daños personales</a></li>
+    <li><time datetime="2016-05-12">12 may.</time><a href="la-verguenza/sin-categoria/">La vergüenza</a></li>
+    <li><time datetime="2016-05-19">19 may.</time><a href="locura-y-fantasia/sin-categoria/">Locura y fantasía</a></li>
+    <li><time datetime="2016-05-29">29 may.</time><a href="antecedentes-psicologicos/sin-categoria/">Antecedentes psicológicos</a></li>
+    <li><time datetime="2016-06-02">2 jun.</time><a href="escucharse/sin-categoria/">Escucharse</a></li>
+    <li><time datetime="2016-06-09">9 jun.</time><a href="a-la-vida/sin-categoria/">A la vida</a></li>
+    <li><time datetime="2016-06-16">16 jun.</time><a href="los-deseos/sin-categoria/">Los deseos</a></li>
+    <li><time datetime="2016-06-27">27 jun.</time><a href="la-autenticidad/sin-categoria/">La autenticidad</a></li>
+    <li><time datetime="2016-06-30">30 jun.</time><a href="el-tratamiento-psicologico-2/sin-categoria/">El tratamiento psicológico</a></li>
+    <li><time datetime="2016-09-09">9 sept.</time><a href="el-positivismo/sin-categoria/">El positivismo</a></li>
+    <li><time datetime="2016-09-15">15 sept.</time><a href="del-amor/sin-categoria/">Del amor</a></li>
+    <li><time datetime="2016-10-06">6 oct.</time><a href="el-secreto-profesional/sin-categoria/">El secreto profesional</a></li>
+    <li><time datetime="2016-10-06">6 oct.</time><a href="sobre-la-verdad/sin-categoria/">Sobre la verdad</a></li>
+    <li><time datetime="2016-10-13">13 oct.</time><a href="los-derechos/sin-categoria/">Los derechos</a></li>
+    <li><time datetime="2016-10-25">25 oct.</time><a href="lo-improductivo/sin-categoria/">Lo improductivo</a></li>
+    <li><time datetime="2016-10-29">29 oct.</time><a href="algo-de-la-clinica/sin-categoria/">Algo de la clínica</a></li>
+    <li><time datetime="2016-12-18">18 dic.</time><a href="el-deseo-2/sin-categoria/">El deseo</a></li>
+    <li><time datetime="2016-12-22">22 dic.</time><a href="mentimos/sin-categoria/">Mentimos</a></li>
+  </ul><button type="button" class="mas">Cargar más</button></section>
+  <section class="anio" id="a2017" aria-labelledby="h2017"><h2 id="h2017">2017 <small>27 textos</small></h2><ul class="lista">
+    <li><time datetime="2017-01-08">8 ene.</time><a href="sobre-la-felicidad/sin-categoria/">Sobre la felicidad</a></li>
+    <li><time datetime="2017-01-14">14 ene.</time><a href="la-vejez/sin-categoria/">La vejez</a></li>
+    <li><time datetime="2017-01-19">19 ene.</time><a href="despacio/sin-categoria/">Despacio</a></li>
+    <li><time datetime="2017-02-02">2 feb.</time><a href="que-es-el-deseo/sin-categoria/">¿Qué es el deseo?</a></li>
+    <li><time datetime="2017-02-11">11 feb.</time><a href="recordar/sin-categoria/">Recordar</a></li>
+    <li><time datetime="2017-02-16">16 feb.</time><a href="se-puede-perdonar/sin-categoria/">¿Se puede perdonar?</a></li>
+    <li><time datetime="2017-02-24">24 feb.</time><a href="que-es-ser-autentico/sin-categoria/">¿Qué es ser auténtico?</a></li>
+    <li><time datetime="2017-03-02">2 mar.</time><a href="a-diestra-y-siniestra/sin-categoria/">A diestra y siniestra</a></li>
+    <li><time datetime="2017-03-09">9 mar.</time><a href="identidad-de-genero/sin-categoria/">Identidad de género</a></li>
+    <li><time datetime="2017-03-16">16 mar.</time><a href="tranquilidad/sin-categoria/">Tranquilidad</a></li>
+    <li><time datetime="2017-03-23">23 mar.</time><a href="la-envidia/sin-categoria/">La envidia</a></li>
+    <li><time datetime="2017-04-06">6 abr.</time><a href="nuestros-miedos/sin-categoria/">Nuestros miedos</a></li>
+    <li><time datetime="2017-04-13">13 abr.</time><a href="el-significado-de-la-conducta/sin-categoria/">El significado de la conducta</a></li>
+    <li><time datetime="2017-04-20">20 abr.</time><a href="pecados-capitales/cosas-de-psicologia/">Pecados capitales</a></li>
+    <li><time datetime="2017-05-13">13 may.</time><a href="escribir/cosas-de-psicologia/">Escribir</a></li>
+    <li><time datetime="2017-05-18">18 may.</time><a href="cuidarse/sin-categoria/">Cuidarse</a></li>
+    <li><time datetime="2017-05-25">25 may.</time><a href="1538-2/sin-categoria/">El respeto</a></li>
+    <li><time datetime="2017-06-08">8 jun.</time><a href="ante-la-vida-y-la-muerte/cosas-de-psicologia/">Ante la vida y la muerte</a></li>
+    <li><time datetime="2017-06-15">15 jun.</time><a href="agujeros/cosas-de-psicologia/">Agujeros</a></li>
+    <li><time datetime="2017-06-23">23 jun.</time><a href="aspectos-psicologicos-de-los-nacionalismos/cosas-de-psicologia/">Aspectos psicológicos de los nacionalismos</a></li>
+    <li><time datetime="2017-06-29">29 jun.</time><a href="todos-los-cuentos-que-me-cuentan/cosas-de-psicologia/">Todos los cuentos que me cuentan…</a></li>
+    <li><time datetime="2017-07-13">13 jul.</time><a href="el-maltrato/cosas-de-psicologia/">El maltrato</a></li>
+    <li><time datetime="2017-07-20">20 jul.</time><a href="de-lo-normal/cosas-de-psicologia/">De lo normal</a></li>
+    <li><time datetime="2017-09-07">7 sept.</time><a href="la-urgencia/cosas-de-psicologia/">La urgencia</a></li>
+    <li><time datetime="2017-10-11">11 oct.</time><a href="sexo-y-generos/cosas-de-psicologia/">Sexo y géneros</a></li>
+    <li><time datetime="2017-10-19">19 oct.</time><a href="matrimonio-entre-iguales/cosas-de-psicologia/">Matrimonio entre iguales</a></li>
+    <li><time datetime="2017-11-03">3 nov.</time><a href="dolor-emocional/cosas-de-psicologia/">Dolor emocional</a></li>
+  </ul><button type="button" class="mas">Cargar más</button></section>
+  <section class="anio" id="a2018" aria-labelledby="h2018"><h2 id="h2018">2018 <small>42 textos</small></h2><ul class="lista">
+    <li><time datetime="2018-01-10">10 ene.</time><a href="la-amistad/cosas-de-psicologia/">La amistad</a></li>
+    <li><time datetime="2018-01-18">18 ene.</time><a href="adaptacion/cosas-de-psicologia/">Adaptación</a></li>
+    <li><time datetime="2018-01-24">24 ene.</time><a href="igualdad/cosas-de-psicologia/">Igualdad</a></li>
+    <li><time datetime="2018-02-08">8 feb.</time><a href="cuantificados/cosas-de-psicologia/">Cuantificados</a></li>
+    <li><time datetime="2018-02-14">14 feb.</time><a href="consulta-psicologica/cosas-de-psicologia/">Consulta psicológica</a></li>
+    <li><time datetime="2018-03-14">14 mar.</time><a href="1617-2/cosas-de-psicologia/">Psicología</a></li>
+    <li><time datetime="2018-04-05">5 abr.</time><a href="dudar-y-confiar/cosas-de-psicologia/">Dudar y confiar</a></li>
+    <li><time datetime="2018-04-25">25 abr.</time><a href="la-palabra/cosas-de-psicologia/">La palabra</a></li>
+    <li><time datetime="2018-07-13">13 jul.</time><a href="la-depresion-y-el-oficio-mas-antiguo-del-mundo/cosas-de-psicologia/">La depresión y… el oficio más antiguo del mundo</a></li>
+    <li><time datetime="2018-07-13">13 jul.</time><a href="trastorno-emocional-transitorio/cosas-de-psicologia/">Trastorno emocional transitorio</a></li>
+    <li><time datetime="2018-07-16">16 jul.</time><a href="quien-soy-yo/cosas-de-psicologia/">¿Quién soy yo?</a></li>
+    <li><time datetime="2018-07-23">23 jul.</time><a href="el-sujeto-la-persona-como-objeto-de-estudio/cosas-de-psicologia/">El sujeto. La persona como objeto de estudio</a></li>
+    <li><time datetime="2018-08-07">7 ago.</time><a href="lo-psicologicamente-privado/cosas-de-psicologia/">Psicológicamente privado</a></li>
+    <li><time datetime="2018-08-09">9 ago.</time><a href="conocer-al-otro-un-relato-que-imaginamos-y-que-casi-nunca-es-ofrecido/cosas-de-psicologia/">Conocer al otro: un relato que imaginamos y que casi nunca es ofrecido.</a></li>
+    <li><time datetime="2018-08-13">13 ago.</time><a href="quien-es-el-otro/cosas-de-psicologia/">¿Quién es el otro?</a></li>
+    <li><time datetime="2018-08-14">14 ago.</time><a href="el-sujeto-es-la-conciencia-que-tenemos-de-nosotros-mismos/cosas-de-psicologia/">El sujeto, es la conciencia que tenemos de nosotros mismos.</a></li>
+    <li><time datetime="2018-08-17">17 ago.</time><a href="una-persona-varias-caras/cosas-de-psicologia/">Una persona… varias caras.</a></li>
+    <li><time datetime="2018-08-18">18 ago.</time><a href="por-que-nos-interesamos-por-los-demas/cosas-de-psicologia/">¿Por qué nos interesamos por los demás?</a></li>
+    <li><time datetime="2018-09-02">2 sept.</time><a href="quienes-somos/cosas-de-psicologia/">¿Quienes somos?</a></li>
+    <li><time datetime="2018-09-08">8 sept.</time><a href="quieres-conocerte-a-ti-mismo-y-a-los-demas/sin-categoria/">¿Quieres conocerte a tí mismo y a los demás?</a></li>
+    <li><time datetime="2018-09-12">12 sept.</time><a href="quiero-ser-feliz/cosas-de-psicologia/">Quiero ser feliz</a></li>
+    <li><time datetime="2018-09-13">13 sept.</time><a href="por-que-soy-inseguro-o-insegura/cosas-de-psicologia/">¿Por qué soy inseguro o insegura?</a></li>
+    <li><time datetime="2018-09-14">14 sept.</time><a href="como-son-los-demas-como-conocerlos/cosas-de-psicologia/">¿Cómo son los demás? ¿Cómo conocerlos?</a></li>
+    <li><time datetime="2018-10-02">2 oct.</time><a href="como-separarme-de-mi-pareja-sin-sufrir/cosas-de-psicologia/">¿Cómo separarme de mi pareja sin sufrir?</a></li>
+    <li><time datetime="2018-10-03">3 oct.</time><a href="depresion-angustia-como-acabar-con-la-depresion/cosas-de-psicologia/">Depresión, angustia. ¿Cómo acabar con la depresión?</a></li>
+    <li><time datetime="2018-10-06">6 oct.</time><a href="sobre-el-suicidio-pensar-en-quitarse-la-vida/cosas-de-psicologia/">Sobre el suicidio, pensar en quitarse la vida</a></li>
+    <li><time datetime="2018-10-10">10 oct.</time><a href="como-elegir-una-carrera-o-una-profesion/cosas-de-psicologia/">¿Cómo elegir una carrera o una profesión?</a></li>
+    <li><time datetime="2018-10-11">11 oct.</time><a href="la-locura-se-delira-porque-algo-hay-que-ser/cuestiones-de-psicologia/">La locura: se delira, porque algo hay que ser.</a></li>
+    <li><time datetime="2018-10-12">12 oct.</time><a href="trabajar-con-la-psicosis/cuestiones-de-psicologia/">Trabajar con la psicosis</a></li>
+    <li><time datetime="2018-10-17">17 oct.</time><a href="la-verguenza-un-sentimiento-superable-desde-su-reconocimiento-ante-los-demas/cuestiones-de-psicologia/">La vergüenza: un sentimiento superable desde su reconocimiento ante los demás</a></li>
+    <li><time datetime="2018-10-19">19 oct.</time><a href="dependencia-emocional/cuestiones-de-psicologia/">Dependencia emocional</a></li>
+    <li><time datetime="2018-10-20">20 oct.</time><a href="en-psicologia-lo-que-nos-pasa-nos-pasa-precisamente-por-ser-seres-sociales/cuestiones-de-psicologia/">En psicología, lo que nos pasa, nos pasa precisamente por ser seres sociales</a></li>
+    <li><time datetime="2018-10-21">21 oct.</time><a href="la-psicoterapia-es-un-trabajo-entre-dos/cuestiones-de-psicologia/">La psicoterapia es un trabajo entre dos</a></li>
+    <li><time datetime="2018-10-27">27 oct.</time><a href="por-que-me-siento-culpable/cuestiones-de-psicologia/">¿Por qué me siento culpable?</a></li>
+    <li><time datetime="2018-10-30">30 oct.</time><a href="el-paciente-con-depresion/cuestiones-de-psicologia/">El paciente con depresión</a></li>
+    <li><time datetime="2018-11-04">4 nov.</time><a href="el-trabajo-psicologico-con-los-padres/cuestiones-de-psicologia/">El trabajo psicológico con los padres</a></li>
+    <li><time datetime="2018-11-07">7 nov.</time><a href="la-practica-clinica/cuestiones-de-psicologia/">La práctica clínica</a></li>
+    <li><time datetime="2018-11-11">11 nov.</time><a href="el-hecho-traumatico/sin-categoria/">El hecho traumático</a></li>
+    <li><time datetime="2018-11-14">14 nov.</time><a href="el-narcisismo-una-cualidad-en-auge/sin-categoria/">El narcisismo: una cualidad en auge.</a></li>
+    <li><time datetime="2018-12-04">4 dic.</time><a href="el-proceso-psicoterapeutico/sin-categoria/">El proceso psicoterapéutico</a></li>
+    <li><time datetime="2018-12-18">18 dic.</time><a href="los-cambios-psicologicos-y-sociales/cuestiones-de-psicologia/">Los cambios psicológicos y sociales</a></li>
+    <li><time datetime="2018-12-21">21 dic.</time><a href="sobre-la-verguenza/cuestiones-de-psicologia/">Sobre la vergüenza</a></li>
+  </ul><button type="button" class="mas">Cargar más</button></section>
+  <section class="anio" id="a2019" aria-labelledby="h2019"><h2 id="h2019">2019 <small>70 textos</small></h2><ul class="lista">
+    <li><time datetime="2019-01-09">9 ene.</time><a href="en-terapia/cuestiones-de-psicologia/">En terapia</a></li>
+    <li><time datetime="2019-01-24">24 ene.</time><a href="psicoterapia-un-recorrido-conjunto/cuestiones-de-psicologia/">Psicoterapia: un recorrido conjunto</a></li>
+    <li><time datetime="2019-01-26">26 ene.</time><a href="la-funcion-de-la-psicoterapia/cuestiones-de-psicologia/">La función de la psicoterapia</a></li>
+    <li><time datetime="2019-01-30">30 ene.</time><a href="trabajando-entre-dos-una-manera-de-intercambio-emocional/cuestiones-de-psicologia/">Trabajando entre dos: una manera de intercambio emocional.</a></li>
+    <li><time datetime="2019-01-30">30 ene.</time><a href="terapia-y-paciente/cuestiones-de-psicologia/">terapia y paciente</a></li>
+    <li><time datetime="2019-02-07">7 feb.</time><a href="el-ser-humano-es-multiple/cuestiones-de-psicologia/">El ser humano, es múltiple.</a></li>
+    <li><time datetime="2019-02-09">9 feb.</time><a href="la-sexualidad-como-una-parte-mas-de-uno-mismo/cuestiones-de-psicologia/">La sexualidad como una parte más de uno mismo</a></li>
+    <li><time datetime="2019-02-20">20 feb.</time><a href="la-psicologia-con-ninos/cosas-de-psicologia/">La psicología con niños</a></li>
+    <li><time datetime="2019-03-03">3 mar.</time><a href="las-repercusiones-psicologicas-de-la-globalizacion/cuestiones-de-psicologia/">Las repercusiones psicológicas de la globalización</a></li>
+    <li><time datetime="2019-03-06">6 mar.</time><a href="la-identidad-personal-es-cuestion-de-varios/cuestiones-de-psicologia/">La identidad personal es cuestión de varios</a></li>
+    <li><time datetime="2019-03-06">6 mar.</time><a href="la-construccion-de-identidades/cuestiones-de-psicologia/">La construcción de identidades.</a></li>
+    <li><time datetime="2019-03-07">7 mar.</time><a href="sobre-uno-mismo-y-sobre-los-demas/cosas-de-psicologia/">Sobre uno mismo y sobre los demás</a></li>
+    <li><time datetime="2019-03-09">9 mar.</time><a href="como-conocer-a-los-demas/sin-categoria/">Cómo conocer a los demás.</a></li>
+    <li><time datetime="2019-03-12">12 mar.</time><a href="las-partes-en-que-se-divide-uno-mismo/cuestiones-de-psicologia/">Las partes en que se divide uno mismo</a></li>
+    <li><time datetime="2019-03-15">15 mar.</time><a href="sobre-el-amor-y-la-amistad/cuestiones-de-psicologia/">Sobre el amor y la amistad</a></li>
+    <li><time datetime="2019-03-16">16 mar.</time><a href="nuestro-yo-no-es-mas-que-una-interpretacion-de-algo-de-nosotros-mismos/sin-categoria/">Nuestro yo, y tenemos muchos, no es mas que una interpretación de algo de nosotros mismos.</a></li>
+    <li><time datetime="2019-03-19">19 mar.</time><a href="la-importancia-de-lo-que-siente-el-paciente/cuestiones-de-psicologia/">La importancia de lo que siente el paciente</a></li>
+    <li><time datetime="2019-03-20">20 mar.</time><a href="lo-que-son-las-cosas-a-nivel-psicologico/cuestiones-de-psicologia/">Lo que son las cosas a nivel psicológico</a></li>
+    <li><time datetime="2019-03-21">21 mar.</time><a href="ser-uno-mismo/cuestiones-de-psicologia/">Ser uno mismo</a></li>
+    <li><time datetime="2019-03-27">27 mar.</time><a href="cuerpo-y-mente/cuestiones-de-psicologia/">Cuerpo y mente</a></li>
+    <li><time datetime="2019-03-28">28 mar.</time><a href="el-cuerpo-como-inductor-de-trastornos-psicologicos/sin-categoria/">El cuerpo como inductor de trastornos psicológicos</a></li>
+    <li><time datetime="2019-03-29">29 mar.</time><a href="somos-muchos-y-uno-solo-al-mismo-tiempo/cuestiones-de-psicologia/">Somos muchos y uno solo al mismo tiempo</a></li>
+    <li><time datetime="2019-03-30">30 mar.</time><a href="la-culminacion-de-la-vida-el-morir/cuestiones-de-psicologia/">La culminación de la vida: el morir</a></li>
+    <li><time datetime="2019-04-01">1 abr.</time><a href="nos-comportamos-la-pregunta-es-quienes-somos/cuestiones-de-psicologia/">Nos comportamos. La pregunta es quienes somos.</a></li>
+    <li><time datetime="2019-04-02">2 abr.</time><a href="sonar-despierto-y-sonar-dormido/sin-categoria/">Soñar despierto y soñar dormido</a></li>
+    <li><time datetime="2019-04-03">3 abr.</time><a href="las-cosas-se-ven-no-como-son-sino-como-las-miramos/cuestiones-de-psicologia/">Las cosas se ven, no como son, sino como las miramos</a></li>
+    <li><time datetime="2019-04-04">4 abr.</time><a href="todos-los-seres-humanos-tenemos-sentimientos/cuestiones-de-psicologia/">Todos los seres humanos, tenemos sentimientos</a></li>
+    <li><time datetime="2019-04-06">6 abr.</time><a href="ser-uno-mismo-2/cuestiones-de-psicologia/">Ser uno mismo</a></li>
+    <li><time datetime="2019-04-09">9 abr.</time><a href="sobre-el-sentimiento-de-culpa-y-el-de-verguenza/cuestiones-de-psicologia/">Sobre el sentimiento de culpa y el de vergüenza</a></li>
+    <li><time datetime="2019-04-11">11 abr.</time><a href="vincularse-a-los-demas/cuestiones-de-psicologia/">Vincularse a los demás</a></li>
+    <li><time datetime="2019-04-12">12 abr.</time><a href="las-actitudes/cuestiones-de-psicologia/">Las actitudes</a></li>
+    <li><time datetime="2019-04-13">13 abr.</time><a href="signos-y-muestras-que-nos-da-la-persona-intelectual/cuestiones-de-psicologia/">Signos y muestras que nos da la persona intelectual</a></li>
+    <li><time datetime="2019-04-14">14 abr.</time><a href="sobre-los-sentimientos/cuestiones-de-psicologia/">Sobre los sentimientos</a></li>
+    <li><time datetime="2019-04-19">19 abr.</time><a href="el-suicidio-en-la-depresion/sin-categoria/">El suicidio en la depresión</a></li>
+    <li><time datetime="2019-04-21">21 abr.</time><a href="los-sentimientos/sin-categoria/">Los sentimientos</a></li>
+    <li><time datetime="2019-05-08">8 may.</time><a href="sobre-la-psicosis/cuestiones-de-psicologia/">Sobre la psicosis</a></li>
+    <li><time datetime="2019-05-09">9 may.</time><a href="nadie-enferma-solo-lo-circundante-es-decisivo/cuestiones-de-psicologia/">Nadie enferma solo. Lo circundante es decisivo</a></li>
+    <li><time datetime="2019-05-11">11 may.</time><a href="nos-vamos-construyendo/cuestiones-de-psicologia/">Nos vamos construyendo</a></li>
+    <li><time datetime="2019-05-12">12 may.</time><a href="desde-la-intimidad-del-yo/cuestiones-de-psicologia/">Desde la intimidad del yo</a></li>
+    <li><time datetime="2019-05-18">18 may.</time><a href="el-engano-el-enredo-y-otras-fornas-de-mentir-aspectos-psicologicos/cuestiones-de-psicologia/">El engaño, el enredo y otras fornas de mentir: aspectos psicológicos</a></li>
+    <li><time datetime="2019-05-19">19 may.</time><a href="la-empatia-2/cuestiones-de-psicologia/">La empatía</a></li>
+    <li><time datetime="2019-05-24">24 may.</time><a href="la-memoria-y-uno-mismo/sin-categoria/">La memoria y uno mismo</a></li>
+    <li><time datetime="2019-05-26">26 may.</time><a href="escuchar/cuestiones-de-psicologia/">Escuchar</a></li>
+    <li><time datetime="2019-06-07">7 jun.</time><a href="no-interpretamos-lo-que-vemos-interpretamos-la-imagen-de-lo-que-vemos/cuestiones-de-psicologia/">No interpretamos lo que vemos: interpretamos la imagen de lo que vemos</a></li>
+    <li><time datetime="2019-06-11">11 jun.</time><a href="el-mundo-es-lo-que-significa-para-mi/sin-categoria/">El mundo es lo que significa para mí</a></li>
+    <li><time datetime="2019-06-20">20 jun.</time><a href="nuestro-yo-y-nuestro-rol/cuestiones-de-psicologia/">Nuestro yo y nuestro rol</a></li>
+    <li><time datetime="2019-07-07">7 jul.</time><a href="la-persona-normalmente-no-enferma-la-enferman/cuestiones-de-psicologia/">La persona normalmente no enferma: la enferman</a></li>
+    <li><time datetime="2019-07-09">9 jul.</time><a href="amor-y-confianza/cuestiones-de-psicologia/">Amor y confianza</a></li>
+    <li><time datetime="2019-07-11">11 jul.</time><a href="sobre-como-somos-por-nuestras-actitudes/cuestiones-de-psicologia/">Sobre como somos por nuestras actitudes</a></li>
+    <li><time datetime="2019-07-19">19 jul.</time><a href="el-ser-humano-y-su-realiddad/cuestiones-de-psicologia/">El ser humano y su realiddad</a></li>
+    <li><time datetime="2019-07-24">24 jul.</time><a href="psicoterapia-y-neutralidad/cuestiones-de-psicologia/">Psicoterapia y neutralidad</a></li>
+    <li><time datetime="2019-07-25">25 jul.</time><a href="el-cuerpo-algo-que-influye-en-nuestro-ambito-mental/cuestiones-de-psicologia/">El cuerpo: algo que influye en nuestro ámbito mental</a></li>
+    <li><time datetime="2019-08-10">10 ago.</time><a href="nuestro-yo-erotico/cuestiones-de-psicologia/">Nuestro yo erótico</a></li>
+    <li><time datetime="2019-09-01">1 sept.</time><a href="sobre-nuestro-aspecto-intelectual/cuestiones-de-psicologia/">Sobre nuestro aspecto intelectual</a></li>
+    <li><time datetime="2019-09-08">8 sept.</time><a href="nuestra-relacion-con-el-otro/cuestiones-de-psicologia/">Nuestra relación con el otro</a></li>
+    <li><time datetime="2019-09-14">14 sept.</time><a href="no-somos-tal-y-como-nos-mostramos/sin-categoria/">No somos tal y como nos mostramos</a></li>
+    <li><time datetime="2019-10-09">9 oct.</time><a href="el-desasosiego/cuestiones-de-psicologia/">El desasosiego</a></li>
+    <li><time datetime="2019-10-14">14 oct.</time><a href="la-estulticia/cosas-de-psicologia/">La estulticia</a></li>
+    <li><time datetime="2019-10-25">25 oct.</time><a href="el-desasosiego-2/cuestiones-de-psicologia/">El desasosiego</a></li>
+    <li><time datetime="2019-10-26">26 oct.</time><a href="como-hacer-un-examen/cuestiones-de-psicologia/">Cómo hacer un examen</a></li>
+    <li><time datetime="2019-11-02">2 nov.</time><a href="la-identidad/cuestiones-de-psicologia/">La identidad</a></li>
+    <li><time datetime="2019-11-09">9 nov.</time><a href="donde-esta-lo-espiritual-en-psicologia/cuestiones-de-psicologia/">¿Donde está lo espiritual en Psicología?</a></li>
+    <li><time datetime="2019-11-13">13 nov.</time><a href="la-verguenza-2/cuestiones-de-psicologia/">La vergüenza</a></li>
+    <li><time datetime="2019-11-14">14 nov.</time><a href="la-identidad-o-identidades/cuestiones-de-psicologia/">La identidad o identidades</a></li>
+    <li><time datetime="2019-12-04">4 dic.</time><a href="sobre-la-identidad/cuestiones-de-psicologia/">Sobre la identidad</a></li>
+    <li><time datetime="2019-12-11">11 dic.</time><a href="prejuicio/cuestiones-de-psicologia/">Prejuicio</a></li>
+    <li><time datetime="2019-12-15">15 dic.</time><a href="uno-y-muchos/sin-categoria/">Uno y muchos</a></li>
+    <li><time datetime="2019-12-17">17 dic.</time><a href="un-sujeto-multiples-yoes/cuestiones-de-psicologia/">Un sujeto múltiples yoes</a></li>
+    <li><time datetime="2019-12-26">26 dic.</time><a href="los-suenos-sonar-el-ensueno/cuestiones-de-psicologia/">Los sueños</a></li>
+    <li><time datetime="2019-12-27">27 dic.</time><a href="todos-somos-uno/sin-categoria/">Todos somos uno</a></li>
+  </ul><button type="button" class="mas">Cargar más</button></section>
+  <section class="anio" id="a2020" aria-labelledby="h2020"><h2 id="h2020">2020 <small>70 textos</small></h2><ul class="lista">
+    <li><time datetime="2020-01-04">4 ene.</time><a href="los-sentimientos-2/cuestiones-de-psicologia/">Los sentimientos</a></li>
+    <li><time datetime="2020-01-09">9 ene.</time><a href="la-psicosis/cuestiones-de-psicologia/">La Psicosis</a></li>
+    <li><time datetime="2020-01-10">10 ene.</time><a href="estamos-condicionados/cuestiones-de-psicologia/">Estamos condicionados</a></li>
+    <li><time datetime="2020-01-13">13 ene.</time><a href="el-trastorno-psiquico/cuestiones-de-psicologia/">El trastorno psíquico</a></li>
+    <li><time datetime="2020-01-22">22 ene.</time><a href="la-angustia/sin-categoria/">La angustia</a></li>
+    <li><time datetime="2020-01-26">26 ene.</time><a href="algo-mas-sobre-la-angustia/cuestiones-de-psicologia/">Algo más sobre la angustia</a></li>
+    <li><time datetime="2020-02-08">8 feb.</time><a href="la-fobia/cuestiones-de-psicologia/">La fobia</a></li>
+    <li><time datetime="2020-02-15">15 feb.</time><a href="fobia-y-obsesion/cuestiones-de-psicologia/">Fobia y obsesión</a></li>
+    <li><time datetime="2020-02-16">16 feb.</time><a href="la-culpa/cuestiones-de-psicologia/">La culpa</a></li>
+    <li><time datetime="2020-02-22">22 feb.</time><a href="el-cuerpo-nos-delata/cuestiones-de-psicologia/">El cuerpo nos delata</a></li>
+    <li><time datetime="2020-03-05">5 mar.</time><a href="los-sentimientos-3/cuestiones-de-psicologia/">Los sentimientos</a></li>
+    <li><time datetime="2020-03-24">24 mar.</time><a href="dos-vidas/cuestiones-de-psicologia/">Dos vidas</a></li>
+    <li><time datetime="2020-03-30">30 mar.</time><a href="los-sentimientos-y-su-expresion/cuestiones-de-psicologia/">Los sentimientos y su expresión</a></li>
+    <li><time datetime="2020-03-31">31 mar.</time><a href="en-psicoterapia-una-forma-de-hacer-nuevos-caminos/cuestiones-de-psicologia/">En psicoterapia (una forma de hacer nuevos caminos)</a></li>
+    <li><time datetime="2020-04-07">7 abr.</time><a href="entorno-a-la-inseguridad/cuestiones-de-psicologia/">Entorno a la inseguridad</a></li>
+    <li><time datetime="2020-04-08">8 abr.</time><a href="el-toc-trastorno-obsesivo-compulsivo/cuestiones-de-psicologia/">El TOC. Trastorno obsesivo compulsivo</a></li>
+    <li><time datetime="2020-04-12">12 abr.</time><a href="en-la-realidad/cuestiones-de-psicologia/">El estar en la realidad. Una forma de relación según con quién</a></li>
+    <li><time datetime="2020-04-16">16 abr.</time><a href="algo-sobre-la-culpa/cuestiones-de-psicologia/">Algo sobre la culpa</a></li>
+    <li><time datetime="2020-04-19">19 abr.</time><a href="en-la-terapia/cuestiones-de-psicologia/">En la terapia</a></li>
+    <li><time datetime="2020-04-22">22 abr.</time><a href="la-culpa-compartida-una-forma-de-aliviar-la-pesadumbre-que-supone-el-hacer-lo-indebido/cuestiones-de-psicologia/">La culpa compartida</a></li>
+    <li><time datetime="2020-04-26">26 abr.</time><a href="el-conflicto-con-la-norma-discrepar/cuestiones-de-psicologia/">El conflicto con la norma: discrepar.</a></li>
+    <li><time datetime="2020-04-27">27 abr.</time><a href="la-psicoterapia-en-los-sentimientos-de-culpa/cuestiones-de-psicologia/">La psicoterapia en los sentimientos de culpa</a></li>
+    <li><time datetime="2020-04-28">28 abr.</time><a href="tristeza-angustia-depresion/cuestiones-de-psicologia/">Tristeza, angustia, depresión.</a></li>
+    <li><time datetime="2020-05-06">6 may.</time><a href="la-psicosis-una-manera-de-estar-en-la-realidad/cuestiones-de-psicologia/">La psicosis: una manera de estar en la realidad</a></li>
+    <li><time datetime="2020-05-10">10 may.</time><a href="el-coronavirus-y-los-problemas-psicologicos/sin-categoria/">El coronavirus y los problemas psicológicos</a></li>
+    <li><time datetime="2020-05-12">12 may.</time><a href="la-locura-una-forma-singular-de-vida-en-el-delirio/cuestiones-de-psicologia/">La locura: una forma singular de vida en el delirio</a></li>
+    <li><time datetime="2020-05-14">14 may.</time><a href="lo-que-se-hace-en-psicoterapia/cuestiones-de-psicologia/">Lo qué se hace en psicoterapia</a></li>
+    <li><time datetime="2020-05-15">15 may.</time><a href="papel-de-paciente-y-terapeuta/cuestiones-de-psicologia/">Papel de paciente y terapeuta</a></li>
+    <li><time datetime="2020-05-17">17 may.</time><a href="la-persona-y-su-problema-una-relacion-especial-en-la-terapia/cuestiones-de-psicologia/">La persona y su problema: una relación especial en la terapia</a></li>
+    <li><time datetime="2020-05-18">18 may.</time><a href="lo-que-se-propone-al-paciente-en-psicoterapia/cuestiones-de-psicologia/">Lo que se propone al paciente en psicoterapia</a></li>
+    <li><time datetime="2020-05-19">19 may.</time><a href="la-persona-y-sus-yoes/cuestiones-de-psicologia/">La persona y sus yoes</a></li>
+    <li><time datetime="2020-05-20">20 may.</time><a href="el-rostro-como-expresion-veridica-de-la-persona/sin-categoria/">El rostro como expresión verídica de la persona</a></li>
+    <li><time datetime="2020-05-21">21 may.</time><a href="amar-y-odiar/cuestiones-de-psicologia/">Amar y odiar</a></li>
+    <li><time datetime="2020-05-22">22 may.</time><a href="sobre-los-sentimientos-2/cuestiones-de-psicologia/">Sobre los sentimientos</a></li>
+    <li><time datetime="2020-05-23">23 may.</time><a href="de-lo-que-sentimos/cuestiones-de-psicologia/">De lo que sentimos</a></li>
+    <li><time datetime="2020-05-24">24 may.</time><a href="la-ansiedad-un-mecanismo-que-puede-alterar-nuestra-vida/cuestiones-de-psicologia/">La ansiedad: un mecanismo que puede alterar nuestra vida</a></li>
+    <li><time datetime="2020-05-28">28 may.</time><a href="terapia-on-line-terapia-desde-casa/cuestiones-de-psicologia/">Terapia on-line: terapia desde casa</a></li>
+    <li><time datetime="2020-06-01">1 jun.</time><a href="me-siento-solo/sin-categoria/">Me siento solo</a></li>
+    <li><time datetime="2020-06-03">3 jun.</time><a href="de-los-problemas-de-relacion/cuestiones-de-psicologia/">De los problemas de relación</a></li>
+    <li><time datetime="2020-06-05">5 jun.</time><a href="sobre-la-identidad-2/cuestiones-de-psicologia/">Sobre la identidad</a></li>
+    <li><time datetime="2020-06-09">9 jun.</time><a href="el-trastorno-mental/cuestiones-de-psicologia/">El trastorno mental</a></li>
+    <li><time datetime="2020-06-10">10 jun.</time><a href="depresion-y-angustia/cuestiones-de-psicologia/">Depresión y angustia</a></li>
+    <li><time datetime="2020-06-13">13 jun.</time><a href="coronavirus-covid-19-impacto-psicologico/cuestiones-de-psicologia/">Coronavirus Covid19: impacto psicológico</a></li>
+    <li><time datetime="2020-06-14">14 jun.</time><a href="sobre-la-angustia/sin-categoria/">Sobre la angustia</a></li>
+    <li><time datetime="2020-06-23">23 jun.</time><a href="la-culpa-en-la-depresion/cuestiones-de-psicologia/">La culpa en la depresión</a></li>
+    <li><time datetime="2020-06-25">25 jun.</time><a href="los-suenos-2/cuestiones-de-psicologia/">Sueños</a></li>
+    <li><time datetime="2020-07-10">10 jul.</time><a href="sobre-la-memoria/cuestiones-de-psicologia/">Sobre la memoria</a></li>
+    <li><time datetime="2020-07-23">23 jul.</time><a href="algo-sobre-la-memoria/sin-categoria/">Algo más sobre la memoria</a></li>
+    <li><time datetime="2020-07-30">30 jul.</time><a href="problemas-de-pareja/problemas-de-pareja/">Problemas de pareja</a></li>
+    <li><time datetime="2020-08-01">1 ago.</time><a href="la-angustia-ante-la-muerte/la-angustia-ante-la-muerte/">La angustia ante la muerte</a></li>
+    <li><time datetime="2020-08-03">3 ago.</time><a href="la-angustia-2/la-angustia/">La angustia</a></li>
+    <li><time datetime="2020-08-07">7 ago.</time><a href="una-persona-y-multiples-yoes/la-personalidad/">Una persona y múltiples yoes</a></li>
+    <li><time datetime="2020-08-19">19 ago.</time><a href="los-sentimientos-4/sentimientos/">Los sentimientos</a></li>
+    <li><time datetime="2020-09-03">3 sept.</time><a href="somos-muchos-y-uno-a-la-vez/multiplicidad-del-ser/">Somos muchos y uno a la vez</a></li>
+    <li><time datetime="2020-09-18">18 sept.</time><a href="mis-relaciones-con-los-otros/sin-categoria/">Mis relaciones con los otros</a></li>
+    <li><time datetime="2020-10-13">13 oct.</time><a href="funcion-de-los-sentimientos/sentimintos/">Función de los sentimientos</a></li>
+    <li><time datetime="2020-11-04">4 nov.</time><a href="dependencia-emocional-sana/dependencia-emocional/">Dependencia emocional sana</a></li>
+    <li><time datetime="2020-11-08">8 nov.</time><a href="el-ser-humano-y-sus-situaciones/el-ser-humano-y-sus-situaciones/">El ser humano y sus situaciones</a></li>
+    <li><time datetime="2020-11-09">9 nov.</time><a href="lo-real/sin-categoria/">Lo real</a></li>
+    <li><time datetime="2020-11-17">17 nov.</time><a href="en-la-psicosis/psicosis/">En la psicosis</a></li>
+    <li><time datetime="2020-11-20">20 nov.</time><a href="somos-y-estamos/sin-categoria/">Somos y estamos</a></li>
+    <li><time datetime="2020-11-21">21 nov.</time><a href="la-empatia-social/empatia/">La empatía social</a></li>
+    <li><time datetime="2020-11-22">22 nov.</time><a href="sobre-la-culpa/sobre-la-culpa/">Sobre la culpa</a></li>
+    <li><time datetime="2020-11-25">25 nov.</time><a href="la-desilusion/la-desilusion/">La desilusión</a></li>
+    <li><time datetime="2020-11-30">30 nov.</time><a href="la-angustia-3/la-angustia/">La angustia</a></li>
+    <li><time datetime="2020-12-15">15 dic.</time><a href="deseo-y-seduccion/seduccion/">Deseo y seducción</a></li>
+    <li><time datetime="2020-12-16">16 dic.</time><a href="la-ansiedad/ansiedad/">La ansiedad</a></li>
+    <li><time datetime="2020-12-20">20 dic.</time><a href="un-aspecto-de-la-terapia/terapia/">Un aspecto de la terapia</a></li>
+    <li><time datetime="2020-12-26">26 dic.</time><a href="establecer-relacion/establecer-relacion/">Establecer relación</a></li>
+    <li><time datetime="2020-12-29">29 dic.</time><a href="la-confianza-en-la-pareja/confianza-en-la-pareja/">La confianza en la pareja</a></li>
+  </ul><button type="button" class="mas">Cargar más</button></section>
+  <section class="anio" id="a2021" aria-labelledby="h2021"><h2 id="h2021">2021 <small>105 textos</small></h2><ul class="lista">
+    <li><time datetime="2021-01-09">9 ene.</time><a href="conocer-al-otro/conocer-al-otro/">Conocer al otro</a></li>
+    <li><time datetime="2021-01-14">14 ene.</time><a href="entendiendo-la-depresion/entendiendo-la-depresion/">Entendiendo la depresión</a></li>
+    <li><time datetime="2021-01-19">19 ene.</time><a href="la-tristeza/la-tristeza/">La tristeza</a></li>
+    <li><time datetime="2021-01-25">25 ene.</time><a href="el-estres/el-estres/">El estrés</a></li>
+    <li><time datetime="2021-02-03">3 feb.</time><a href="la-angustia-en-la-depresion/la-angustia-en-la-depresion/">La angustia en la depresión</a></li>
+    <li><time datetime="2021-02-07">7 feb.</time><a href="en-consulta/en-consulta/">En consulta</a></li>
+    <li><time datetime="2021-02-12">12 feb.</time><a href="sobre-la-memoria-2/sobre-la-memoria/">Sobre la memoria</a></li>
+    <li><time datetime="2021-02-13">13 feb.</time><a href="rostro-y-cara/cara-y-rostro/">Rostro y cara</a></li>
+    <li><time datetime="2021-02-16">16 feb.</time><a href="lo-que-mostramos-y-somos/lo-que-mostramos-y-somos/">Lo que mostramos y somos</a></li>
+    <li><time datetime="2021-02-18">18 feb.</time><a href="yo-como-persona/yo-como-persona/">Yo como persona</a></li>
+    <li><time datetime="2021-02-21">21 feb.</time><a href="como-saber-quien-soy/como-saber-quien-soy/">Como saber quién soy</a></li>
+    <li><time datetime="2021-02-23">23 feb.</time><a href="quien-soy-yo-2/quien-soy-yo/">¿Quién soy yo?</a></li>
+    <li><time datetime="2021-02-27">27 feb.</time><a href="porque-soy-como-soy/porque-soy-como-soy/">¿Porqué soy como soy?</a></li>
+    <li><time datetime="2021-02-28">28 feb.</time><a href="somos-lo-que-nos-hacen-ser/somos-lo-que-nos-hacen-ser/">Somos lo que nos hacen ser</a></li>
+    <li><time datetime="2021-03-05">5 mar.</time><a href="nunca-somos-neutrales/nunca-somos-neutrales/">Nunca somos neutrales</a></li>
+    <li><time datetime="2021-03-06">6 mar.</time><a href="realidad/la-realidad-los-otros/">Realidad</a></li>
+    <li><time datetime="2021-03-07">7 mar.</time><a href="cuerpo-y-sujeto/cuerpo-y-sujeto/">Cuerpo y sujeto</a></li>
+    <li><time datetime="2021-03-10">10 mar.</time><a href="somos-como-pretendemos-ser/somos-como-pretendemos-ser/">Somos como pretendemos ser</a></li>
+    <li><time datetime="2021-03-12">12 mar.</time><a href="esquema-corporal/esquema-corporal/">Esquema corporal</a></li>
+    <li><time datetime="2021-03-15">15 mar.</time><a href="lo-dicho-y-lo-expresado/lo-dicho-y-lo-expresado/">Lo dicho y lo expresado</a></li>
+    <li><time datetime="2021-03-16">16 mar.</time><a href="el-otro-y-yo/el-otro-y-yo/">El otro y yo</a></li>
+    <li><time datetime="2021-03-18">18 mar.</time><a href="la-identidad-2/la-identidad/">La identidad</a></li>
+    <li><time datetime="2021-03-22">22 mar.</time><a href="uno-mismo-va-siendo/uno-mismo-va-siendo/">Uno mismo va siendo</a></li>
+    <li><time datetime="2021-03-25">25 mar.</time><a href="el-sujeto-y-sus-yoes/el-sujeto-y-sus-yoes/">El sujeto y sus yoes</a></li>
+    <li><time datetime="2021-03-27">27 mar.</time><a href="manifestaciones-personales/manifestaciones-personales/">Manifestaciones personales</a></li>
+    <li><time datetime="2021-03-30">30 mar.</time><a href="la-memoria/la-memoria/">La memoria</a></li>
+    <li><time datetime="2021-03-31">31 mar.</time><a href="la-interpretacion-sobre-los-demas/la-interpretacion-sobre-los-demas/">La interpretación sobre los demás</a></li>
+    <li><time datetime="2021-04-01">1 abr.</time><a href="ser-uno-mismo-3/ser-uno-mismo/">Ser uno mismo</a></li>
+    <li><time datetime="2021-04-02">2 abr.</time><a href="en-psicoterapia/en-psicoterapia/">En psicoterapia</a></li>
+    <li><time datetime="2021-04-09">9 abr.</time><a href="4394-2/la-felicidad/"></a></li>
+    <li><time datetime="2021-04-13">13 abr.</time><a href="la-amistad-y-el-amor/la-amistad-y-el-amor/">La amistad y el amor</a></li>
+    <li><time datetime="2021-04-14">14 abr.</time><a href="yo-y-mi-contexto/yo-y-mi-contexto/">Yo y mi contexto</a></li>
+    <li><time datetime="2021-04-17">17 abr.</time><a href="las-cosas-son-lo-que-significan-para-mi/las-cosas-son-lo-que-significan-para-mi/">Las cosas son lo que significan para mí</a></li>
+    <li><time datetime="2021-04-23">23 abr.</time><a href="mi-realidad/mi-realidad/">Mi realidad</a></li>
+    <li><time datetime="2021-04-25">25 abr.</time><a href="nunca-debemos-considerar-un-problema-como-menor/en-consulta/">En consulta</a></li>
+    <li><time datetime="2021-04-27">27 abr.</time><a href="mi-realidad-2/la-identidad/">Mi realidad</a></li>
+    <li><time datetime="2021-05-01">1 may.</time><a href="la-intimidad-2/la-intimidad/">La intimidad</a></li>
+    <li><time datetime="2021-05-03">3 may.</time><a href="4475-2/confianza-en-uno-mismo/">Confianza en uno mismo</a></li>
+    <li><time datetime="2021-05-08">8 may.</time><a href="el-engano/el-engano/">El engaño</a></li>
+    <li><time datetime="2021-05-11">11 may.</time><a href="identidad-e-identidades/la-identidad/">Identidad e identidades</a></li>
+    <li><time datetime="2021-05-18">18 may.</time><a href="origen-de-la-depresion/depresion/">Origen de la depresión</a></li>
+    <li><time datetime="2021-05-23">23 may.</time><a href="la-ansiedad-2/ansiedad/">La ansiedad</a></li>
+    <li><time datetime="2021-05-25">25 may.</time><a href="los-sentimientos-de-culpa/los-sentimientos-de-culpa/">Los sentimientos de culpa</a></li>
+    <li><time datetime="2021-05-31">31 may.</time><a href="en-la-depresion/depresion/">En la depresión</a></li>
+    <li><time datetime="2021-06-07">7 jun.</time><a href="las-palabras-y-lo-que-de-mi-dicen/conocer-al-otro/">Las palabras y lo que de mi dicen</a></li>
+    <li><time datetime="2021-06-09">9 jun.</time><a href="quien-soy-yo-3/quien-soy-yo/">Quién soy yo</a></li>
+    <li><time datetime="2021-06-15">15 jun.</time><a href="sobre-la-conducta/la-conducta/">Sobre la conducta</a></li>
+    <li><time datetime="2021-06-16">16 jun.</time><a href="la-entrevista-de-trabajo/la-entrevista-de-trabajo/">La entrevista de trabajo</a></li>
+    <li><time datetime="2021-06-18">18 jun.</time><a href="la-entrevista-de-trabajo-2/la-entrevista-de-trabajo/">La entrevista de trabajo – 2</a></li>
+    <li><time datetime="2021-06-19">19 jun.</time><a href="la-entrevista-de-trabajo-3/la-entrevista-de-trabajo/">La entrevista de trabajo 3</a></li>
+    <li><time datetime="2021-06-22">22 jun.</time><a href="psicologia-infantil-y-adulta/psicologia-infantil-y-adulta/">Psicología infantil y adulta</a></li>
+    <li><time datetime="2021-06-27">27 jun.</time><a href="los-yoes-de-la-persona/el-sujeto-y-sus-yoes/">Los yoes de la persona</a></li>
+    <li><time datetime="2021-07-02">2 jul.</time><a href="sueno-y-fantasia/sueno-y-fantasia/">Sueño y fantasía</a></li>
+    <li><time datetime="2021-07-06">6 jul.</time><a href="la-persona-y-su-manifestacion/el-ser-humano-y-sus-situaciones/">La persona y su manifestación</a></li>
+    <li><time datetime="2021-07-10">10 jul.</time><a href="en-la-adolescencia/adolescencia/">En la adolescencia</a></li>
+    <li><time datetime="2021-07-11">11 jul.</time><a href="interpretacion-de-la-persona-como-sujeto/conocer-al-otro/">Interpretación de la persona como sujeto</a></li>
+    <li><time datetime="2021-07-14">14 jul.</time><a href="la-memoria-2/la-memoria/">La memoria</a></li>
+    <li><time datetime="2021-07-18">18 jul.</time><a href="donde-se-fabrica-uno-mismo/conocer-al-otro/">¿Donde se fabrica uno mismo?</a></li>
+    <li><time datetime="2021-08-12">12 ago.</time><a href="los-celos/los-celos/">Los celos</a></li>
+    <li><time datetime="2021-08-15">15 ago.</time><a href="crisis/crisis/">Crisis</a></li>
+    <li><time datetime="2021-08-16">16 ago.</time><a href="los-suenos/los-suenos/">Los sueños</a></li>
+    <li><time datetime="2021-08-23">23 ago.</time><a href="la-psicoterapia-2/en-psicoterapia/">La psicoterapia</a></li>
+    <li><time datetime="2021-08-28">28 ago.</time><a href="cuerpo-y-mente-2/cuerpo-y-sujeto/">Cuerpo y mente</a></li>
+    <li><time datetime="2021-08-29">29 ago.</time><a href="amigos-intimos/la-intimidad/">Intimidad</a></li>
+    <li><time datetime="2021-09-02">2 sept.</time><a href="enamorarse/enamorarse/">Enamorarse</a></li>
+    <li><time datetime="2021-09-03">3 sept.</time><a href="depresion-y-sexo/depresion/">Depresión y sexo</a></li>
+    <li><time datetime="2021-09-05">5 sept.</time><a href="desconfianza/confianza-en-la-pareja/">Desconfianza</a></li>
+    <li><time datetime="2021-09-07">7 sept.</time><a href="creencias/creencias/">Creencias</a></li>
+    <li><time datetime="2021-09-09">9 sept.</time><a href="en-psicologia-3/psicologia/">En psicología</a></li>
+    <li><time datetime="2021-09-11">11 sept.</time><a href="diagnosticados-y-medidos/manifestaciones-personales/">Diagnosticados y medidos</a></li>
+    <li><time datetime="2021-09-12">12 sept.</time><a href="cosas-de-psicologia/cosas-de-psicologia/">Cosas de psicología</a></li>
+    <li><time datetime="2021-09-13">13 sept.</time><a href="adaptarse-o-morir/adaptarse/">Adaptarse o morir</a></li>
+    <li><time datetime="2021-09-14">14 sept.</time><a href="la-palabra-2/technology/">La palabra</a></li>
+    <li><time datetime="2021-09-15">15 sept.</time><a href="adicciones-menores/creencias/">Adicciones menores</a></li>
+    <li><time datetime="2021-09-16">16 sept.</time><a href="sufrimiento-psiquico/en-consulta/">Sufrimiento psíquico</a></li>
+    <li><time datetime="2021-09-17">17 sept.</time><a href="matrimonio-entre-iguales-2/matrimonio-entre-iguales/">Matrimonio entre iguales</a></li>
+    <li><time datetime="2021-09-19">19 sept.</time><a href="sexo-y-genero/sexo-y-genero/">Sexo y género</a></li>
+    <li><time datetime="2021-09-22">22 sept.</time><a href="estres-laboral-2/marketing/">Estrés laboral</a></li>
+    <li><time datetime="2021-09-24">24 sept.</time><a href="lo-normal/lo-normal/">Lo normal</a></li>
+    <li><time datetime="2021-09-27">27 sept.</time><a href="el-maltrato-2/el-maltrato/">El maltrato</a></li>
+    <li><time datetime="2021-09-30">30 sept.</time><a href="los-consejos/consejos/">Los consejos</a></li>
+    <li><time datetime="2021-09-30">30 sept.</time><a href="agujeros-humanos/agujeros/">Agujeros humanos</a></li>
+    <li><time datetime="2021-10-04">4 oct.</time><a href="respeto/sin-categoria/">Respeto</a></li>
+    <li><time datetime="2021-10-04">4 oct.</time><a href="personalidad/sin-categoria/">Personalidad</a></li>
+    <li><time datetime="2021-10-05">5 oct.</time><a href="terapia/terapia/">Terapia</a></li>
+    <li><time datetime="2021-10-07">7 oct.</time><a href="cuidarse-2/sin-categoria/">Cuidarse</a></li>
+    <li><time datetime="2021-10-08">8 oct.</time><a href="escribir-2/escribir/">Escribir</a></li>
+    <li><time datetime="2021-10-10">10 oct.</time><a href="la-culpa-2/la-culpa/">La culpa</a></li>
+    <li><time datetime="2021-10-15">15 oct.</time><a href="mi-conducta/la-conducta/">Mi conducta</a></li>
+    <li><time datetime="2021-10-18">18 oct.</time><a href="conocete-a-ti-mismo/conocerse/">Conócete a ti mismo</a></li>
+    <li><time datetime="2021-10-19">19 oct.</time><a href="la-envidia-2/la-envidia/">La envidia</a></li>
+    <li><time datetime="2021-10-30">30 oct.</time><a href="tranquilidad-2/tranquilidad/">Tranquilidad</a></li>
+    <li><time datetime="2021-11-06">6 nov.</time><a href="identidad-de-genero-2/sexo-y-genero/">Identidad de género</a></li>
+    <li><time datetime="2021-11-08">8 nov.</time><a href="e-la-locura/locura/">En la locura</a></li>
+    <li><time datetime="2021-11-11">11 nov.</time><a href="autenticidad/autenticidad/">Autenticidad</a></li>
+    <li><time datetime="2021-11-16">16 nov.</time><a href="perdonar/el-perdon/">Perdonar</a></li>
+    <li><time datetime="2021-11-17">17 nov.</time><a href="recordar-2/recordar/">Recordar</a></li>
+    <li><time datetime="2021-11-22">22 nov.</time><a href="el-deseo-3/el-deseo/">El deseo</a></li>
+    <li><time datetime="2021-11-27">27 nov.</time><a href="despacio-2/despacio/">Despacio</a></li>
+    <li><time datetime="2021-12-11">11 dic.</time><a href="la-vejez-2/la-vejez/">La vejez</a></li>
+    <li><time datetime="2021-12-13">13 dic.</time><a href="la-felicidad-2/la-felicidad/">La felicidad</a></li>
+    <li><time datetime="2021-12-18">18 dic.</time><a href="los-celos-2/los-celos/">Los celos</a></li>
+    <li><time datetime="2021-12-21">21 dic.</time><a href="la-vida-2/la-vida/">La vida</a></li>
+    <li><time datetime="2021-12-24">24 dic.</time><a href="la-clinica/a/">La clínica</a></li>
+    <li><time datetime="2021-12-30">30 dic.</time><a href="lo-no-humano/lo-no-humano/">Lo no humano</a></li>
+  </ul><button type="button" class="mas">Cargar más</button></section>
+  <section class="anio" id="a2022" aria-labelledby="h2022"><h2 id="h2022">2022 <small>45 textos</small></h2><ul class="lista">
+    <li><time datetime="2022-01-05">5 ene.</time><a href="la-verdad/la-verdad/">La verdad</a></li>
+    <li><time datetime="2022-01-08">8 ene.</time><a href="secreto-profesional/secreto-profesional/">Secreto profesional</a></li>
+    <li><time datetime="2022-01-15">15 ene.</time><a href="la-desconfianza/sin-categoria/">La desconfianza</a></li>
+    <li><time datetime="2022-01-21">21 ene.</time><a href="amar/sin-categoria/">Amar</a></li>
+    <li><time datetime="2022-01-27">27 ene.</time><a href="ser-positivo/ser-positivo/">Ser positivo</a></li>
+    <li><time datetime="2022-02-02">2 feb.</time><a href="tratamiento-psicologico/terapia/">Tratamiento psicológico</a></li>
+    <li><time datetime="2022-02-05">5 feb.</time><a href="autenticidad-2/autenticidad/">Autenticidad</a></li>
+    <li><time datetime="2022-02-14">14 feb.</time><a href="religion-y-deseo/el-deseo/">Religión y deseo</a></li>
+    <li><time datetime="2022-02-18">18 feb.</time><a href="la-vida-3/la-vida/">La vida</a></li>
+    <li><time datetime="2022-02-21">21 feb.</time><a href="escucharse-2/el-ser-humano-y-sus-situaciones/">Escucharse</a></li>
+    <li><time datetime="2022-03-01">1 mar.</time><a href="de-psicologia/cosas-de-psicologia/">De psicología</a></li>
+    <li><time datetime="2022-03-03">3 mar.</time><a href="arte-y-locura/locura/">Arte y locura</a></li>
+    <li><time datetime="2022-03-08">8 mar.</time><a href="la-verguenza-3/la-verguenza/">La vergüenza</a></li>
+    <li><time datetime="2022-03-14">14 mar.</time><a href="danos-personales-2/danos-personales/">Daños personales</a></li>
+    <li><time datetime="2022-03-25">25 mar.</time><a href="la-ayuda/la-ayuda/">La ayuda</a></li>
+    <li><time datetime="2022-03-28">28 mar.</time><a href="el-tiempo-2/el-tiempo/">El tiempo</a></li>
+    <li><time datetime="2022-04-05">5 abr.</time><a href="psicologos-2/sin-categoria/">Psicologos</a></li>
+    <li><time datetime="2022-04-11">11 abr.</time><a href="el-deseo-4/el-deseo/">El deseo</a></li>
+    <li><time datetime="2022-04-12">12 abr.</time><a href="la-enfermedad/sin-categoria/">La enfermedad</a></li>
+    <li><time datetime="2022-04-26">26 abr.</time><a href="la-prostitucion/la-prostitucion/">La prostitución</a></li>
+    <li><time datetime="2022-05-03">3 may.</time><a href="hablando-2/hablando/">Hablando</a></li>
+    <li><time datetime="2022-05-10">10 may.</time><a href="locura-y-fe-2/locura/">Locura y fe</a></li>
+    <li><time datetime="2022-05-18">18 may.</time><a href="la-diferencia-sexual/sexo-y-genero/">La diferencia sexual</a></li>
+    <li><time datetime="2022-05-24">24 may.</time><a href="los-test-2/los-test/">Los test</a></li>
+    <li><time datetime="2022-05-30">30 may.</time><a href="sentido-comun-2/sentido-comun/">Sentido común</a></li>
+    <li><time datetime="2022-06-07">7 jun.</time><a href="en-consulta-2/en-consulta/">En consulta</a></li>
+    <li><time datetime="2022-06-18">18 jun.</time><a href="cuerpo-y-mente-3/cuerpo-y-mente/">Cuerpo y mente</a></li>
+    <li><time datetime="2022-06-22">22 jun.</time><a href="ansiedad/ansiedad/">Ansiedad</a></li>
+    <li><time datetime="2022-06-25">25 jun.</time><a href="ansiedad-2/ansiedad/">Ansiedad</a></li>
+    <li><time datetime="2022-06-30">30 jun.</time><a href="consulta-psicologica-2/en-consulta/">Consulta psicológica</a></li>
+    <li><time datetime="2022-07-12">12 jul.</time><a href="tiempo-y-trauma-2/el-ser-humano-y-sus-situaciones/">Tiempo y trauma</a></li>
+    <li><time datetime="2022-07-18">18 jul.</time><a href="la-autoestima/autoestima/">La autoestima</a></li>
+    <li><time datetime="2022-07-26">26 jul.</time><a href="la-empatia-3/empatia/">La empatía</a></li>
+    <li><time datetime="2022-07-27">27 jul.</time><a href="formalidades/formalidades/">Formalidades</a></li>
+    <li><time datetime="2022-08-11">11 ago.</time><a href="tiempo-y-trauma-3/tiempo-y-trauma/">Tiempo y trauma</a></li>
+    <li><time datetime="2022-08-25">25 ago.</time><a href="la-antipatia/la-antipatia/">La antipatía</a></li>
+    <li><time datetime="2022-08-30">30 ago.</time><a href="el-duelo-2/el-duelo/">El duelo</a></li>
+    <li><time datetime="2022-09-07">7 sept.</time><a href="ingenieria-de-conducta/ingenieria-de-conducta/">Ingenieria de conducta</a></li>
+    <li><time datetime="2022-09-11">11 sept.</time><a href="la-locura/locura/">La locura</a></li>
+    <li><time datetime="2022-09-20">20 sept.</time><a href="la-vida-4/la-vida/">La vida</a></li>
+    <li><time datetime="2022-10-04">4 oct.</time><a href="la-venganza-2/la-venganza/">La venganza</a></li>
+    <li><time datetime="2022-10-18">18 oct.</time><a href="el-dolor-psicologico/el-dolor-psicologico/">El dolor psicológico</a></li>
+    <li><time datetime="2022-11-02">2 nov.</time><a href="indecision/indecision/">Indecisión</a></li>
+    <li><time datetime="2022-11-28">28 nov.</time><a href="en-psicologia-4/psicologia/">En psicología</a></li>
+    <li><time datetime="2022-12-28">28 dic.</time><a href="conocerse-2/conocerse/">Conocerse</a></li>
+  </ul><button type="button" class="mas">Cargar más</button></section>
+  <section class="anio" id="a2023" aria-labelledby="h2023"><h2 id="h2023">2023 <small>1 texto</small></h2><ul class="lista">
+    <li><time datetime="2023-01-12">12 ene.</time><a href="culpa-y-verguenza-2/la-culpa/">Culpa y vergüenza</a></li>
+  </ul></section>
+  <a class="volver" href="../blog.html">← Volver al blog</a>
+<script>
+(function(){
+  var N=6, secs=[].slice.call(document.querySelectorAll('.anio')), todos=document.getElementById('todos');
+  function poner(sec,n){
+    var li=sec.querySelectorAll('.lista li'), b=sec.querySelector('.mas');
+    for(var i=0;i<li.length;i++) li[i].classList.toggle('oc', i>=n);
+    sec.dataset.n=n;
+    if(b) b.hidden = n>=li.length;
+  }
+  secs.forEach(function(sec){
+    poner(sec,N);
+    var b=sec.querySelector('.mas');
+    if(b) b.addEventListener('click',function(){poner(sec,+sec.dataset.n+N);});
+  });
+  todos.addEventListener('click',function(){
+    var ver=todos.getAttribute('aria-pressed')!=='true';
+    secs.forEach(function(sec){poner(sec, ver?1e4:N);});
+    todos.setAttribute('aria-pressed', ver?'true':'false');
+    todos.textContent = ver?'Ver menos':'Ver todos';
+  });
+})();
+</script>
+</main>
+<footer class="pie">
+  <div class="pie-grid">
+    <div><p class="pie-logo">Symploké</p><p>Psicología en Madrid centro y online.<br>Presencial en Koiné.</p></div>
+    <div><p class="pie-tit">Dónde</p><p>Calle de Martín de Vargas, 5<br>28005 Madrid<br>Metro Embajadores</p><p class="pie-mas"><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20de%20Mart%C3%ADn%20de%20Vargas%205%2C%2028005%20Madrid" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a></p></div>
+    <div><p class="pie-tit">Contacto</p><p><a href="tel:+34696519162">696 519 162</a><br><a href="https://wa.me/34696519162" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:info@tupsicologoenmadrid.es">info@tupsicologoenmadrid.es</a></p><p class="pie-mas">Lunes a sábado, de 8:00 a 22:00</p></div>
+    <nav aria-label="Pie"><p class="pie-tit">La web</p><p><a href="../terapia.html">Terapias</a><br><a href="../quienes-somos.html">Quiénes somos</a><br><a href="../blog.html">Blog</a><br><a href="../contacto.html">Pedir primera cita</a><br><a href="../privacidad.html">Política de privacidad</a><br><a href="../aviso-legal.html">Aviso legal</a></p></nav>
+  </div>
+  <div class="pie-legal"><span>Daniel de la Torre Díaz · Psicólogo general sanitario · Colegiado M-28688</span><span>Centro sanitario autorizado nº CS19975 · © 2013–<span data-anio>2026</span> Symploké</span></div>
+</footer>
+<script>/* año final automático en el pie; la web tupsicologoenmadrid.es es de 2013 */document.querySelectorAll("[data-anio]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+
+<script src="../vendor/lenis.min.js"></script>
+<script src="../comun.js"></script>
+</body>
+</html>

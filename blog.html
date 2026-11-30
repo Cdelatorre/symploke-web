@@ -18,11 +18,9 @@
        el botón «Ver N artículos más» enseña el resto. Con filtro se ven todas las de ese tema.
      · Las tarjetas ocultas siguen en el HTML (display:none), así que todos los enlaces existen para Google.
   3. EL PENSAMIENTO DE LOS JUEVES, COMO ARCHIVO DE AUTOR (.pj)
-     · Franja con retrato, dedicatoria, botón al archivo y temas para empezar.
+     · Franja con retrato, dedicatoria y botón al archivo (sin temas: decidido 2026-11-30, el archivo va solo por fechas).
      · POR RELLENAR: «[Nombre]» (dos veces), la foto o retrato (.pj .foto) y el texto de la dedicatoria (marcado .draft).
-     · Los enlaces apuntan a pruebas/blog-anterior.html (la prueba del archivo): cambiar al destino final.
-     · Los temas y sus números salen de blog-antiguo/inventario.csv (columna «tema del blog»). Hoy todos llevan al archivo
-       sin filtrar; lo suyo es que cada uno abra el archivo ya filtrado por ese tema.
+     · El botón lleva a el-pensamiento-de-los-jueves/ (lo genera herramientas/jueves.py: archivo por años y los 455 textos).
   También nuevo en el <head>: el <title> lleva el nombre del blog y hay <meta name="description"> (blog.html no tenía).
   Con «reducir movimiento» activado en el sistema no hay animaciones.
 -->
@@ -201,19 +199,13 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
 
 /* --- 3. el pensamiento de los jueves: archivo de autor --- */
 .pj{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4.5vw,64px) clamp(64px,8vw,100px)}
-.pj .caja{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:clamp(22px,3.4vw,48px);align-items:center;padding:clamp(28px,4.4vw,60px);background:var(--soft);border:1px solid var(--line);border-radius:28px}
+.pj .caja{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:center;padding:clamp(28px,4.4vw,60px);background:var(--soft);border:1px solid var(--line);border-radius:28px}
 .pj .foto{width:clamp(96px,11vw,150px);aspect-ratio:1;border-radius:50%;border:2px dashed var(--brand);display:grid;place-items:center;font:600 11px/1.2 'DM Sans',sans-serif;letter-spacing:.5px;color:var(--brandink);text-align:center;background:var(--bg);overflow:hidden}
 .pj .foto img{width:100%;height:100%;object-fit:cover}
 .pj .k{margin:0 0 14px;font:600 12px/1 'DM Sans',sans-serif;letter-spacing:.9px;text-transform:uppercase;color:var(--brandink)}
 .pj h2{font-size:clamp(32px,3.6vw,50px);line-height:1.02;margin:0}
 .pj .ded{max-width:560px;margin:14px 0 0;font-size:17px;line-height:1.5;color:var(--ink2)}
 .pj .btn{margin-top:22px}
-.pj .tms-t{margin:0 0 12px;font-size:14px;color:var(--ink2)}
-.pj .tms{display:flex;flex-wrap:wrap;gap:8px}
-.pj .tms a{font:500 14px/1 'DM Sans',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 14px;text-decoration:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
-.pj .tms a i{font-style:normal;font-size:12px;color:var(--ink2);margin-left:4px}
-.pj .tms a:hover,.pj .tms a:focus-visible{background:#5FE3A8;border-color:#5FE3A8;color:#10241C}
-.pj .tms a:hover i,.pj .tms a:focus-visible i{color:#10241C}
 
 
 @media (max-width:860px){
@@ -271,7 +263,7 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
 'use strict';
 var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var ARR=' <span class="arr" aria-hidden="true">→</span>';
-var ARCHIVO='pruebas/blog-anterior.html';   // la prueba del archivo. CAMBIAR al destino final de «El pensamiento de los jueves»
+var ARCHIVO='el-pensamiento-de-los-jueves/';   // archivo generado por herramientas/jueves.py
 var corta=function(d){return d.replace(/\s*(Centro sanitario en )?Madrid y online\.?\s*$/,'');};
 
 /* telar de la cabecera (el de la propuesta original, inclinado): urdimbre vertical verde y trama horizontal clara.
@@ -317,9 +309,7 @@ h+='<section class="related blist"><div class="grid" id="grid">'+BLOG.map(functi
 h+='<section class="pj" aria-labelledby="pj-t"><div class="caja">'
  +'<div class="foto">FOTO O<br>RETRATO</div>'   // sustituir por <img src="…" alt="[Nombre]">
  +'<div><p class="k">Archivo de [Nombre] · 2014–2023</p><h2 id="pj-t">El pensamiento de los jueves</h2><p class="ded">Los textos de quien cofundó este proyecto. No siempre coinciden con cómo trabajamos hoy; los guardamos enteros, con su fecha, porque de ahí venimos. <span class="draft">texto provisional</span></p><a class="btn primary" href="'+ARCHIVO+'">Entrar en el archivo · 455 textos'+ARR+'</a></div>'
- +'<div><p class="tms-t">Por dónde empezar:</p><div class="tms">'
- +[['Sentimientos y emociones',81],['Identidad',67],['Psicoterapia',45],['Vida cotidiana',37],['Relaciones',34],['Sociedad y cultura',30],['Locura',19]].map(function(t){return '<a href="'+ARCHIVO+'">'+t[0]+' <i>'+t[1]+'</i></a>';}).join('')
- +'</div></div></div></section>';
+ +'</div></section>';
 document.getElementById('page').innerHTML=h;
 
 /* ---- lista: filtro por tema, destacado y «ver más» ---- */

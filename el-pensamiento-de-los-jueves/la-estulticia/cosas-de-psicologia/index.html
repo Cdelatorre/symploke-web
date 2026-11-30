@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><!-- versión de pruebas (GitHub Pages): la versión del traslado se genera con herramientas/jueves.py --traslado -->
+<title>La estulticia · El pensamiento de los jueves</title>
+<meta name="description" content="La estulticia, es la necedad, la estupidez. También la sandez y la bobería. Erasmo confundió los términos cuando denominaba estulticia a la locura. El…">
+<link rel="stylesheet" href="../../../fuentes/fuentes.css">
+<link rel="stylesheet" href="../../../comun.css">
+<script>try{var t=localStorage.getItem('symploke-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF; --ink:#10241C; --ink2:#33433C; --brand:#009966; --brandink:#007A50;
+  --line:#DCEBE4; --soft:#EEF8F3; --btntext:#FFFFFF; --field:#F1F4F2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+    --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1712; --ink:#EAF4EF; --ink2:#B6CCC2; --brand:#34C990; --brandink:#7FE0B9;
+  --line:#1D372C; --soft:#10251C; --btntext:#052018; --field:#13261E;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0;color:var(--ink)}
+.nav{position:sticky;top:0;z-index:20;height:96px;display:flex;align-items:center;gap:14px;padding:0 clamp(20px,4.5vw,64px) 0 clamp(14px,1.8vw,26px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:14px;font-family:'DM Serif Display',Georgia,serif;font-size:38px;line-height:1;color:var(--brandink);text-decoration:none}
+.links{margin-left:auto;display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--ink2)}
+.links a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 17px/1 'DM Sans',sans-serif;padding:18px 30px;border-radius:999px;border:2px solid var(--brand);text-decoration:none;cursor:pointer;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--btnbg,var(--brand));color:var(--btntext)}
+.btn.ghost{background:transparent;color:var(--brandink);padding:16px 28px}
+.btn.small{font-size:15px;padding:12px 22px}
+footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
+
+/* «El pensamiento de los jueves» (herramientas/jueves.py, 2026-11-30): archivo por años y textos del blog antiguo */
+.pj{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,88px) clamp(20px,4.5vw,64px) clamp(64px,8vw,100px)}
+.pj .k{display:inline-block;margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--brandink);text-decoration:none}
+.pj a.k:hover{text-decoration:underline;text-underline-offset:4px}
+.pj h1{font-size:clamp(38px,3.6vw,52px);line-height:1;letter-spacing:-.5px;margin:0 0 14px}
+.pj .meta{margin:0 0 32px;color:var(--ink2);font-size:15px}
+/* archivo */
+.anios{position:sticky;top:96px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:12px 0;background:var(--bg)}
+.anios a{font-size:14px;font-weight:600;color:var(--brandink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px}
+.anios a:hover{border-color:var(--brand);background:var(--soft)}
+.anios button{font:600 14px/1 'DM Sans',sans-serif;color:var(--btntext);background:var(--btnbg,var(--brand));border:1.5px solid var(--brand);border-radius:999px;padding:8px 14px;cursor:pointer}
+.anios button[aria-pressed="true"]{background:transparent;color:var(--brandink)}
+.lista li.oc{display:none}
+.mas{display:block;margin:14px 0 0;font:600 15px/1 'DM Sans',sans-serif;color:var(--brandink);background:transparent;border:2px solid var(--brand);border-radius:999px;padding:11px 20px;cursor:pointer}
+.mas:hover{background:var(--soft)}
+.anio{scroll-margin-top:170px}
+.anio h2{font-size:clamp(28px,2.6vw,36px);margin:36px 0 6px;display:flex;align-items:baseline;gap:12px}
+.anio h2 small{font:500 14px/1 'DM Sans',sans-serif;color:var(--ink2)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
+.lista time{color:var(--ink2);font-size:14px;padding-top:2px;white-space:nowrap}
+.lista a{color:var(--ink);text-decoration:none}
+.lista a:hover{color:var(--brandink);text-decoration:underline;text-underline-offset:3px}
+.volver{display:inline-block;margin-top:40px;font-weight:600;color:var(--brandink)}
+/* texto */
+.texto{font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:var(--ink)}
+.texto p{margin:0 0 1em}
+.texto h3{font-size:clamp(22px,2vw,27px);margin:1.4em 0 .5em}
+.texto blockquote{margin:1.2em 0;padding:0 0 0 18px;border-left:3px solid var(--hero,#5FE3A8);color:var(--ink2)}
+.texto ul,.texto ol{margin:0 0 1em;padding-left:1.3em}
+.texto a{color:var(--brandink)}
+.sigue{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:48px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.sigue a{display:block;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.35}
+.sigue a span{display:block;font-size:13px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--brandink);margin-bottom:4px}
+.sigue a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.sigue strong{font-weight:500}
+.sigue .sig{text-align:right;grid-column:2}
+@media (max-width:860px){ .anios{top:76px} .anio{scroll-margin-top:150px} }
+@media (max-width:560px){ .sigue{grid-template-columns:1fr} .sigue .sig{grid-column:1;text-align:left} .lista li{grid-template-columns:4.6em 1fr;font-size:16px} }
+@media (max-width:860px){
+  .links{display:none}
+  .brand{font-size:26px;gap:8px}
+  .brand svg{width:48px;height:48px}
+  .nav{height:76px}
+  .nav .btn.small{margin-left:auto;white-space:nowrap;padding:10px 14px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../../../test1.html" aria-label="Symploké, inicio">
+    <svg width="64" height="64" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g transform="rotate(45 100 100)"><rect x="44" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="86" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="128" y="32" width="28" height="136" fill="#009966" rx="6"></rect><rect x="29.5" y="41.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="44" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="83.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="86" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="29.5" y="125.5" width="141" height="33" style="fill:var(--bg)" rx="8.5"></rect><rect x="32" y="128" width="136" height="28" fill="#5FE3A8" rx="6"></rect><rect x="41.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="41.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="43.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="83.5" y="86" width="33" height="28" style="fill:var(--bg)"></rect><rect x="85.4" y="82.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="44" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="40.7" width="29.2" height="34.6" fill="#009966"></rect><rect x="125.5" y="128" width="33" height="28" style="fill:var(--bg)"></rect><rect x="127.4" y="124.7" width="29.2" height="34.6" fill="#009966"></rect></g></svg>
+    Symploké
+  </a>
+  <nav class="links" aria-label="Principal"><a href="../../../test1.html#como">Cómo trabajamos</a><a href="../../../terapia.html">Terapias</a><a href="../../../quienes-somos.html">Quiénes somos</a><a href="../../../blog.html">Blog</a></nav>
+  <a class="btn primary small" href="../../../contacto.html"><span>Pedir<span class="nav-largo"> primera</span> cita</span></a>
+</header>
+
+<main class="pj">
+  <a class="k" href="../../">El pensamiento de los jueves</a>
+  <h1>La estulticia</h1>
+  <p class="meta"><time datetime="2019-10-14">14 de octubre de 2019</time></p>
+  <div class="texto">
+<p>La estulticia, es la necedad, la estupidez. También la sandez y la bobería.</p>
+<p>Erasmo confundió los términos cuando denominaba estulticia a la locura.</p>
+<p>El loco, no es estulto, nada más lejos. El loco, por lo común, es persona inteligente, muy por encima de lo que es común. Piénsese que la locura, es la forma <em>más personal</em> de vivir, ya que el loco “vive según él”: literalmente “hace su vida”.</p>
+<p>El estulto, en cambio, generalmente complica la vida porque en su necedad, complejiza las cosas sencillas solo para aparentar ser lo que no es… ni será.</p>
+<p>El loco en cambio vive a su aire, solo para sí, sin que le importen mucho los pareceres de los demás sobre él. En esto es en lo que yerra Erasmo.</p>
+<p>Esto no le pasa al bobo, que en su estulticia, pretende hacerse protagonista, sin serlo, ocurriendo que con su estupidez, suela intervenir a destiempo e inoportunamente en asuntos para los que no ha sido convocado, atreviéndose, incluso, a aportar alguna insensatez que propone como solución original, acompañando la misma de una “risa a medias” en su rostro,  que solo a él divierte y que se pudiera vivir hasta indecente entre los que le presten atención –si es el caso-.</p>
+<p>No obstante todo lo anterior, casi nunca hay maldad en la estulticia, y sin embargo,  sí que cuenta con un potencial nocivo para cualquiera de los actos que propone. Además  suele acontecer que la gente más boba, resulta ser la que todo lo sabe … siendo entonces cuando conviene poner “pies en Polvorosa” y alejarse tanto como sea posible  de sus sugerencias y proposiciones, pues solo él, en su estulticia, las valora como prácticas y posibles, no aceptando críticas ninguna a las que, por otro lado, suele ser indolente.</p>
+<p>Cuentan con un privilegio, eso sí, extraordinario con respecto a los demás de los mortales, y es que, en general, no tienen preocupaciones ni agobios; algo verdaderamente envidiable  si no fuera por el resto de características que configuran su manera de ser: sosa, anodina,  insulsa, simplona y gazmoña.</p>
+<p>No sé si preocupación y agobio, que tanto malestar procuran en unos, y que en estos que comento no se dan, puedan ser, en comparación con lo anterior, una auténtica Bendición de  Dios… tanto para unos como  para otros.</p>
+  </div>
+  <nav class="sigue" aria-label="Más textos"><a href="../../el-desasosiego/cuestiones-de-psicologia/"><span>← Anterior</span><strong>El desasosiego</strong></a><a class="sig" href="../../el-desasosiego-2/cuestiones-de-psicologia/"><span>Siguiente →</span><strong>El desasosiego</strong></a></nav>
+  <a class="volver" href="../../">Ver todos los textos</a>
+</main>
+<footer class="pie">
+  <div class="pie-grid">
+    <div><p class="pie-logo">Symploké</p><p>Psicología en Madrid centro y online.<br>Presencial en Koiné.</p></div>
+    <div><p class="pie-tit">Dónde</p><p>Calle de Martín de Vargas, 5<br>28005 Madrid<br>Metro Embajadores</p><p class="pie-mas"><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20de%20Mart%C3%ADn%20de%20Vargas%205%2C%2028005%20Madrid" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a></p></div>
+    <div><p class="pie-tit">Contacto</p><p><a href="tel:+34696519162">696 519 162</a><br><a href="https://wa.me/34696519162" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:info@tupsicologoenmadrid.es">info@tupsicologoenmadrid.es</a></p><p class="pie-mas">Lunes a sábado, de 8:00 a 22:00</p></div>
+    <nav aria-label="Pie"><p class="pie-tit">La web</p><p><a href="../../../terapia.html">Terapias</a><br><a href="../../../quienes-somos.html">Quiénes somos</a><br><a href="../../../blog.html">Blog</a><br><a href="../../../contacto.html">Pedir primera cita</a><br><a href="../../../privacidad.html">Política de privacidad</a><br><a href="../../../aviso-legal.html">Aviso legal</a></p></nav>
+  </div>
+  <div class="pie-legal"><span>Daniel de la Torre Díaz · Psicólogo general sanitario · Colegiado M-28688</span><span>Centro sanitario autorizado nº CS19975 · © 2013–<span data-anio>2026</span> Symploké</span></div>
+</footer>
+<script>/* año final automático en el pie; la web tupsicologoenmadrid.es es de 2013 */document.querySelectorAll("[data-anio]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
+
+<script src="../../../vendor/lenis.min.js"></script>
+<script src="../../../comun.js"></script>
+</body>
+</html>
