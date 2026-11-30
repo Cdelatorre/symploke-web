@@ -5,3 +5,5 @@ blog-antiguo-completo-con-fotos.pdf
 
 # Contraseña del correo del formulario: solo en el servidor, NUNCA en git (repo público)
 config-correo.php
+# Datos de Search Console (solo en el ordenador)
+traslado/search-console-*/
