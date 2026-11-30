@@ -176,6 +176,14 @@ def leer():
     return textos
 
 
+def adelanto(cuerpo, n=140):
+    """Las primeras palabras del texto, cortadas en una palabra entera."""
+    s = texto_plano(cuerpo)
+    if len(s) <= n:
+        return s
+    return s[:n].rsplit(' ', 1)[0].rstrip(' ,;:.–-') + '…'
+
+
 def fecha_larga(pub):
     a, m, d = pub[:10].split('-')
     return '%d de %s de %s' % (int(d), MESES[int(m) - 1], a)
@@ -225,14 +233,14 @@ CSS_PROPIO = r'''
 .lista li.oc{display:none}
 .mas{display:block;margin:14px 0 0;font:600 15px/1 'DM Sans',sans-serif;color:var(--brandink);background:transparent;border:2px solid var(--brand);border-radius:999px;padding:11px 20px;cursor:pointer}
 .mas:hover{background:var(--soft)}
-.anio{scroll-margin-top:170px}
 .anio h2{font-size:clamp(28px,2.6vw,36px);margin:36px 0 6px;display:flex;align-items:baseline;gap:12px}
 .anio h2 small{font:500 14px/1 'DM Sans',sans-serif;color:var(--ink2)}
 .lista{list-style:none;margin:0;padding:0}
-.lista li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
+.lista li{display:grid;grid-template-columns:5.2em 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.35}
 .lista time{color:var(--ink2);font-size:14px;padding-top:2px;white-space:nowrap}
 .lista a{color:var(--ink);text-decoration:none}
 .lista a:hover{color:var(--brandink);text-decoration:underline;text-underline-offset:3px}
+.lista .ade{margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}   /* adelanto: las primeras palabras del texto (decidido 2026-12-01) */
 .volver{display:inline-block;margin-top:40px;font-weight:600;color:var(--brandink)}
 /* texto */
 .texto{font-size:clamp(17px,1.25vw,19px);line-height:1.65;color:var(--ink)}
@@ -247,7 +255,9 @@ CSS_PROPIO = r'''
 .sigue a:hover strong{text-decoration:underline;text-underline-offset:3px}
 .sigue strong{font-weight:500}
 .sigue .sig{text-align:right;grid-column:2}
-@media (max-width:860px){ .anios{top:76px} .anio{scroll-margin-top:150px} }
+html.scrolled .anios{top:64px;transition:top .35s ease}   /* pegada a la cabecera cuando se encoge al bajar */
+.anio{scroll-margin-top:150px}
+@media (max-width:860px){ .anios{top:76px} html.scrolled .anios{top:58px} .anio{scroll-margin-top:130px} }
 @media (max-width:560px){ .sigue{grid-template-columns:1fr} .sigue .sig{grid-column:1;text-align:left} .lista li{grid-template-columns:4.6em 1fr;font-size:16px} }
 '''
 
@@ -346,8 +356,9 @@ def main():
         c.append('  <section class="anio" id="a%s" aria-labelledby="h%s"><h2 id="h%s">%s <small>%d %s</small></h2><ul class="lista">' % (
             a, a, a, a, len(lista), 'texto' if len(lista) == 1 else 'textos'))
         for t in lista:
-            c.append('    <li><time datetime="%s">%s</time><a href="%s">%s</a></li>' % (
-                t['pub'][:10], fecha_corta(t['pub']), a_texto(t['ruta']), html.escape(t['titulo'])))
+            c.append('    <li><time datetime="%s">%s</time><div><a href="%s">%s</a><p class="ade">%s</p></div></li>' % (
+                t['pub'][:10], fecha_corta(t['pub']), a_texto(t['ruta']), html.escape(t['titulo']),
+                html.escape(adelanto(t['cuerpo']))))
         c.append('  </ul>%s</section>' % ('<button type="button" class="mas">Cargar más</button>' if len(lista) > POR_ANIO else ''))
     c.append('  <a class="volver" href="%sblog.html">← Volver al blog</a>' % pre_archivo)
     c.append(JS_ARCHIVO)
