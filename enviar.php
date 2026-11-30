@@ -66,7 +66,8 @@ $marcas[] = $ahora;
 
 /* --- Correo que te llega --- */
 $esCorreo = filter_var($contacto, FILTER_VALIDATE_EMAIL) !== false;
-$asunto = 'Nueva solicitud de cita: ' . $nombre;
+$tipo   = campo('tipo', 20);             // «grupos» desde contacto-grupos.html (2026-12-01)
+$asunto = ($tipo === 'grupos' ? 'Grupos, talleres o charlas: ' : 'Nueva solicitud de cita: ') . $nombre;
 $cuerpo = "Nombre: $nombre\r\n"
         . "Teléfono o correo: $contacto\r\n"
         . "\r\n"
