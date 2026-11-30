@@ -84,6 +84,13 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.6}
 .thanks p{margin:0;color:var(--ink2);line-height:1.42}
 .sent .ct-fields{display:none}
 .sent .thanks{display:block}
+/* envío real por enviar.php (2026-11-30): aviso si falla y campo trampa contra robots */
+.fallo{display:none;margin-top:14px;background:var(--soft);border:1px solid var(--line);border-left:4px solid #C0392B;border-radius:14px;padding:16px 20px}
+.fallo p{margin:0;color:var(--ink);line-height:1.42}
+.fallo a{color:var(--brandink);font-weight:600}
+.error .fallo{display:block}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send[disabled]{opacity:.6;cursor:wait}
 /* ficha con dirección, horario, teléfono y correo bajo el formulario (2026-11-16) */
 .ct-ficha{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:18px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
 .ct-ficha p{margin:0;color:var(--ink)}
@@ -214,6 +221,8 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
       <label><span>Mensaje <small>(opcional)</small></span><textarea name="mensaje" placeholder="En pocas palabras, qué te pasa"></textarea></label>
       <label class="ok"><input type="checkbox" name="privacidad" required>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</label>   <!-- 2026-11-11: privacidad.html la redacta su gestor -->
       <details class="rgpd"><summary>Información básica sobre protección de datos</summary><p><b>Responsable:</b> Daniel de la Torre Díaz. <b>Finalidad:</b> responderte y gestionar tu cita. No se ceden datos a terceros. Puedes pedir verlos, corregirlos o borrarlos cuando quieras. Más información en la <a href="privacidad.html">política de privacidad</a>.</p></details>
+      <div class="trampa" aria-hidden="true"><label>No rellenar<input name="web" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="t" id="ct-t">
       <button class="btn primary send" type="submit">Enviar <span class="arr" aria-hidden="true">→</span></button>
       <div class="or">
         <a class="alt-btn" href="https://wa.me/34696519162" target="_blank" rel="noopener"><svg class="wa-logo" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
@@ -223,7 +232,10 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
     </div>
     <div class="thanks" role="status">
       <h2>Gracias, te hemos leído</h2>
-      <p>Te escribimos pronto para proponerte un hueco. [Prototipo: el formulario todavía no envía nada.]</p>
+      <p>Te escribimos pronto para proponerte un hueco.</p>
+    </div>
+    <div class="fallo" role="alert">
+      <p>No se ha podido enviar. Llámanos al <a href="tel:+34696519162">696 519 162</a> o escríbenos a <a href="mailto:info@tupsicologoenmadrid.es">info@tupsicologoenmadrid.es</a>.</p>
     </div>
     <div class="ct-ficha">
       <div><p class="t">Dónde</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20de%20Mart%C3%ADn%20de%20Vargas%205%2C%2028005%20Madrid" target="_blank" rel="noopener">Calle de Martín de Vargas, 5</a><br>28005 Madrid<br><small>Metro Embajadores</small></p></div>
@@ -252,10 +264,20 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
   'use strict';
   document.getElementById('ctart').innerHTML=ILUS.contacto();
   var f=document.getElementById('ctform');
+  var b=f.querySelector('.send');
+  document.getElementById('ct-t').value=Date.now();   // enviar.php descarta lo enviado en menos de 3 s (robots)
+  /* Envío real (2026-11-30): enviar.php manda el correo desde el servidor de tupsicologoenmadrid.es.
+     En GitHub Pages o abierto desde el ordenador no hay PHP, así que sale el aviso de fallo. */
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!f.reportValidity())return;
-    f.classList.add('sent');
+    f.classList.remove('error');
+    b.disabled=true;
+    fetch('enviar.php',{method:'POST',body:new FormData(f)})
+      .then(function(r){return r.json()})
+      .then(function(d){if(!d||!d.ok)throw 0;f.classList.add('sent');f.querySelector('.thanks').scrollIntoView({block:'center'})})
+      .catch(function(){f.classList.add('error');f.querySelector('.fallo').scrollIntoView({block:'center'})})
+      .then(function(){b.disabled=false});
   });
 })();
 </script>
