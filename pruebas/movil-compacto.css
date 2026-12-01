@@ -159,11 +159,12 @@
 }
 
 /* ---- PORTADA · cabecera en móvil y tableta (2026-12-01): sin minimapa y el dibujo del tejido entero DEBAJO del texto.
-   El hueco de abajo mide lo mismo que el dibujo. ---- */
+   El dibujo no asoma nunca por encima de «Presencial en Koiné…» (máscara en el script de test1-movil.html). ---- */
 @media (max-width:860px){
   #hero .mapa{display:none}
-  #hero{min-height:0;padding-bottom:min(104vw,560px)}
+  #hero{min-height:0;padding-bottom:calc(0.72*min(125vw,640px))}   /* la parte de arriba del dibujo está vacía: la caja sube un poco por detrás del texto */
+  #hero #art{width:min(125vw,640px);right:-14vw}   /* dibujo algo más grande para que se extienda más hacia abajo */
   /* el fundido de arriba y de abajo del dibujo lo pone el script de test1-movil.html (máscara) */
   /* menos hueco entre el dibujo y «¿Cómo trabajamos?»: el título sube sobre la parte de abajo del dibujo, que ya está desvanecida */
-  #hero + #como{margin-top:calc(-0.2*min(104vw,560px));padding-top:16px}
+  #hero + #como{margin-top:calc(-0.2*min(125vw,640px));padding-top:16px}
 }
