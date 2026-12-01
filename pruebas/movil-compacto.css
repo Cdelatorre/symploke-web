@@ -243,22 +243,38 @@
   .related .card h3{font-size:17px}
   .related::after{content:'Desliza para ver más →';display:block;margin-top:2px;font-size:13px;color:var(--ink2);text-align:center}
 
-  /* 14 (2026-12-02) · BLOG («Tirar del hilo»): tarjetas IGUALES que las del blog de la portada y en CARRUSEL (todas, sin «Ver más»).
+  /* 14 (2026-12-02) · BLOG («Tirar del hilo») y «Sigue leyendo» de los artículos: tarjetas IGUALES que las del blog de la portada y en CARRUSEL (en el blog, todas, sin «Ver más»).
      El tema va en la pastilla verde sobre el dibujo; debajo, título, resumen y minutos de lectura. */
   .blist .grid{margin-top:4px}
-  .blist .card,.blist .card.dest{flex:0 0 72%;flex-direction:column;align-items:stretch;border-radius:18px;background:var(--soft)}
-  .blist .card .img,.blist .card.dest .img{flex:none;width:auto;aspect-ratio:16/9;min-height:0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0}
-  .blist .card .txt,.blist .card.dest .txt{justify-content:flex-start;gap:8px;padding:14px 14px 14px}
-  .blist .card h3,.blist .card.dest h3{font-size:16px;line-height:1.2;margin:0}
-  .blist .card p,.blist .card.dest p{display:block;font-size:13px;line-height:1.35}
-  .blist .card .t2{align-self:flex-start;font:600 11px/1 'DM Sans',sans-serif;letter-spacing:.3px;text-transform:none;color:var(--btntext);background:var(--brand);padding:6px 9px;border-radius:999px}
-  .blist .card .nuevo,.blist .card.dest .nuevo{display:none}
-  .blist .card .go{margin-top:auto;padding-top:6px;font-size:12px;font-weight:400;color:var(--ink2);opacity:.8}
-  .blist .card .go .leer{display:none}
+  .related .card,.related .card.dest{flex:0 0 72%;flex-direction:column;align-items:stretch;border-radius:18px;background:var(--soft)}
+  .related .card .img,.related .card.dest .img{flex:none;width:auto;aspect-ratio:16/9;min-height:0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+  .related .card .txt,.related .card.dest .txt{justify-content:flex-start;gap:8px;padding:14px 14px 14px}
+  .related .card h3,.related .card.dest h3{font-size:16px;line-height:1.2;margin:0}
+  .related .card p,.related .card.dest p{display:block;font-size:13px;line-height:1.35}
+  .related .card .t2{align-self:flex-start;font:600 11px/1 'DM Sans',sans-serif;letter-spacing:.3px;text-transform:none;color:var(--btntext);background:var(--brand);padding:6px 9px;border-radius:999px}
+  .related .card .nuevo,.related .card.dest .nuevo{display:none}
+  .related .card .go{margin-top:auto;padding-top:6px;font-size:12px;font-weight:400;color:var(--ink2);opacity:.8}
+  .related .card .go .leer{display:none}
   /* el tema va debajo del dibujo (encima tapaba la cabeza de los personajes); el recuadro, como en la portada:
      al tocar solo cambia el color del borde, sin el borde doble ni el salto, y sin el sombreado gris del toque */
-  .blist .card{-webkit-tap-highlight-color:transparent}
-  .blist .card:hover{transform:none;box-shadow:none}
+  .related .card{-webkit-tap-highlight-color:transparent}
+  .related .card:hover{transform:none;box-shadow:none}
+
+  /* 15 (2026-12-02) · enlaces pequeños: más zona para el dedo sin cambiar cómo se ven («Ver todo el blog» y la ruta de arriba de las terapias) */
+  .bmore{display:inline-block;padding:12px 0;margin:-12px 0}
+  .crumbs a{display:inline-block;padding:11px 4px;margin:-11px -4px}
+
+  /* 16 (2026-12-02) · GRUPOS · «Tres formatos»: CARRUSEL */
+  .tres{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:2px 18px 10px;scroll-padding:0 18px;scrollbar-width:none}
+  .tres::-webkit-scrollbar{display:none}
+  .tres > .caja{flex:0 0 78%;scroll-snap-align:start}
+  .tres + .desliza{display:block}
+
+  /* 17 (2026-12-02) · QUIÉNES SOMOS · fotos del centro: CARRUSEL, como las de presencial */
+  .gal{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px 10px;scroll-padding:0 18px;scrollbar-width:none;aspect-ratio:auto}
+  .gal::-webkit-scrollbar{display:none}
+  .gal .ph,.gal .ph.big,.gal .ph:not(.big){flex:0 0 78%;aspect-ratio:4/3;border-radius:16px;scroll-snap-align:start;grid-row:auto}
+  .gal + .desliza{display:block}
 
   /* 13A · barra fija abajo con «Pedir cita» y WhatsApp; aparece al empezar a bajar (la crea pruebas/movil-atras.js) */
   .barra-cita{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,60,40,.08);transform:translateY(110%);transition:transform .3s ease}

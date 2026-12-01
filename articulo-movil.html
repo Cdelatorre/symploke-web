@@ -131,7 +131,7 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
   .post p,.post ol,.post ul{font-size:17px}
 }
 </style>
-<link rel="stylesheet" href="pruebas/movil-compacto.css?v=4"><!-- PRUEBA móvil (2026-12-01): copia de articulo.html -->
+<link rel="stylesheet" href="pruebas/movil-compacto.css?v=8"><!-- PRUEBA móvil (2026-12-01): copia de articulo.html -->
 </head>
 <body>
 <header class="nav">
@@ -187,7 +187,7 @@ h+='<a class="more" href="'+motivoUrl(m)+'">Ver la terapia de '+m.name.toLowerCa
 var rel=[1,2,3].map(function(k){return BLOG[(idx+k)%BLOG.length];});
 h+='<section class="related"><h2>Sigue leyendo</h2><div class="grid">'+rel.map(function(r){
   var rm=motivoBySlug(r.motivo)||MOTIVOS[0];
-  return '<a class="card" href="articulo-movil.html?a='+r.slug+'"><span class="img">'+ILUS[ILUS_ART[r.slug]||rm.slug]('r'+r.slug)+'</span><span class="txt"><span class="t2">'+rm.name+'</span><h3>'+r.title+'</h3><span class="go">Leer'+ARR+'</span></span></a>';
+  return '<a class="card" href="articulo-movil.html?a='+r.slug+'"><span class="img">'+ILUS[ILUS_ART[r.slug]||rm.slug]('r'+r.slug)+'</span><span class="txt"><span class="t2">'+rm.name+'</span><h3>'+r.title+'</h3><p>'+corta(r.desc)+'</p><span class="go">'+r.mins+' min de lectura<span class="leer"> · Leer'+ARR+'</span></span></span></a>';
 }).join('')+'</div></section>';
 document.getElementById('page').innerHTML=h;
 drawIn(document.querySelector('.ahero .art svg'));
