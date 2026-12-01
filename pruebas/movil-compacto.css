@@ -124,9 +124,6 @@
   .cta{gap:10px}
   .cta .btn{padding:14px 20px;font-size:16px}
 
-  /* ---- PORTADA · cabecera (2026-12-01): sin minimapa y el dibujo del tejido debajo del texto, sin pisar los botones ---- */
-  #hero .mapa{display:none}
-  #hero{min-height:0;padding-bottom:calc(min(104vw,560px) - 40px)}
 
   /* ================= v4: carruseles y cajas más pequeñas en el resto de páginas ================= */
 
@@ -159,4 +156,14 @@
   /* ---- preguntas frecuentes ---- */
   .faq h3{font-size:18px;margin:18px 0 4px}
   .faq p{font-size:14.5px}
+}
+
+/* ---- PORTADA · cabecera en móvil y tableta (2026-12-01): sin minimapa y el dibujo del tejido entero DEBAJO del texto.
+   El hueco de abajo mide lo mismo que el dibujo, y la máscara borra lo que asome por encima de su caja (los hilos se alargan
+   hacia arriba) con un fundido suave en el borde de arriba, para que nunca se meta en los botones. ---- */
+@media (max-width:860px){
+  #hero .mapa{display:none}
+  #hero{min-height:0;padding-bottom:min(104vw,560px)}
+  #hero #art{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%);
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 }
