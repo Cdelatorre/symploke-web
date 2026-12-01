@@ -124,6 +124,10 @@
   .cta{gap:10px}
   .cta .btn{padding:14px 20px;font-size:16px}
 
+  /* ---- PORTADA · cabecera (2026-12-01): sin minimapa y el dibujo del tejido debajo del texto, sin pisar los botones ---- */
+  #hero .mapa{display:none}
+  #hero{min-height:0;padding-bottom:calc(min(104vw,560px) - 40px)}
+
   /* ================= v4: carruseles y cajas más pequeñas en el resto de páginas ================= */
 
   /* ---- TERAPIAS · «¿Cómo quieres hacerlo?» (presencial / online / grupos): CARRUSEL ---- */
