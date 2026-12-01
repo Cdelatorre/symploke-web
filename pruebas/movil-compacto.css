@@ -164,4 +164,6 @@
   #hero .mapa{display:none}
   #hero{min-height:0;padding-bottom:min(104vw,560px)}
   /* el fundido de arriba y de abajo del dibujo lo pone el script de test1-movil.html (máscara) */
+  /* menos hueco entre el dibujo y «¿Cómo trabajamos?»: el título sube sobre la parte de abajo del dibujo, que ya está desvanecida */
+  #hero + #como{margin-top:calc(-0.2*min(104vw,560px));padding-top:16px}
 }
