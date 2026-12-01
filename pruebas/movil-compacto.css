@@ -1,0 +1,157 @@
+/* PRUEBA (2026-12-01): móvil más compacto. Solo afecta a pantallas de hasta 600 px.
+   Lo usan test1-movil.html y blog-movil.html (copias de prueba). La web definitiva no lo carga.
+   Versión 2: en la portada, «¿Cómo trabajamos?» y el blog van en CARRUSEL (se desliza con el dedo). */
+/* flecha «Volver» (pruebas/movil-atras.js): oculta fuera del móvil */
+.atras{display:none}
+.desliza{display:none}   /* el aviso «Desliza para ver más» solo en el móvil */
+@media (max-width:600px){
+
+  /* ---- un poco todo más pequeño ---- */
+  .block{padding:44px 18px}
+  h2{font-size:28px;margin-bottom:10px}
+  .lead,.block > p{font-size:15px}
+
+  /* ---- PORTADA · carruseles: una tarjeta y se asoma la siguiente ---- */
+  #como .cols,.bgrid,#blog .cols{
+    display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding:0 18px;
+    margin:18px -18px 0;padding:2px 18px 14px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #como .cols::-webkit-scrollbar,#blog .cols::-webkit-scrollbar{display:none}
+  #como .cols > *,#blog .cols > *{flex:0 0 72%;scroll-snap-align:start}
+
+  /* tarjetas del carrusel algo más bajas */
+  a.fcard,a.bcard{padding:14px;border-radius:18px}
+  a.fcard .fimg,a.bcard .fimg{margin:-14px -14px 10px;aspect-ratio:16/9;border-radius:17px 17px 0 0}
+  a.fcard h3,a.bcard h3{font-size:16px;line-height:1.2;margin:0 0 4px}
+  a.fcard p,a.bcard p{font-size:13px;line-height:1.35}
+  a.bcard .bdate{font-size:12px}
+  a.bcard .btag{top:10px;right:10px;font-size:11px;padding:6px 9px}
+
+  /* aviso de que se puede deslizar */
+  #como .cols + .desliza,#blog .desliza{display:block}
+  .desliza{display:none;margin:2px 0 0;font-size:13px;color:var(--ink2);text-align:center}
+
+  /* ---- PORTADA · «¿Qué hacemos?»: más pequeño (dibujo bajo, etiquetas pequeñas) ---- */
+  .qwin{margin-top:18px;border-radius:20px}
+  .qpic{aspect-ratio:16/7}
+  .qtxt{padding:16px 16px 18px;gap:10px}
+  .qtxt h3{font-size:21px}
+  .qp{font-size:14px}
+  .chips{gap:6px}
+  .chip{min-height:32px;padding:0 11px;font-size:13px}
+  .qtxt .btn{padding:11px 16px;font-size:14px}
+
+  /* ---- BLOG («Tirar del hilo»): tarjetas compactas ---- */
+  .blist .grid{gap:10px}
+  .blist .card,.blist .card.dest{flex-direction:row;align-items:center;border-radius:18px}
+  .blist .card .img,.blist .card.dest .img{flex:0 0 118px;width:118px;aspect-ratio:16/10;min-height:0;margin:12px 0 12px 12px;border:1px solid var(--line);border-radius:12px}
+  .blist .card .txt,.blist .card.dest .txt{padding:12px 14px;gap:3px}
+  .blist .card h3,.blist .card.dest h3{font-size:16px;line-height:1.2}
+  .blist .card p,.blist .card.dest p{display:none}
+  .blist .card .t2{font-size:10.5px}
+  .blist .card .go{padding-top:2px;font-size:12.5px}
+  .blist .card .nuevo{font-size:10px;padding:4px 7px}
+
+  /* ---- BLOG · recuadro «El pensamiento de los jueves»: más bajo y botón en una línea ---- */
+  .pj .caja{padding:22px 18px;gap:16px;border-radius:22px}
+  .pj .foto{width:76px}
+  .pj h2{font-size:28px}
+  .pj .ded{font-size:15px}
+  .pj .btn{font-size:15px;padding:13px 20px;white-space:nowrap}
+
+  /* ---- TERAPIAS · «¿Qué trabajamos?»: 12 etiquetas pequeñas, 3 por fila (versión 3) ---- */
+  #motivos{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+  #motivos .card{border-radius:14px}
+  #motivos .card .img{aspect-ratio:4/3}
+  #motivos .card .txt{padding:7px 6px 9px;gap:0;justify-content:center}
+  #motivos .card h3{font-size:13px;line-height:1.15;text-align:center;hyphens:auto;-webkit-hyphens:auto}
+  #motivos .card p,#motivos .card .go{display:none}
+
+  /* ---- TERAPIAS · «Podemos ayudarte»: algo más pequeño ---- */
+  .band{margin-top:40px;border-radius:22px}
+  .band .pic{min-height:150px}
+  .band .t{padding:20px 18px 22px;gap:10px}
+  .band h2{font-size:26px}
+  .band p{font-size:15px}
+  .band .btn{font-size:15px;padding:13px 20px}
+
+  /* ---- flecha «Volver» a la izquierda del logo ---- */
+  .atras{display:grid;place-items:center;flex:none;width:36px;height:36px;margin-right:-4px;border-radius:50%;color:var(--brandink);background:var(--soft);border:1px solid var(--line);text-decoration:none}
+  .atras:active{background:var(--line)}
+
+  /* ---- PÁGINAS INTERIORES (presencial, online, quiénes somos, grupos…): todo un poco más pequeño ---- */
+  main{padding-left:18px;padding-right:18px}
+  section{margin-top:44px}
+  h1{font-size:34px}
+  .eyebrow{font-size:12px;margin-bottom:8px}
+  .lead,.prose p{font-size:15px}
+  .intro{gap:18px;margin-top:18px}
+  .intro .ph{aspect-ratio:16/10;border-radius:18px}
+  .endnote{margin-top:44px;padding:22px 18px;border-radius:22px}
+  .endnote .cta .btn{font-size:15px;padding:13px 20px}
+  .badge{font-size:14px}
+
+  /* ---- fotos de despachos y sala: CARRUSEL ---- */
+  .gal2{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px 10px;scroll-padding:0 18px;scrollbar-width:none}
+  .gal2::-webkit-scrollbar{display:none}
+  .gal2 .ph,.gal2 .alta{flex:0 0 78%;aspect-ratio:4/3;border-radius:16px;scroll-snap-align:start}
+  .gal2 ~ .desliza,#formatos + .desliza,.pasos + .desliza{display:block}
+
+  /* ---- «Ver más fotos»: 2 columnas ---- */
+  .masfotos{margin-top:12px}
+  .masfotos summary{padding:10px 18px;font-size:14px}
+  .gal3{columns:2;column-gap:8px;margin-top:14px}
+  .gal3 figure{margin:0 0 8px;border-radius:12px}
+
+  /* ---- «Cómo llegar» ---- */
+  .llegar dl{font-size:14.5px}
+
+  /* ---- menos blanco entre la cinta tejida y «¿Qué hacemos?» ---- */
+  .ribwrap{margin-bottom:-12%}
+  #que{padding-top:10px}
+
+  /* ---- fotos sin rótulo («Despacho grande», «Sala de espera») ---- */
+  .ph figcaption{display:none}
+
+  /* ---- menos blanco entre «¿Qué hacemos?» y el blog, y en «Contáctanos» ---- */
+  #que{padding-bottom:16px}
+  #blog{padding-bottom:16px}
+  #contacto{min-height:0;padding-top:16px}
+  .contact{min-height:0;gap:8px}
+  .mesh{max-width:300px;margin-top:-10px}
+  .cta{gap:10px}
+  .cta .btn{padding:14px 20px;font-size:16px}
+
+  /* ================= v4: carruseles y cajas más pequeñas en el resto de páginas ================= */
+
+  /* ---- TERAPIAS · «¿Cómo quieres hacerlo?» (presencial / online / grupos): CARRUSEL ---- */
+  #formatos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px 10px;scroll-padding:0 18px;scrollbar-width:none}
+  #formatos::-webkit-scrollbar{display:none}
+  #formatos .card{flex:0 0 74%;flex-direction:column;scroll-snap-align:start;border-radius:18px}
+  #formatos .card .img{flex:none;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}
+  #formatos .card .txt{padding:10px 14px 14px}
+  #formatos .card h3{font-size:17px}
+  #formatos .card p{font-size:13px}
+
+  /* ---- ONLINE · «Tres pasos»: CARRUSEL de tarjetas pequeñas ---- */
+  .pasos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px 10px;scroll-padding:0 18px;scrollbar-width:none}
+  .pasos::-webkit-scrollbar{display:none}
+  .pasos li{flex:0 0 70%;scroll-snap-align:start;padding:14px 14px 16px;border-radius:16px;font-size:14px;line-height:1.4}
+  .pasos li::before{width:26px;height:26px;margin-bottom:8px;font-size:13px}
+
+  /* ---- cajas («Qué necesitas», «Va bien»…) más compactas ---- */
+  .dos{gap:10px;margin-top:16px}
+  .caja{padding:16px 16px;border-radius:16px}
+  .caja h3{font-size:18px;margin-bottom:6px}
+  .caja ul,.caja p{font-size:14.5px;line-height:1.45}
+  .tres{gap:10px}
+
+  /* ---- dibujos de entrada más bajos ---- */
+  .ilus{aspect-ratio:16/9;border-radius:18px}
+  .mhero .art{max-width:78%;margin-left:auto;margin-right:auto}
+
+  /* ---- preguntas frecuentes ---- */
+  .faq h3{font-size:18px;margin:18px 0 4px}
+  .faq p{font-size:14.5px}
+}

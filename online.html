@@ -152,6 +152,15 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
 .caja p{margin:0;color:var(--ink2);font-size:16px;line-height:1.5}
 .faq h3{font-size:clamp(20px,1.7vw,23px);line-height:1.2;margin:24px 0 6px}
 .faq p{margin:0;color:var(--ink2);font-size:16px;line-height:1.55;max-width:720px}
+.faq details{border-bottom:1px solid var(--line)}   /* preguntas frecuentes en desplegable (2026-12-01) */
+.faq details:first-of-type{margin-top:14px;border-top:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 2px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary h3{margin:0}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--brandink);border-bottom:2.5px solid var(--brandink);transform:rotate(45deg) translateY(-3px);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.faq summary:hover h3{color:var(--brandink)}
+.faq details p{padding:0 2px 18px}
 @media (max-width:860px){
   .intro,.dos{grid-template-columns:1fr}
   .pasos{grid-template-columns:1fr}
@@ -326,14 +335,10 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
 
   <section class="faq">
     <h2>Preguntas frecuentes</h2>
-    <h3>¿La terapia online funciona igual que la presencial?</h3>
-    <p>Para la mayoría de los motivos de consulta, sí: los estudios muestran resultados comparables. Lo importante es la relación terapéutica y el trabajo entre sesiones, y eso se construye igual por videollamada.</p>
-    <h3>¿Puedo hacerla desde otro país?</h3>
-    <p>Sí. Atendemos a personas que viven fuera de España y buscamos un horario que encaje con tu zona horaria.</p>
-    <h3>¿Qué pasa si se corta la conexión?</h3>
-    <p>Volvemos a conectarnos en cuanto se pueda o seguimos por teléfono. La sesión no se pierde por un problema técnico.</p>
-    <h3>¿Puedo combinar sesiones online y presenciales?</h3>
-    <p>Sí. Muchas personas alternan según su semana. Si un día te viene mejor venir al centro, en Martín de Vargas, 5, lo cambiamos sin problema.</p>
+    <details><summary><h3>¿La terapia online funciona igual que la presencial?</h3></summary><p>Para la mayoría de los motivos de consulta, sí: los estudios muestran resultados comparables. Lo importante es la relación terapéutica y el trabajo entre sesiones, y eso se construye igual por videollamada.</p></details>
+    <details><summary><h3>¿Puedo hacerla desde otro país?</h3></summary><p>Sí. Atendemos a personas que viven fuera de España y buscamos un horario que encaje con tu zona horaria.</p></details>
+    <details><summary><h3>¿Qué pasa si se corta la conexión?</h3></summary><p>Volvemos a conectarnos en cuanto se pueda o seguimos por teléfono. La sesión no se pierde por un problema técnico.</p></details>
+    <details><summary><h3>¿Puedo combinar sesiones online y presenciales?</h3></summary><p>Sí. Muchas personas alternan según su semana. Si un día te viene mejor venir al centro, en Martín de Vargas, 5, lo cambiamos sin problema.</p></details>
   </section>
 
   <section class="endnote">
