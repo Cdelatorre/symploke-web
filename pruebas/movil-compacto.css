@@ -26,7 +26,7 @@
   a.fcard h3,a.bcard h3{font-size:16px;line-height:1.2;margin:0 0 4px}
   a.fcard p,a.bcard p{font-size:13px;line-height:1.35}
   a.bcard .bdate{font-size:12px}
-  a.bcard .btag{top:10px;right:10px;font-size:11px;padding:6px 9px}
+  a.bcard .btag{position:static;align-self:flex-start;font-size:11px;padding:6px 9px}   /* 2026-12-02: debajo del dibujo, como en el blog (encima tapaba los dibujos) */
 
   /* aviso de que se puede deslizar */
   #como .cols + .desliza,#blog .desliza{display:block}
@@ -242,6 +242,23 @@
   .related .card .txt{padding:12px 14px 14px}
   .related .card h3{font-size:17px}
   .related::after{content:'Desliza para ver más →';display:block;margin-top:2px;font-size:13px;color:var(--ink2);text-align:center}
+
+  /* 14 (2026-12-02) · BLOG («Tirar del hilo»): tarjetas IGUALES que las del blog de la portada y en CARRUSEL (todas, sin «Ver más»).
+     El tema va en la pastilla verde sobre el dibujo; debajo, título, resumen y minutos de lectura. */
+  .blist .grid{margin-top:4px}
+  .blist .card,.blist .card.dest{flex:0 0 72%;flex-direction:column;align-items:stretch;border-radius:18px;background:var(--soft)}
+  .blist .card .img,.blist .card.dest .img{flex:none;width:auto;aspect-ratio:16/9;min-height:0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+  .blist .card .txt,.blist .card.dest .txt{justify-content:flex-start;gap:8px;padding:14px 14px 14px}
+  .blist .card h3,.blist .card.dest h3{font-size:16px;line-height:1.2;margin:0}
+  .blist .card p,.blist .card.dest p{display:block;font-size:13px;line-height:1.35}
+  .blist .card .t2{align-self:flex-start;font:600 11px/1 'DM Sans',sans-serif;letter-spacing:.3px;text-transform:none;color:var(--btntext);background:var(--brand);padding:6px 9px;border-radius:999px}
+  .blist .card .nuevo,.blist .card.dest .nuevo{display:none}
+  .blist .card .go{margin-top:auto;padding-top:6px;font-size:12px;font-weight:400;color:var(--ink2);opacity:.8}
+  .blist .card .go .leer{display:none}
+  /* el tema va debajo del dibujo (encima tapaba la cabeza de los personajes); el recuadro, como en la portada:
+     al tocar solo cambia el color del borde, sin el borde doble ni el salto, y sin el sombreado gris del toque */
+  .blist .card{-webkit-tap-highlight-color:transparent}
+  .blist .card:hover{transform:none;box-shadow:none}
 
   /* 13A · barra fija abajo con «Pedir cita» y WhatsApp; aparece al empezar a bajar (la crea pruebas/movil-atras.js) */
   .barra-cita{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,60,40,.08);transform:translateY(110%);transition:transform .3s ease}
