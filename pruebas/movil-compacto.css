@@ -168,3 +168,86 @@
   /* menos hueco entre el dibujo y «¿Cómo trabajamos?»: el título sube sobre la parte de abajo del dibujo, que ya está desvanecida */
   #hero + #como{margin-top:calc(-0.2*min(125vw,640px));padding-top:16px}
 }
+
+/* ================= v5 (2026-12-01): mejoras elegidas de la revisión del móvil ================= */
+/* fuera del móvil, estas piezas nuevas no se ven */
+.barra-cita,.llegar-btn{display:none}
+@media (max-width:600px){
+
+  /* 2B · portada: «Colegiado M-28688» en su propia línea, debajo del nombre */
+  #hero .eb-sep{display:none}
+  #hero .eb-col{display:block;margin-top:4px}
+
+  /* 3A · pie: «Dónde», «Contacto» y «La web» plegados; se abren al tocar el título (lo monta pruebas/movil-atras.js) */
+  .pie-grid{gap:0}
+  .pie-grid > div:first-child{margin-bottom:14px}
+  .pie-grid > .plegable{border-top:1px solid rgba(255,255,255,.22)}
+  .pie-grid > .plegable:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+  .pie-grid > .plegable > .pie-tit{display:flex;align-items:center;justify-content:space-between;margin:0 !important;padding:16px 0;cursor:pointer;font-size:12px;opacity:.9}
+  .pie-grid > .plegable > .pie-tit::after{content:'+';font:400 22px/1 'DM Sans',sans-serif;letter-spacing:0;transition:transform .25s ease}
+  .pie-grid > .plegable.abierto > .pie-tit::after{transform:rotate(45deg)}
+  .pie-grid > .plegable > :not(.pie-tit){display:none}
+  .pie-grid > .plegable.abierto > :not(.pie-tit){display:block;margin-bottom:16px}
+  .pie-grid > .plegable a{display:inline-block;padding:5px 0}   /* enlaces más fáciles de tocar */
+  .pie-legal{margin-top:18px}
+
+  /* 4A · terapias: todo el texto a 16 px (la entrada y el texto largo) */
+  .mhero .lead,.read p,.read .tipos-lista li{font-size:16px}
+  .read p{line-height:1.55}
+
+  /* 5A · terapias: el dibujo de arriba, a la mitad */
+  .mhero .art{max-width:50%}
+
+  /* 6A · terapias: «Pedir cita» y «Consultar por WhatsApp» a lo ancho, como en la portada */
+  .mhero .cta{flex-direction:column}
+  .mhero .cta .btn{width:100%}
+
+  /* 7B · terapias: menos hueco entre títulos y texto, y entre secciones */
+  .read{margin-top:40px}
+  .read section+section{margin-top:36px}
+  .read section > h2{margin-bottom:14px}
+  .relacionadas{margin-top:44px}
+
+  /* 8A · presencial: sin el mapa dibujado; botón «Cómo llegar» que abre Google Maps */
+  .llegar .mapa{display:none}
+  .llegar-btn{display:inline-flex;margin-top:16px;padding:13px 22px;font-size:15px}
+
+  /* 9B · quiénes somos: retrato redondo pequeño junto al nombre */
+  .me{grid-template-columns:84px minmax(0,1fr);column-gap:14px;row-gap:0;align-items:start}
+  .me .who{display:contents}
+  .me .ph{grid-column:1;grid-row:1 / span 3;width:84px;max-width:none;aspect-ratio:1;border-radius:50%;align-self:center}
+  .me .ph .hint{padding:0;font-size:0;gap:0}
+  .me .ph .hint b,.me .ph .hint small{display:none}
+  .me .who > *{grid-column:1 / -1}
+  .me .who > .eyebrow,.me .who > h2,.me .who > .role{grid-column:2}
+  .me .who > h2{font-size:26px;line-height:1.1}
+  .me .who > .role{font-size:14px}
+
+  /* 10A · quiénes somos: Instagram, Facebook y LinkedIn en una fila, más pequeños */
+  .social{flex-wrap:nowrap;gap:8px}
+  .social .alt-btn{flex:1 1 0;min-width:0;gap:6px;padding:11px 6px;font-size:13px}
+  .social .alt-btn svg{width:16px;height:16px}
+
+  /* 11A · contacto: casilla de privacidad más grande y sin el bloque Dónde / Horario / Teléfono / Correo (ya está en el pie) */
+  .ok{font-size:14px;align-items:center}
+  .ok input{width:24px;height:24px;margin:0;flex:none}
+  .ct-ficha{display:none}
+
+  /* 12A · artículo: «Sigue leyendo» en CARRUSEL, como el blog de la portada */
+  .related{padding:40px 18px 48px}
+  .related .grid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 18px;margin:16px -18px 0;padding:2px 18px 14px;scrollbar-width:none}
+  .related .grid::-webkit-scrollbar{display:none}
+  .related .card{flex:0 0 72%;scroll-snap-align:start;border-radius:18px}
+  .related .card .img{aspect-ratio:16/9}
+  .related .card .txt{padding:12px 14px 14px}
+  .related .card h3{font-size:17px}
+  .related::after{content:'Desliza para ver más →';display:block;margin-top:2px;font-size:13px;color:var(--ink2);text-align:center}
+
+  /* 13A · barra fija abajo con «Pedir cita» y WhatsApp; aparece al empezar a bajar (la crea pruebas/movil-atras.js) */
+  .barra-cita{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,60,40,.08);transform:translateY(110%);transition:transform .3s ease}
+  .barra-cita.ver{transform:none}
+  .barra-cita a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;font:600 15px/1 'DM Sans',sans-serif;text-decoration:none}
+  .barra-cita .bc-cita{background:var(--brand);color:#fff;border:2px solid var(--brand)}
+  .barra-cita .bc-wa{background:var(--bg);color:var(--brandink);border:2px solid var(--brand)}
+  body.con-barra{padding-bottom:76px}
+}

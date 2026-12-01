@@ -219,7 +219,7 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;color:var(--ink2);font-size:14px
   ]
 }
 </script>
-<link rel="stylesheet" href="pruebas/movil-compacto.css?v=3"><!-- PRUEBA móvil (2026-12-01): copia de test1.html -->
+<link rel="stylesheet" href="pruebas/movil-compacto.css?v=4"><!-- PRUEBA móvil (2026-12-01): copia de test1.html -->
 </head>
 <body>
 <header class="nav">
@@ -238,7 +238,7 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;color:var(--ink2);font-size:14px
         <span class="hint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>TU FOTO</span>
         <input type="file" accept="image/*" onchange="var f=this.files&&this.files[0];if(!f)return;var b=this.parentNode,i=b.querySelector('img');if(!i){i=document.createElement('img');i.alt='Daniel de la Torre Díaz';b.insertBefore(i,b.firstChild);}i.src=URL.createObjectURL(f);b.classList.add('has');">
       </label>
-      <div class="eyebrow">DANIEL DE LA TORRE DÍAZ · COLEGIADO M-28688</div>
+      <div class="eyebrow">DANIEL DE LA TORRE DÍAZ<span class="eb-sep"> · </span><span class="eb-col">COLEGIADO M-28688</span></div>
       <h1>Psicólogo en Madrid<br>centro y online</h1>
       <p class="sub">Director de centro sanitario</p>
       <p class="lead">Psicólogo general sanitario. Abordamos tu caso desde un enfoque multidimensional. Centro sanitario autorizado (CS19975), entre Lavapiés, Embajadores y La Latina.</p>
@@ -772,7 +772,8 @@ function onScroll(){
   if(window.innerWidth<=860){
     /* PRUEBA móvil (2026-12-01): en vez de cortar en recto por abajo, el dibujo se desvanece poco a poco hasta el corte (y también por arriba, sin pisar los botones) */
     /* la máscara es 3 veces más grande que el dibujo y no recorta en su caja (no-clip), porque los hilos asoman por fuera */
-    var aw=ar.width/as, ah=ar.height/as, cy=Math.min(+cutY,ah), fadeH=ah*0.12,   // los hilos acaban en recto en el borde de abajo del dibujo: el fundido termina ahí
+    var h2c=document.querySelector('#como h2'), fin=h2c?(h2c.getBoundingClientRect().top-ar.top)/as-6:ah,   // 1A: el dibujo ya es casi transparente al llegar a «¿Cómo trabajamos?»
+        aw=ar.width/as, ah=ar.height/as, cy=Math.min(+cutY,ah,fin), fadeH=ah*0.24,   // los hilos acaban en recto en el borde de abajo del dibujo: el fundido termina ahí
         wb=document.querySelector('#hero .where'), tc=wb?Math.max(0,(wb.getBoundingClientRect().bottom-ar.top)/as+14):0,   // el dibujo sube por detrás del texto, pero no se ve nada por encima de «Presencial en Koiné…»
         mk='linear-gradient(to bottom,transparent 0,transparent '+(ah+tc).toFixed(0)+'px,#000 '+(ah+tc+70).toFixed(0)+'px,#000 '+Math.max(ah+tc+70,ah+cy-fadeH).toFixed(0)+'px,transparent '+(ah+cy).toFixed(0)+'px)',
         ms=(aw*3).toFixed(0)+'px '+(ah*3).toFixed(0)+'px', mp=(-aw).toFixed(0)+'px '+(-ah).toFixed(0)+'px';
@@ -884,6 +885,6 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){on
 
 <script src="vendor/lenis.min.js"></script>
 <script src="comun.js"></script>
-<script src="pruebas/movil-atras.js"></script>
+<script src="pruebas/movil-atras.js?v=2"></script>
 </body>
 </html>
