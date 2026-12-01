@@ -768,7 +768,20 @@ function onScroll(){
   var rr0=ribWrap.getBoundingClientRect(), rr={top:rr0.top+ribWrap.offsetWidth*80/1440}, ribTopDoc=rr.top+state.scroll;   // borde de la cinta sin la ampliación de 80 unidades
   /* las puntas de los hilos del tejido de la cabecera se cortan a RIB_GAP px de la cinta, más un CUT_MORE del alto del dibujo, para que no se toquen */
   var ar=art.getBoundingClientRect(), as=REDUCED?1:1+0.05*p, cutY=(ar.height*(1-CUT_MORE)-(ar.bottom-(rr.top-RIB_GAP))/as).toFixed(0);
-  art.style.clipPath='polygon(-300% -300%,400% -300%,400% '+cutY+'px,-300% '+cutY+'px)';
+  if(window.innerWidth<=860){
+    /* PRUEBA móvil (2026-12-01): en vez de cortar en recto por abajo, el dibujo se desvanece poco a poco hasta el corte (y también por arriba, sin pisar los botones) */
+    /* la máscara es 3 veces más grande que el dibujo y no recorta en su caja (no-clip), porque los hilos asoman por fuera */
+    var aw=ar.width/as, ah=ar.height/as, cy=Math.min(+cutY,ah), fadeH=ah*0.3,   // los hilos acaban en recto en el borde de abajo del dibujo: el fundido termina ahí
+        mk='linear-gradient(to bottom,transparent 0,transparent '+ah.toFixed(0)+'px,#000 '+(ah*1.16).toFixed(0)+'px,#000 '+Math.max(ah*1.16,ah+cy-fadeH).toFixed(0)+'px,transparent '+(ah+cy).toFixed(0)+'px)',
+        ms=(aw*3).toFixed(0)+'px '+(ah*3).toFixed(0)+'px', mp=(-aw).toFixed(0)+'px '+(-ah).toFixed(0)+'px';
+    art.style.clipPath='none';
+    art.style.webkitMaskImage=mk; art.style.maskImage=mk; art.style.webkitMaskSize=ms; art.style.maskSize=ms;
+    art.style.webkitMaskPosition=mp; art.style.maskPosition=mp; art.style.webkitMaskRepeat='no-repeat'; art.style.maskRepeat='no-repeat';
+    art.style.webkitMaskClip='no-clip'; art.style.maskClip='no-clip';
+  }else{
+    art.style.webkitMaskImage=''; art.style.maskImage='';
+    art.style.clipPath='polygon(-300% -300%,400% -300%,400% '+cutY+'px,-300% '+cutY+'px)';
+  }
   state.heroOn=(ar.top+cutY*as>-40)&&(ar.top<vh+40);   // ¿se ve algo del dibujo de la cabecera?
   var rS1=ribTopDoc-vh*0.30, rS0=Math.max(0,rS1-vh*0.85), pr=REDUCED?1:clamp01((state.scroll-rS0)/Math.max(1,rS1-rS0));
   var mr=meshWrap.getBoundingClientRect(), maxS=Math.max(0,document.documentElement.scrollHeight-vh), topFinal=mr.top+state.scroll-maxS, travel=Math.max(80,vh*0.94-topFinal), pm=REDUCED?1:clamp01((vh*0.94-mr.top)/(travel*0.82));

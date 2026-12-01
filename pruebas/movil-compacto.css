@@ -159,11 +159,9 @@
 }
 
 /* ---- PORTADA · cabecera en móvil y tableta (2026-12-01): sin minimapa y el dibujo del tejido entero DEBAJO del texto.
-   El hueco de abajo mide lo mismo que el dibujo, y la máscara borra lo que asome por encima de su caja (los hilos se alargan
-   hacia arriba) con un fundido suave en el borde de arriba, para que nunca se meta en los botones. ---- */
+   El hueco de abajo mide lo mismo que el dibujo. ---- */
 @media (max-width:860px){
   #hero .mapa{display:none}
   #hero{min-height:0;padding-bottom:min(104vw,560px)}
-  #hero #art{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%);
-    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+  /* el fundido de arriba y de abajo del dibujo lo pone el script de test1-movil.html (máscara) */
 }
