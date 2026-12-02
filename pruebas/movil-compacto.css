@@ -65,7 +65,8 @@
   #motivos .card{border-radius:14px}
   #motivos .card .img{aspect-ratio:4/3}
   #motivos .card .txt{padding:7px 6px 9px;gap:0;justify-content:center}
-  #motivos .card h3{font-size:13px;line-height:1.15;text-align:center;hyphens:auto;-webkit-hyphens:auto}
+  #motivos .card h3{font-size:13px;line-height:1.15;text-align:center;hyphens:manual;-webkit-hyphens:manual}   /* 2026-12-02: sin partir palabras con guion («es-tado») */
+  @media (max-width:374px){ #motivos .card h3{font-size:12px} }   /* móviles muy estrechos: que quepan las palabras largas enteras */
   #motivos .card p,#motivos .card .go{display:none}
 
   /* ---- TERAPIAS · «Podemos ayudarte»: algo más pequeño ---- */

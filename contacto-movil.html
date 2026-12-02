@@ -84,7 +84,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.6}
 .thanks p{margin:0;color:var(--ink2);line-height:1.42}
 .sent .ct-fields{display:none}
 .sent .thanks{display:block}
-/* envío real por enviar.php (2026-11-30): aviso si falla y campo trampa contra robots */
+/* envío real (por Contact Form 7 desde 2026-12-02; antes enviar.php): aviso si falla y campo trampa contra robots */
 .fallo{display:none;margin-top:14px;background:var(--soft);border:1px solid var(--line);border-left:4px solid #C0392B;border-radius:14px;padding:16px 20px}
 .fallo p{margin:0;color:var(--ink);line-height:1.42}
 .fallo a{color:var(--brandink);font-weight:600}
@@ -271,17 +271,46 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
   document.getElementById('ctart').innerHTML=ILUS.contacto();
   var f=document.getElementById('ctform');
   var b=f.querySelector('.send');
-  document.getElementById('ct-t').value=Date.now();   // enviar.php descarta lo enviado en menos de 3 s (robots)
-  /* Envío real (2026-11-30): enviar.php manda el correo desde el servidor de tupsicologoenmadrid.es.
-     En GitHub Pages o abierto desde el ordenador no hay PHP, así que sale el aviso de fallo. */
+  document.getElementById('ct-t').value=Date.now();   // lo enviado en menos de 3 s se da por robot
+  /* Envío real (2026-12-02, decidido por el usuario): por el Contact Form 7 del WordPress de tupsicologoenmadrid.es,
+     formulario nº 7641 «Web nueva (no borrar)», que manda el correo a tupsicologoenmadrid@gmail.com.
+     Antispam: reCAPTCHA v3 de Google (invisible; la misma clave que usa la web actual) y el campo trampa «web».
+     El script de Google solo se carga al empezar a rellenar el formulario.
+     Solo funciona en tupsicologoenmadrid.es: en GitHub Pages o abierto desde el ordenador sale el aviso de fallo. */
+  var CF7={id:'7641',url:'/wp-json/contact-form-7/v1/contact-forms/7641/feedback',clave:'6LfS2rAZAAAAAE6C7dNyOECrJDIXGqTBlZAOD1a7'};
+  var ASUNTO='Nueva solicitud de cita';
+  var rc=null;
+  function recaptcha(){
+    if(!rc)rc=new Promise(function(ok,mal){
+      var s=document.createElement('script');
+      s.src='https://www.google.com/recaptcha/api.js?render='+CF7.clave;
+      s.onload=function(){grecaptcha.ready(ok)};s.onerror=mal;
+      document.head.appendChild(s);
+    });
+    return rc;
+  }
+  f.addEventListener('focusin',function(){recaptcha().catch(function(){})},{once:true});
+  function enviar(){
+    var d=new FormData(f);
+    if(d.get('web')||Date.now()-Number(d.get('t'))<3000)return Promise.resolve();   // robot: se hace como que se envía
+    return recaptcha().then(function(){return grecaptcha.execute(CF7.clave,{action:'contactform'})}).then(function(token){
+      var c=new FormData();
+      c.append('_wpcf7',CF7.id);c.append('_wpcf7_version','5.2');c.append('_wpcf7_locale','es_ES');
+      c.append('_wpcf7_unit_tag','wpcf7-f'+CF7.id+'-o1');c.append('_wpcf7_container_post','0');
+      c.append('_wpcf7_recaptcha_response',token);
+      c.append('nombre',d.get('nombre')||'');c.append('contacto',d.get('contacto')||'');
+      c.append('mensaje',d.get('mensaje')||'');c.append('asunto',ASUNTO);
+      if(d.get('privacidad'))c.append('privacidad','1');
+      return fetch(CF7.url,{method:'POST',body:c}).then(function(r){return r.json()}).then(function(j){if(!j||j.status!=='mail_sent')throw 0});
+    });
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!f.reportValidity())return;
     f.classList.remove('error');
     b.disabled=true;
-    fetch('enviar.php',{method:'POST',body:new FormData(f)})
-      .then(function(r){return r.json()})
-      .then(function(d){if(!d||!d.ok)throw 0;f.classList.add('sent');f.querySelector('.thanks').scrollIntoView({block:'center'})})
+    Promise.race([enviar(),new Promise(function(ok,mal){setTimeout(mal,15000)})])   // si en 15 s no hay respuesta (p. ej., un bloqueador frena a Google), aviso de fallo
+      .then(function(){f.classList.add('sent');f.querySelector('.thanks').scrollIntoView({block:'center'})})
       .catch(function(){f.classList.add('error');f.querySelector('.fallo').scrollIntoView({block:'center'})})
       .then(function(){b.disabled=false});
   });
