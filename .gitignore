@@ -7,3 +7,11 @@ blog-antiguo-completo-con-fotos.pdf
 config-correo.php
 # Datos de Search Console (solo en el ordenador)
 traslado/search-console-*/
+# Traslado: lo que se genera con herramientas/preparar-traslado.py y las pruebas de subida
+# (web-final no lleva «noindex»: en GitHub Pages sería una web duplicada)
+traslado/web-final/
+traslado/web-final-LEEME.txt
+traslado/jueves-servidor/
+traslado/revision-enlaces.txt
+traslado/prueba-subida-zip/
+traslado/prueba-subida.zip
