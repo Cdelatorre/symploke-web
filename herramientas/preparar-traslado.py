@@ -39,7 +39,7 @@ PRUEBAS_URL = 'https://cdelatorre.github.io/symploke-web/'
 RAPIDO = '--rapido' in sys.argv
 
 # archivos y carpetas que usa la web (lo demás no se sube)
-ARCHIVOS = ['comun.css', 'comun.js', 'motivo.css', 'motivo.js', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png']
+ARCHIVOS = ['comun.css', 'comun.js', 'motivo.css', 'motivo.js', 'movil.css', 'movil.js', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png']
 CARPETAS = ['fuentes', 'vendor', 'img']
 MAQUETA = ['ilustraciones.js', 'dibujar.js', 'motivos-data.js', 'blog-data.js']   # maqueta/img/*.webp se copian aparte
 NO_PAGINAS = {'index.html'}            # index.html de pruebas solo redirige a test1.html

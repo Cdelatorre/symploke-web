@@ -229,6 +229,7 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;font-size:14px}
 }
 /* ======================= fin de lo nuevo ======================= */
 </style>
+<link rel="stylesheet" href="movil.css?v=1"><!-- versión de móvil (2026-12-02) -->
 </head>
 <body>
 <header class="nav">
@@ -303,7 +304,7 @@ h+='<header class="bh"><div class="in"><h1><span class="k">Blog de psicología �
 h+='<div class="temas" role="group" aria-label="Filtrar artículos por tema"><span class="lab">Tema:</span><button type="button" class="on" aria-pressed="true" data-t="">Todos <i>'+BLOG.length+'</i></button>'+temas.map(function(m){return '<button type="button" aria-pressed="false" data-t="'+m.slug+'">'+m.name+' <i>'+cuenta[m.slug]+'</i></button>';}).join('')+'</div>';
 h+='<section class="related blist"><div class="grid" id="grid">'+BLOG.map(function(r){
   var rm=motivoBySlug(r.motivo)||MOTIVOS[0];
-  return '<a class="card" data-t="'+rm.slug+'" href="articulo.html?a='+r.slug+'"><span class="img">'+ILUS[ILUS_ART[r.slug]||rm.slug]('b'+r.slug)+'</span><span class="txt"><span class="nuevo">Lo último</span><span class="t2">'+rm.name+'</span><h3>'+r.title+'</h3><p>'+corta(r.desc)+'</p><span class="go">'+r.mins+' min de lectura · Leer'+ARR+'</span></span></a>';
+  return '<a class="card" data-t="'+rm.slug+'" href="articulo.html?a='+r.slug+'"><span class="img">'+ILUS[ILUS_ART[r.slug]||rm.slug]('b'+r.slug)+'</span><span class="txt"><span class="nuevo">Lo último</span><span class="t2">'+rm.name+'</span><h3>'+r.title+'</h3><p>'+corta(r.desc)+'</p><span class="go">'+r.mins+' min de lectura<span class="leer"> · Leer'+ARR+'</span></span></span></a>';
 }).join('')+'</div><div class="vermas"><button type="button" id="vermas"></button></div></section>';
 /* 3 · el pensamiento de los jueves: archivo de autor. POR RELLENAR: [Nombre], la foto y la dedicatoria */
 h+='<section class="pj" aria-labelledby="pj-t"><div class="caja">'
@@ -314,7 +315,7 @@ document.getElementById('page').innerHTML=h;
 
 /* ---- lista: filtro por tema, destacado y «ver más» ---- */
 var grid=document.getElementById('grid'), cards=[].slice.call(grid.querySelectorAll('.card')), vm=document.getElementById('vermas');
-var tema='', todo=false, VIS=window.matchMedia('(max-width:860px)').matches?4:7;   // sin filtro: 7 tarjetas en ordenador y 4 en móvil
+var tema='', todo=false, VIS=window.matchMedia('(max-width:600px)').matches?999:window.matchMedia('(max-width:860px)').matches?4:7;   // sin filtro: 7 tarjetas en ordenador y 4 en tableta; en el móvil, todas en el carrusel (2026-12-02)
 function lista(anima){
   var n=0, ocultas=0;
   cards.forEach(function(c,i){
@@ -373,5 +374,6 @@ if(window.matchMedia('(hover:hover)').matches){
 
 <script src="vendor/lenis.min.js"></script>
 <script src="comun.js"></script>
+<script src="movil.js?v=1"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
-/* PRUEBA (2026-12-01): móvil más compacto. Solo afecta a pantallas de hasta 600 px.
-   Lo usan test1-movil.html y blog-movil.html (copias de prueba). La web definitiva no lo carga.
-   Versión 2: en la portada, «¿Cómo trabajamos?» y el blog van en CARRUSEL (se desliza con el dedo). */
-/* flecha «Volver» (pruebas/movil-atras.js): oculta fuera del móvil */
+/* Versión de móvil (probada en las copias -movil del 1 y 2-12-2026; pasada a la web el 2-12-2026).
+   Casi todo afecta solo a pantallas de hasta 600 px (y la cabecera de la portada hasta 860 px).
+   Fuera del móvil solo esconde las piezas nuevas (flecha «Volver», «Desliza para ver más», «Cómo llegar»…).
+   Lo cargan todas las páginas, después de sus propios estilos. */
+/* flecha «Volver» (movil.js): oculta fuera del móvil */
 .atras{display:none}
 .desliza{display:none}   /* el aviso «Desliza para ver más» solo en el móvil */
 @media (max-width:600px){
@@ -160,12 +161,12 @@
 }
 
 /* ---- PORTADA · cabecera en móvil y tableta (2026-12-01): sin minimapa y el dibujo del tejido entero DEBAJO del texto.
-   El dibujo no asoma nunca por encima de «Presencial en Koiné…» (máscara en el script de test1-movil.html). ---- */
+   El dibujo no asoma nunca por encima de «Presencial en Koiné…» (máscara en el script de test1.html). ---- */
 @media (max-width:860px){
   #hero .mapa{display:none}
   #hero{min-height:0;padding-bottom:calc(0.72*min(125vw,640px))}   /* la parte de arriba del dibujo está vacía: la caja sube un poco por detrás del texto */
   #hero #art{width:min(125vw,640px);right:-14vw}   /* dibujo algo más grande para que se extienda más hacia abajo */
-  /* el fundido de arriba y de abajo del dibujo lo pone el script de test1-movil.html (máscara) */
+  /* el fundido de arriba y de abajo del dibujo lo pone el script de test1.html (máscara) */
   /* menos hueco entre el dibujo y «¿Cómo trabajamos?»: el título sube sobre la parte de abajo del dibujo, que ya está desvanecida */
   #hero + #como{margin-top:calc(-0.2*min(125vw,640px));padding-top:16px}
 }
@@ -179,7 +180,7 @@
   #hero .eb-sep{display:none}
   #hero .eb-col{display:block;margin-top:4px}
 
-  /* 3A · pie: «Dónde», «Contacto» y «La web» plegados; se abren al tocar el título (lo monta pruebas/movil-atras.js) */
+  /* 3A · pie: «Dónde», «Contacto» y «La web» plegados; se abren al tocar el título (lo monta movil.js) */
   .pie-grid{gap:0}
   .pie-grid > div:first-child{margin-bottom:14px}
   .pie-grid > .plegable{border-top:1px solid rgba(255,255,255,.22)}
@@ -277,7 +278,7 @@
   .gal .ph,.gal .ph.big,.gal .ph:not(.big){flex:0 0 78%;aspect-ratio:4/3;border-radius:16px;scroll-snap-align:start;grid-row:auto}
   .gal + .desliza{display:block}
 
-  /* 13A · barra fija abajo con «Pedir cita» y WhatsApp; aparece al empezar a bajar (la crea pruebas/movil-atras.js) */
+  /* 13A · barra fija abajo con «Pedir cita» y WhatsApp; aparece al empezar a bajar (la crea movil.js) */
   .barra-cita{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,60,40,.08);transform:translateY(110%);transition:transform .3s ease}
   .barra-cita.ver{transform:none}
   .barra-cita a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;font:600 15px/1 'DM Sans',sans-serif;text-decoration:none}
