@@ -58,7 +58,8 @@ def main():
     if not CHROME:
         sys.exit('No encuentro Google Chrome.')
     paginas = sorted(f for f in glob.glob(os.path.join(RAIZ, '*.html'))
-                     if 'data-m="' in io.open(f, encoding='utf-8').read())
+                     if not f.endswith('-movil.html')   # 2026-12-02: las copias de prueba del móvil no (llevan sus propios enlaces -movil)
+                     and 'data-m="' in io.open(f, encoding='utf-8').read())
     for f in paginas:
         nombre = os.path.basename(f)
         s = io.open(f, encoding='utf-8', newline='').read()
@@ -73,7 +74,7 @@ def main():
         if NOSCRIPT not in s:
             s = s.replace('<link rel="stylesheet" href="motivo.css">', '<link rel="stylesheet" href="motivo.css">\n' + NOSCRIPT, 1)
         # 3) preguntas frecuentes (FAQPage)
-        s = re.sub(r'\n?<!-- preguntas frecuentes para Google[^>]*-->\n<script type="application/ld\+json" id="faq-ld">.*?</script>', '', s, flags=re.S)
+        s = re.sub(r'\n?<!-- preguntas frecuentes para Google[^>]*-->\r?\n<script type="application/ld\+json" id="faq-ld">.*?</script>', '', s, flags=re.S)   # \r?: el archivo puede tener saltos de línea de Windows (2026-12-02)
         if d['faq']:
             url = re.search(r'<link rel="canonical" href="([^"]+)"', s).group(1)
             bloque = '<!-- preguntas frecuentes para Google: las genera herramientas/prerender.py -->\n' + faq_ld(url, d['faq'])
