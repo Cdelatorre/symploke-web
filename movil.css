@@ -196,6 +196,13 @@
   /* 4A · terapias: todo el texto a 16 px (la entrada y el texto largo) */
   .mhero .lead,.read p,.read .tipos-lista li{font-size:16px}
   .read p{line-height:1.55}
+  /* 2026-12-02 · terapias: «Tipos de…» en desplegable: se ve solo el nombre; al tocarlo se abre la explicación (movil.js) */
+  .read .tipos-lista.plegada li strong{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer}
+  .read .tipos-lista.plegada li strong .dp{display:none}
+  .read .tipos-lista.plegada li strong::after{content:'+';flex:none;font:400 26px/1 'DM Sans',sans-serif;color:var(--brand);transition:transform .25s ease}
+  .read .tipos-lista.plegada li.abierto strong::after{transform:rotate(45deg)}
+  .read .tipos-lista.plegada li .tx{display:none}
+  .read .tipos-lista.plegada li.abierto .tx{display:block;margin-top:6px}
 
   /* 5A · terapias: el dibujo de arriba, a la mitad */
   .mhero .art{max-width:50%}

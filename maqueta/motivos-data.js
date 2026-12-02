@@ -66,7 +66,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también las situaciones en las que aparece la ansiedad (el trabajo, la familia, la pareja) y los conflictos entre ellas.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades.'},   /* grupos de ansiedad: habrá en el futuro; de momento, solo terapia individual */
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas: 6 nuevas (2026-11-09: 6.1B, 6.2A, 6.3B, 6.4A provisional, 6.5A, 6.6B), ordenadas de más a menos buscadas */
   faqDesplegable:true,   /* PRUEBA 2026-11-09: preguntas en desplegables (opción A, todas cerradas), solo en ansiedad para verlo */
   faq:[
@@ -77,6 +77,7 @@ window.MOTIVOS=[
     ['¿Cuándo conviene ir al psicólogo por ansiedad?','Cuando dura semanas, te impide hacer cosas que antes hacías o aparece en forma de ataques que te asustan. No hace falta esperar a que sea grave.'],
     ['¿Se cura la ansiedad?','La ansiedad en sí no es una enfermedad, y hay partes de ella que nos son útiles. Lo que sí es necesario es entenderla y saber de dónde viene, para que no nos genere sufrimiento.'],
     ['¿Cuántas sesiones hacen falta?','Depende de cada caso. Muchas personas notan cambios en las primeras semanas, cuando empiezan a entender su ansiedad. Empezamos con sesiones semanales y, cuando notas avances, las espaciamos. En la primera entrevista te damos una idea orientativa y la revisamos sobre la marcha.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿La terapia online funciona igual?','Para la ansiedad, la terapia online logra progresos comparables a la presencial.'],
     ['¿Hace falta tomar medicación?','En terapia psicológica no se recetan fármacos. Si ya tomas medicación o conviene valorarla, nos coordinamos con tu médico.'],
     ['¿La ansiedad y la depresión van juntas?','A menudo sí: cuando la ansiedad dura mucho, puede acabar en desgana, aislamiento y tristeza. Cuando aparecen las dos, las trabajamos a la vez.'],   /* añadida 2026-11-09 («ansiedad y depresión» se busca mucho) */
@@ -193,7 +194,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también lo que te ha pasado y lo que te pasa (las pérdidas, el trabajo, la soledad) y cómo se entretejen.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades. Si te cuesta salir de casa, la terapia online puede ayudarte a empezar.'},
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08). La de antidepresivos sigue las guías clínicas (p. ej., NICE NG222, 2022): psicoterapia como primera opción en la depresión menos grave; en la más grave, combinada con medicación.
      2026-11-09: 7 nuevas (6.1A, 6.2B, 6.3A, 6.4B, 6.5 baja con peritaje, 6.6B, 6.7 local), en desplegables como en ansiedad */
   faqDesplegable:true,
@@ -209,6 +210,7 @@ window.MOTIVOS=[
     ['¿Puedo dejar los antidepresivos?','Nunca de golpe ni por tu cuenta: la retirada debe ser gradual y pautada por tu médico o psiquiatra, porque dejarlos bruscamente puede provocar síntomas de retirada. La terapia psicológica puede acompañarte durante ese proceso, y trabajar lo que te llevó a la depresión ayuda a que el cambio se sostenga.'],
     ['¿Puedo pedir la baja por depresión?','Sí. La baja laboral la da tu médico de atención primaria, no el psicólogo. Nosotros podemos acompañarte durante ese tiempo, preparar la vuelta al trabajo y, si hace falta, hacer un informe psicológico. Si la depresión tiene que ver con un conflicto laboral o con acoso y hace falta un informe pericial, podemos hacerlo desde la psicología forense, con un profesional distinto de tu terapeuta, para que sea imparcial.'],
     ['¿Cómo ayudar a alguien con depresión?','Escucha a esa persona sin juzgar y sin dar consejos rápidos; evita el «anímate», que suele hacer sentir peor. Proponle cosas pequeñas para hacer juntos y anímala a pedir ayuda profesional. Si habla de morir o de hacerse daño, llama al <strong>024</strong>. Y cuídate también tú: acompañar desgasta.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Atendéis la depresión cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no puedes venir, hacemos la <a href="online.html">terapia online</a>.']
   ],
   together:'Ninguna de estas miradas basta sola. Pensamos la depresión entretejida con tu vida concreta: lo que has perdido, lo que te pesa, lo que se ha ido estrechando. No ver salida es lo que más paraliza: todo se ve oscuro y parece que no hay esperanza de cambio. Por eso ayuda pensarlo con alguien; no para tener la respuesta hecha, sino para buscar juntos por dónde empezar y avanzar poco a poco hacia lo que te importa.',
@@ -301,7 +303,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también lo que pasa de día (el trabajo, los turnos, las preocupaciones, los hábitos) y cómo se cuela en la noche.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades.'},
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08). Pastillas: las guías (p. ej., la europea de insomnio de 2023, Riemann y cols.) proponen la TCC-I como primera opción y los hipnóticos solo a corto plazo.
      2026-11-09: 6 nuevas (6.1A higiene, 6.2B despertar de madrugada, 6.3A horas, 6.4 dejar pastillas, 6.5A sesiones con cifra, 6.6 local), en desplegables */
   faqDesplegable:true,
@@ -313,6 +315,7 @@ window.MOTIVOS=[
     ['¿Cuándo conviene ir al psicólogo por insomnio?','Cuando duermes mal varias noches por semana durante semanas y lo notas de día: cansancio, irritabilidad o problemas para concentrarte. No hace falta esperar a que se vuelva crónico.'],
     ['¿Se cura el insomnio?','En muchos casos mejora con terapia psicológica, que es lo que recomiendan las guías clínicas. Cada proceso es distinto; no prometemos plazos, pero sí trabajar contigo para que vuelvas a dormir sin pelearte con la noche.'],
     ['¿Cuántas sesiones hacen falta?','La terapia cognitivo-conductual para el insomnio suele necesitar pocas sesiones, a menudo entre 4 y 8. Cada caso es distinto: en la primera entrevista te damos una idea orientativa y la revisamos sobre la marcha.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Las pastillas para dormir solucionan el insomnio?','En terapia psicológica no se recetan fármacos. Los somníferos pueden ayudar de forma puntual, pero las guías clínicas no los recomiendan como solución a largo plazo, entre otras cosas por el riesgo de <a href="adicciones.html">dependencia</a>. Si los tomas o quieres dejarlos, nos coordinamos con tu médico.'],
     ['¿Puedo dejar las pastillas para dormir?','Nunca de golpe ni por tu cuenta: la retirada debe ser gradual y pautada por tu médico, porque dejarlas bruscamente puede empeorar el sueño y causar síntomas de abstinencia. La terapia cognitivo-conductual para el insomnio facilita dejarlas y reduce el riesgo de que el insomnio vuelva.'],
     ['¿La terapia online funciona para el insomnio?','Sí. La terapia cognitivo-conductual para el insomnio se adapta bien al formato online y logra resultados comparables a la presencial.'],
@@ -432,7 +435,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también la exigencia, las redes, la familia y los mensajes sobre el cuerpo que te rodean.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades. Si hay riesgo físico, valoramos combinarla con seguimiento presencial y médico.'},
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08); 2026-11-09: 4 nuevas (6.1A qué es un TCA, 6.2A comer por ansiedad, 6.3A cómo ayudar, 6.4 local; el usuario no dictó las letras de 6.1-6.3: se pusieron mis recomendaciones), en desplegables */
   faqDesplegable:true,
   faq:[
@@ -444,6 +447,7 @@ window.MOTIVOS=[
     ['¿Cómo ayudar a alguien con un TCA?','Habla desde la preocupación, sin juicios sobre su peso ni su cuerpo; evita los comentarios sobre lo que come y anímale a pedir ayuda profesional. Si es menor, la familia tiene un papel en el tratamiento y os orientaremos sobre cómo acompañar las comidas. Si notas pérdida de peso importante, desmayos o vómitos frecuentes, hace falta una valoración médica cuanto antes.'],
     ['¿Trabajáis con médicos y nutricionistas?','Sí. Si hay pérdida de peso importante, vómitos, mareos o desmayos, hace falta una valoración médica, y a menudo conviene trabajar junto a nutrición. Nos coordinamos con esos profesionales siempre que es necesario.'],
     ['¿La terapia online funciona para los problemas de alimentación?','Puede funcionar bien, sobre todo con atracones o hambre emocional. Si hay riesgo físico, valoramos contigo si conviene combinarla con seguimiento presencial y médico.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Tratáis los TCA cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no puedes venir, hacemos la <a href="online.html">terapia online</a>.']
   ],
   k:'alimentacion comida comer como y despues me culpo me siento horrible conmigo como mucho y despues me castigo solo comiendo alivio la ansiedad no puedo parar de comer como por ansiedad atracones dieta peso cuerpo vomitar restriccion imagen culpa',
@@ -560,7 +564,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también lo que pasa alrededor de la pareja (el trabajo, la crianza, el dinero, las familias de origen) y cómo choca entre sí.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Podéis venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También podéis hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque viváis fuera de España. Online podéis conectaros desde sitios distintos, incluso si vivís en ciudades diferentes. La sesión dura lo mismo en las dos modalidades.'},
-  quien:{titulo:'Quién os atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién os atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08); 2026-11-09: 5 nuevas (6.1B infidelidad, 6.2B de parte de uno, 6.3 sesiones, 6.4A precio sin cifra, 6.5 local), en desplegables */
   faqDesplegable:true,
   faq:[
@@ -570,6 +574,7 @@ window.MOTIVOS=[
     ['¿Puedo ir a terapia de pareja sin mi pareja?','Sí. A veces solo una de las dos personas quiere empezar, y trabajar tu parte de la relación ya puede cambiar cosas.'],
     ['¿Sirve si estamos pensando en separarnos?','Sí. Puede ayudaros a tomar la decisión con calma y, si os separáis, a hacerlo con menos daño, sobre todo si hay hijos.'],
     ['¿Cuántas sesiones hacen falta?','Depende de cada pareja. Empezamos con sesiones semanales de 60 minutos y, cuando notáis avances, las espaciamos. En la primera entrevista os damos una idea orientativa y la revisamos sobre la marcha.'],
+    ['¿Cuánto cuesta una sesión de terapia de pareja?','Las sesiones de pareja son de 60 minutos y cuestan 90 €.'],
     ['¿Y si hay violencia en la pareja?','Cuando hay violencia, la terapia de pareja no es el recurso adecuado. Si sufres violencia de género, puedes llamar al <strong>016</strong> o escribir por WhatsApp al <strong>600 000 016</strong>: es gratuito, confidencial y no deja rastro en la factura. En cualquier caso, en una urgencia, llama al <strong>112</strong>.'],
     ['¿Se puede hacer terapia de pareja online?','Sí, por videollamada, incluso si cada uno se conecta desde un sitio distinto.'],
     ['¿Hacéis terapia de pareja cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no podéis venir, hacemos la <a href="online.html">terapia online</a>.']
@@ -693,7 +698,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también el ritmo de vida, las pantallas y lo que te piden la escuela o el trabajo.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades. Con niños pequeños solemos preferir la consulta presencial.'},
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08); 2026-11-09: 4 nuevas (6.1B diagnóstico en adultos, 6.2A TDAH o ansiedad, 6.3A con la edad, 6.4 local), en desplegables */
   faqDesplegable:true,
   faq:[
@@ -705,6 +710,7 @@ window.MOTIVOS=[
     ['¿Atendéis a niños y adolescentes?','Sí, con el consentimiento por escrito de quienes tienen la patria potestad y, desde los 16 años, el del propio adolescente. Trabajamos también con madres y padres y, cuando hace falta, nos coordinamos con el colegio.'],
     ['¿Hace falta medicación para el TDAH?','En terapia psicológica no se recetan fármacos. En algunos casos la medicación ayuda, y esa valoración corresponde a psiquiatría o neurología. Si la tomas o se está valorando, nos coordinamos con quien la lleve.'],
     ['¿La terapia online funciona para el TDAH?','En adultos funciona bien y ayuda a mantener la constancia. Con niños pequeños solemos preferir la consulta presencial y el trabajo con la familia.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Atendéis el TDAH en adultos cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no puedes venir, hacemos la <a href="online.html">terapia online</a>.']
   ],
   k:'tdah atencion no me puedo concentrar no consigo concentrarme me cuesta concentrarme se me olvidan las cosas estudiar como saber si tengo tdah adulto hiperactividad despiste impulsividad infancia colegio ayudar a mi hijo',
@@ -821,7 +827,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también la vida que llevas, las personas con las que estás y los proyectos que te dan fuerza.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades.'},
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08); 2026-11-09: 4 nuevas (6.1A recaídas, 6.2A juego, 6.3A móvil, 6.4 local), en desplegables */
   faqDesplegable:true,
   faq:[
@@ -833,6 +839,7 @@ window.MOTIVOS=[
     ['¿Qué pasa si tengo una recaída?','No se pierde lo avanzado. Lo importante es pedir ayuda pronto y ver qué la provocó.','recaidas'],
     ['¿Puedo dejar el alcohol de golpe?','Si bebes a diario o en cantidad, no conviene dejarlo de golpe sin valoración médica, porque la abstinencia puede ser peligrosa. Lo mismo vale para las pastillas para dormir o los tranquilizantes: se dejan poco a poco y con pauta médica. Nos coordinamos con medicina y con los servicios especializados.'],
     ['¿Qué hago si mi familiar no quiere pedir ayuda?','Puedes venir tú. Trabajar con la familia ayuda a cuidarse, a no alimentar el problema sin querer y a facilitar que la persona dé el paso.','familiares'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Tratáis las adicciones cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no puedes venir, hacemos la <a href="online.html">terapia online</a>.']
   ],
   k:'adicciones alcohol beber juego apuestas casino tragaperras pantallas movil enganchado videojuegos redes no puedo dejar de beber no puedo dejar de jugar no puedo dejar el movil consumo drogas',
@@ -946,7 +953,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también tus vínculos, las comparaciones, las redes y lo que te piden el trabajo o los estudios.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades. A muchas personas les resulta más fácil empezar desde casa.'},
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08); 2026-11-09: 4 nuevas (6.1A cómo mejorarla, 6.2A de dónde viene, 6.3 ansiedad y depresión, 6.4 local), en desplegables */
   faqDesplegable:true,
   faq:[
@@ -958,6 +965,7 @@ window.MOTIVOS=[
     ['¿Qué es el síndrome del impostor?','Es la sensación de no merecer lo que has logrado y el miedo a que los demás «descubran» que no vales tanto. Es frecuente en personas exigentes y suele aliviarse cuando el propio valor deja de medirse solo por los logros.','impostor'],
     ['¿La baja autoestima tiene que ver con la ansiedad o la depresión?','A menudo van juntas: valorarse poco alimenta la <a href="ansiedad.html">ansiedad</a> y el <a href="depresion.html">ánimo bajo</a>, y estos a su vez empeoran cómo nos vemos. Cuando aparecen juntas, las trabajamos a la vez.'],
     ['¿La terapia online funciona para la autoestima?','Sí. La terapia online logra resultados comparables a la presencial, y a muchas personas les resulta más fácil empezar desde casa.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Trabajáis la autoestima cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no puedes venir, hacemos la <a href="online.html">terapia online</a>.']
   ],
   k:'autoestima no soy suficiente me comparo con los demas me cuesta decir que no no me siento bien conmigo mismo inseguridad valer confianza exigencia aprobacion',
@@ -1057,7 +1065,7 @@ window.MOTIVOS=[
     ['Acompañamiento','Un espacio para hablar de la pérdida cuando alrededor ya no se habla de ella.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades.'},
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08); 2026-11-09: 3 nuevas (6.1A fases, 6.2A no llorar, 6.3 local), en desplegables */
   faqDesplegable:true,
   faq:[
@@ -1070,6 +1078,7 @@ window.MOTIVOS=[
     ['¿Es normal pensar todo el tiempo en la persona que ha muerto?','Sí, sobre todo al principio. Pensar en quien se ha ido, soñar con esa persona o sentir su presencia forma parte del duelo. Preocupa más cuando la vida se detiene por completo durante mucho tiempo.'],
     ['¿Atendéis el duelo por una mascota o por una ruptura?','Sí. Cualquier pérdida importante merece un espacio: un animal, una relación, un trabajo o una etapa de la vida.'],
     ['¿Ayudáis a niños en duelo?','Sí, con la familia. A menudo ayuda acompañar a los adultos para que sepan cómo hablarles.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Hacéis terapia de duelo cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no puedes venir, hacemos la <a href="online.html">terapia online</a>.']
   ],
   k:'duelo perdida muerte fallecimiento no consigo superar la muerte de mi madre padre ser querido mascota perro echo de menos como superar un duelo separacion',
@@ -1184,7 +1193,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también lo que pasa en casa, en clase, con los amigos y en las pantallas.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Podéis venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También podéis hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque viváis fuera de España. La sesión dura lo mismo en las dos modalidades. Con niños pequeños solemos preferir la consulta presencial; con adolescentes, la terapia online también funciona.'},
-  quien:{titulo:'Quién os atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién os atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08); 2026-11-09: 4 nuevas (6.1 edades 6-17, 6.2A adolescente que no quiere hacer nada, 6.3A acoso con ANAR, 6.4 local), en desplegables */
   faqDesplegable:true,
   faq:[
@@ -1197,6 +1206,7 @@ window.MOTIVOS=[
     ['¿Hace falta el consentimiento de los dos progenitores?','Pedimos por escrito el consentimiento de quienes tienen la patria potestad y, desde los 16 años, el del propio adolescente. Si hay separación o desacuerdo, os explicamos en la primera cita cómo hacerlo.'],
     ['¿Trabajáis también con los padres?','Sí. Trabajamos con madres, padres o tutores y, si hace falta, nos coordinamos con el colegio.'],
     ['¿Y si mi hijo adolescente no quiere venir?','Ayuda que quiera, pero al principio no siempre es así. Podemos empezar con la familia y buscar juntos cómo plantearle la primera cita.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Hay psicólogo infantil cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no podéis venir, con adolescentes hacemos también la <a href="online.html">terapia online</a>.']
   ],
   k:'infancia adolescencia mi hijo adolescente no quiere estudiar ni hacer nada no me habla no me respeta no tiene amigos no quiere ir al colegio hija menores ninos adolescentes escolar familia conducta',
@@ -1307,7 +1317,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también tu historia, tus relaciones y los entornos en los que te mueves.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades.'},
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08); 2026-11-09: 3 nuevas (6.1A cómo saber si es TLP, 6.2A cómo ayudar, 6.3 local), en desplegables */
   faqDesplegable:true,
   faq:[
@@ -1318,6 +1328,7 @@ window.MOTIVOS=[
     ['¿Cómo ayudar a alguien con TLP?','Validar lo que siente sin darle la razón en todo, mantener límites claros con calma, no entrar en la escalada cuando la emoción sube y cuidarte también tú. Si hay riesgo de autolesión, llama al <strong>024</strong> o al <strong>112</strong>.'],
     ['¿Puede participar mi familia?','Sí. A menudo ayuda que la familia o la pareja entienda qué pasa y aprenda a acompañar sin desgastarse.'],
     ['¿Qué hago si hay autolesiones o ideas de suicidio?','Pide ayuda cuanto antes: llama al <strong>024</strong> si tienes pensamientos de suicidio y al <strong>112</strong> en una urgencia.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Tratáis los trastornos de la personalidad cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no puedes venir, hacemos la <a href="online.html">terapia online</a>.']
   ],
   k:'trastornos de la personalidad no me entiendo ni yo cambios de humor repentinos me siento vacio emocionalmente me cuesta relacionarme con la gente relaciones inestabilidad impulsividad emociones intensas',
@@ -1428,7 +1439,7 @@ window.MOTIVOS=[
     ['Terapias contextuales','Las técnicas solas no bastan: trabajamos también el estrés, la crianza, la relación y los modelos de sexualidad que nos rodean.']
   ]},
   modalidad:{titulo:'Presencial u online', texto:'Puedes venir a nuestro centro sanitario en la calle Martín de Vargas, 5, junto al metro de Embajadores (línea 3) y cerca de Lavapiés: es la <a href="presencial.html">terapia presencial</a>. También puedes hacer la <a href="online.html">terapia online</a>, por videollamada, desde cualquier lugar, aunque vivas fuera de España. La sesión dura lo mismo en las dos modalidades. A muchas personas les resulta más fácil hablar de sexualidad desde casa.'},
-  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista, gratuita, la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
+  quien:{titulo:'Quién te atiende', texto:'Symploké es nuestro proyecto de psicoterapia y lleva en marcha desde 2012. Nuestro centro sanitario, Koiné Psicología, está autorizado por la Comunidad de Madrid (CS19975), y la primera entrevista la hace siempre su director, Daniel de la Torre Díaz, psicólogo general sanitario y forense (colegiado M-28688). <a href="quienes-somos.html">Conócenos</a>.'},
   /* preguntas frecuentes (2026-11-08); 2026-11-09: 4 nuevas (6.1A disfunción eréctil psicológica, 6.2A eyaculación precoz, 6.3A deseo con los años, 6.4 local), en desplegables */
   faqDesplegable:true,
   faq:[
@@ -1441,6 +1452,7 @@ window.MOTIVOS=[
     ['¿Hace falta ir antes al médico?','En problemas como la disfunción eréctil o el dolor en las relaciones conviene descartar una causa física. Nos coordinamos con medicina, urología o ginecología cuando hace falta.'],
     ['¿Puedo ir sin mi pareja?','Sí. Puedes venir solo o sola, o en pareja si el problema es de los dos.'],
     ['¿Se puede hacer terapia sexual online?','Sí. A muchas personas les resulta más fácil hablar de sexualidad desde casa, y la terapia online logra resultados comparables a la presencial.'],
+    ['¿Cuánto cuesta una sesión?','Las sesiones son de 60 minutos y cuestan 70 €.'],
     ['¿Hacéis terapia sexual cerca de Lavapiés, Embajadores o La Latina?','Sí. Somos un centro sanitario autorizado (nº CS19975) en la zona de Embajadores, La Latina y Lavapiés: calle Martín de Vargas, 5, junto al metro de Embajadores. Si no puedes venir, hacemos la <a href="online.html">terapia online</a>.']
   ],
   k:'problemas sexuales sexualidad no tengo deseo sexual por mi pareja no me siento deseada mi pareja no me desea vida sexual ereccion dolor orgasmo',

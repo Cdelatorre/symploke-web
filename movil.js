@@ -31,6 +31,20 @@
   });
 })();
 
+/* 2026-12-02: en las terapias, «Tipos de…» en desplegable en el móvil; cada tipo se abre al tocar su nombre.
+   Aquí solo se hacen pulsables; lo que se oculta lo decide el CSS (solo hasta 600 px). */
+(function(){
+  if(!window.matchMedia||!matchMedia('(max-width:600px)').matches) return;   // en el ordenador la lista sigue abierta
+  document.querySelectorAll('.tipos-lista').forEach(function(ul){ ul.classList.add('plegada'); });   // el CSS solo pliega las listas marcadas
+  document.querySelectorAll('.tipos-lista > li').forEach(function(li){
+    var t=li.querySelector(':scope > strong'); if(!t||!li.querySelector('.tx')) return;
+    t.setAttribute('role','button'); t.setAttribute('tabindex','0'); t.setAttribute('aria-expanded','false');
+    function alternar(){ var ab=li.classList.toggle('abierto'); t.setAttribute('aria-expanded',ab?'true':'false'); }
+    t.addEventListener('click',alternar);
+    t.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();alternar();} });
+  });
+})();
+
 /* 13A (2026-12-01): barra fija abajo con «Pedir cita» y WhatsApp; aparece al bajar un poco.
    No sale en las páginas de contacto (ya tienen el formulario). Solo se ve hasta 600 px (CSS). */
 (function(){

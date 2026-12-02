@@ -61,7 +61,7 @@ if(m.bases){
 if(c){   // VERSIÓN CARLOS: tipos en lista corta, un solo bloque «Cómo trabajamos» y las preguntas en un desplegable (preguntas.html se borró el 2026-11-11)
   if(c.tipos){
     h+='<section class="tipos corta"><h2>'+c.tipos.titulo+'</h2>'+(c.tipos.intro?'<p>'+c.tipos.intro+'</p>':'')+'<ul class="tipos-lista">';
-    c.tipos.items.forEach(function(e){h+='<li'+(e[2]?' id="'+e[2]+'"':'')+'><strong>'+e[0]+':</strong> '+e[1]+'</li>';});
+    c.tipos.items.forEach(function(e){h+='<li'+(e[2]?' id="'+e[2]+'"':'')+'><strong>'+e[0]+'<span class="dp">:</span></strong> <span class="tx">'+e[1]+'</span></li>';});   // .tx: en el móvil se pliega (movil.css/movil.js, 2026-12-02)
     h+='</ul></section>';
   }
   if(c.trabajo){
