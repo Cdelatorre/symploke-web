@@ -11,7 +11,7 @@
 <title>Psicólogo en Madrid centro y online · Symploké</title>
 <meta name="description" content="Psicólogo general sanitario en Madrid centro (Embajadores) y online. Ansiedad, depresión, pareja… Centro sanitario autorizado.">
 <link rel="stylesheet" href="fuentes/fuentes.css">
-<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="comun.css?v=2">
 <script>try{var t=localStorage.getItem('symploke-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 :root{
@@ -219,7 +219,7 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;color:var(--ink2);font-size:14px
   ]
 }
 </script>
-<link rel="stylesheet" href="movil.css?v=2"><!-- versión de móvil (2026-12-02) -->
+<link rel="stylesheet" href="movil.css?v=6"><!-- versión de móvil (2026-12-02) -->
 </head>
 <body>
 <header class="nav">
@@ -262,7 +262,6 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;color:var(--ink2);font-size:14px
       <a class="card fcard" href="online.html"><span class="fimg" data-ilus="online"></span><h3>Online</h3><p>Por videollamada, desde donde estés, también si vives fuera de España. El mismo enfoque que en consulta.</p></a>
       <a class="card fcard" href="grupos.html"><span class="fimg" data-ilus="grupos"></span><h3>Grupos, talleres y charlas</h3><p>Para pensar con otros lo que nos pasa: grupos, talleres prácticos y charlas para colegios y empresas.</p></a>
     </div>
-    <p class="desliza" aria-hidden="true">Desliza para ver más →</p>
   </section>
 
   <div class="ribwrap" id="ribwrap"><svg class="wv" viewBox="0 -104 1440 508" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="transform-origin:50% 50%;will-change:transform,opacity"><g id="ribg"></g></svg></div>
@@ -292,7 +291,6 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;color:var(--ink2);font-size:14px
       <a class="card bcard" href="articulo.html?a=insomnio-por-ansiedad"><span class="fimg" data-ilus="insomnioCama"></span><span class="btag">Sueño</span><h3>Insomnio por ansiedad: cuanto más lo intentas, menos duermes</h3><p>¿No puedes dormir porque la cabeza no para? Por qué el insomnio por ansiedad se alimenta solo y qué ayuda de verdad.</p><span class="bdate">7 min de lectura</span></a>
       <a class="card bcard" href="articulo.html?a=dependencia-emocional"><span class="fimg" data-ilus="dependencia"></span><span class="btag">Pareja</span><h3>Dependencia emocional: el problema no es necesitar a alguien</h3><p>¿Sientes que no puedes estar bien sin alguien? Qué suele entenderse por dependencia emocional, por qué no hay una sola forma de vivirla y qué puede ayudarte.</p><span class="bdate">9 min de lectura</span></a>
     </div>
-    <p class="desliza" aria-hidden="true">Desliza para ver más →</p>
   </section>
 
   <section class="block contact" id="contacto">
@@ -785,7 +783,7 @@ function onScroll(){
     art.style.webkitMaskImage=''; art.style.maskImage='';
     art.style.clipPath='polygon(-300% -300%,400% -300%,400% '+cutY+'px,-300% '+cutY+'px)';
   }
-  state.heroOn=(ar.top+cutY*as>-40)&&(ar.top<vh+40);   // ¿se ve algo del dibujo de la cabecera?
+  state.heroOn=(ar.top+cutY*as>-40)&&(ar.top<vh+40)&&art.getClientRects().length>0;   // ¿se ve algo del dibujo de la cabecera? (en el móvil está oculto: movil.css, 2026-12-05)
   var rS1=ribTopDoc-vh*0.30, rS0=Math.max(0,rS1-vh*0.85), pr=REDUCED?1:clamp01((state.scroll-rS0)/Math.max(1,rS1-rS0));
   var mr=meshWrap.getBoundingClientRect(), maxS=Math.max(0,document.documentElement.scrollHeight-vh), topFinal=mr.top+state.scroll-maxS, travel=Math.max(80,vh*0.94-topFinal), pm=REDUCED?1:clamp01((vh*0.94-mr.top)/(travel*0.82));
   /* el tejido de contacto, una vez completo, se desvanece poco a poco como los otros */
@@ -796,7 +794,8 @@ function onScroll(){
   var q=REDUCED?0:clamp01(qd/Math.max(200,qEnd-rS1));
   ribSvg.style.opacity=(1-0.85*q).toFixed(3);   // no desaparece: se queda al 15 %
   ribSvg.style.transform=REDUCED?'none':'translate3d(0,'+(-0.16*qd).toFixed(1)+'px,0) scale('+(1+0.05*q).toFixed(3)+')';
-  if(Math.abs(pr-lastPr)>0.0008||Math.abs(q-lastQ)>0.0008){lastPr=pr; lastQ=q; ribbonFrame(pr,q);}
+  if(!ribWrap.getClientRects().length){lastPr=-1;}   // cinta oculta en el móvil (movil.css, 2026-12-05): no se dibuja
+  else if(Math.abs(pr-lastPr)>0.0008||Math.abs(q-lastQ)>0.0008){lastPr=pr; lastQ=q; ribbonFrame(pr,q);}
   if(Math.abs(pm-lastPm)>0.0008){lastPm=pm; meshFrame(pm);}
   schedule();
 }
@@ -884,7 +883,7 @@ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){on
 </script>
 
 <script src="vendor/lenis.min.js"></script>
-<script src="comun.js"></script>
-<script src="movil.js?v=2"></script>
+<script src="comun.js?v=2"></script>
+<script src="movil.js?v=4"></script>
 </body>
 </html>

@@ -132,7 +132,7 @@ html footer{padding-top:14px;padding-bottom:16px}
 /* ---------- menú desplegable en móvil y tablet (fable 3, 2026-11-16) ----------
    comun.js crea el botón de menú y el panel con los enlaces de la propia página; en pantallas de 860 px o menos el interruptor
    de noche pasa al panel. En ordenador no se ve nada de esto */
-.menu-btn,.menu-panel{display:none}
+.menu-btn,.menu-panel,.menu-velo{display:none}
 @media (max-width:920px){   /* 2026-11-16: antes 860; entre 861 y 919 px la cabecera se salía de su margen derecho */
   .nav .links{display:none}
   .menu-btn{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:42px;height:42px;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--brandink);cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
@@ -149,6 +149,11 @@ html footer{padding-top:14px;padding-bottom:16px}
   .menu-panel a:hover .fl{transform:translateX(5px)}
   .menu-modo{display:flex;align-items:center;justify-content:space-between;padding:16px 4px 4px;font:500 16px/1 'DM Sans',sans-serif;color:var(--ink2)}
   .menu-modo .theme-sw{margin:0}
+  /* 2026-12-05: con el menú abierto, el contenido queda oscurecido detrás (la cabecera y el panel siguen encima, z-index 20) */
+  .menu-velo{display:block;position:fixed;inset:0;z-index:19;background:rgba(8,28,20,.45);opacity:0;pointer-events:none;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
+  html.menu-abierto .menu-velo{opacity:1;pointer-events:auto}
+  html.menu-abierto .barra-cita{transform:translateY(110%)}   /* la barra de «Pedir cita» de abajo se esconde mientras */
+  [data-theme="dark"] .menu-velo{background:rgba(0,0,0,.6)}
 }
 /* teléfono: «Pedir cita» (sin «primera») y cabecera más ajustada para que todo quepa, también a 320 px */
 @media (max-width:480px){
@@ -159,7 +164,7 @@ html footer{padding-top:14px;padding-bottom:16px}
   html .nav .btn.small{padding:9px 13px;font-size:13px}
   .menu-btn{width:38px;height:38px}
 }
-@media (prefers-reduced-motion: reduce){ .menu-btn,.menu-panel a .fl{transition:none} }
+@media (prefers-reduced-motion: reduce){ .menu-btn,.menu-panel a .fl,.menu-velo{transition:none} }
 
 /* minimapa de Google Maps (portada y presencial.html): de noche, las calles y el punto del alfiler en el color del h1 (--ink, verde muy clarito) en vez de blanco puro, para que no deslumbren (2026-11-16). De día, blanco como siempre */
 @media (prefers-color-scheme: dark){

@@ -1,10 +1,7 @@
 /* Versión de móvil (probada en las copias -movil del 1 y 2-12-2026; pasada a la web el 2-12-2026).
    Casi todo afecta solo a pantallas de hasta 600 px (y la cabecera de la portada hasta 860 px).
-   Fuera del móvil solo esconde las piezas nuevas (flecha «Volver», «Desliza para ver más», «Cómo llegar»…).
+   Fuera del móvil solo esconde las piezas nuevas («Cómo llegar», los puntos de los carruseles…).
    Lo cargan todas las páginas, después de sus propios estilos. */
-/* flecha «Volver» (movil.js): oculta fuera del móvil */
-.atras{display:none}
-.desliza{display:none}   /* el aviso «Desliza para ver más» solo en el móvil */
 @media (max-width:600px){
 
   /* ---- un poco todo más pequeño ---- */
@@ -28,10 +25,6 @@
   a.fcard p,a.bcard p{font-size:13px;line-height:1.35}
   a.bcard .bdate{font-size:12px}
   a.bcard .btag{position:static;align-self:flex-start;font-size:11px;padding:6px 9px}   /* 2026-12-02: debajo del dibujo, como en el blog (encima tapaba los dibujos) */
-
-  /* aviso de que se puede deslizar */
-  #como .cols + .desliza,#blog .desliza{display:block}
-  .desliza{display:none;margin:2px 0 0;font-size:13px;color:var(--ink2);text-align:center}
 
   /* ---- PORTADA · «¿Qué hacemos?»: más pequeño (dibujo bajo, etiquetas pequeñas) ---- */
   .qwin{margin-top:18px;border-radius:20px}
@@ -78,10 +71,6 @@
   .band p{font-size:15px}
   .band .btn{font-size:15px;padding:13px 20px}
 
-  /* ---- flecha «Volver» a la izquierda del logo ---- */
-  .atras{display:grid;place-items:center;flex:none;width:36px;height:36px;margin-right:-4px;border-radius:50%;color:var(--brandink);background:var(--soft);border:1px solid var(--line);text-decoration:none}
-  .atras:active{background:var(--line)}
-
   /* ---- PÁGINAS INTERIORES (presencial, online, quiénes somos, grupos…): todo un poco más pequeño ---- */
   main{padding-left:18px;padding-right:18px}
   section{margin-top:44px}
@@ -98,7 +87,6 @@
   .gal2{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px 10px;scroll-padding:0 18px;scrollbar-width:none}
   .gal2::-webkit-scrollbar{display:none}
   .gal2 .ph,.gal2 .alta{flex:0 0 78%;aspect-ratio:4/3;border-radius:16px;scroll-snap-align:start}
-  .gal2 ~ .desliza,#formatos + .desliza,.pasos + .desliza{display:block}
 
   /* ---- «Ver más fotos»: 2 columnas ---- */
   .masfotos{margin-top:12px}
@@ -250,7 +238,6 @@
   .related .card .img{aspect-ratio:16/9}
   .related .card .txt{padding:12px 14px 14px}
   .related .card h3{font-size:17px}
-  .related::after{content:'Desliza para ver más →';display:block;margin-top:2px;font-size:13px;color:var(--ink2);text-align:center}
 
   /* 14 (2026-12-02) · BLOG («Tirar del hilo») y «Sigue leyendo» de los artículos: tarjetas IGUALES que las del blog de la portada y en CARRUSEL (en el blog, todas, sin «Ver más»).
      El tema va en la pastilla verde sobre el dibujo; debajo, título, resumen y minutos de lectura. */
@@ -277,13 +264,11 @@
   .tres{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:2px 18px 10px;scroll-padding:0 18px;scrollbar-width:none}
   .tres::-webkit-scrollbar{display:none}
   .tres > .caja{flex:0 0 78%;scroll-snap-align:start}
-  .tres + .desliza{display:block}
 
   /* 17 (2026-12-02) · QUIÉNES SOMOS · fotos del centro: CARRUSEL, como las de presencial */
   .gal{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:16px -18px 0;padding:0 18px 10px;scroll-padding:0 18px;scrollbar-width:none;aspect-ratio:auto}
   .gal::-webkit-scrollbar{display:none}
   .gal .ph,.gal .ph.big,.gal .ph:not(.big){flex:0 0 78%;aspect-ratio:4/3;border-radius:16px;scroll-snap-align:start;grid-row:auto}
-  .gal + .desliza{display:block}
 
   /* 13A · barra fija abajo con «Pedir cita» y WhatsApp; aparece al empezar a bajar (la crea movil.js) */
   .barra-cita{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,60,40,.08);transform:translateY(110%);transition:transform .3s ease}
@@ -292,4 +277,25 @@
   .barra-cita .bc-cita{background:var(--brand);color:#fff;border:2px solid var(--brand)}
   .barra-cita .bc-wa{background:var(--bg);color:var(--brandink);border:2px solid var(--brand)}
   body.con-barra{padding-bottom:76px}
+
+  /* 18 (2026-12-05) · portada: sin el tejido de la cabecera ni la cinta tejida; solo queda el tejido de abajo, junto a «Contáctanos» */
+  #hero #art,.ribwrap{display:none}
+  #hero{padding-bottom:12px}
+  #hero + #como{margin-top:0;padding-top:32px}
+
+  /* 19 (2026-12-05) · carruseles: puntos debajo que marcan la tarjeta que se ve (los pone movil.js); se pueden tocar */
+  .puntos{display:flex;justify-content:center;gap:2px;margin:2px 0 4px}
+  .puntos.sin-desliz{display:none}   /* si todo cabe en la pantalla, no hace falta */
+  .puntos button{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .puntos button::before{content:'';display:block;width:7px;height:7px;border-radius:999px;background:var(--line);transition:width .25s ease,background-color .25s ease}
+  .puntos button.activo::before{width:18px;background:var(--brand)}
+  /* (el aviso «Desliza para ver más» se quitó el 5-12-2026: ya lo dicen los puntos) */
+
+  /* 20 (2026-12-05) · carruseles: el carrusel recorta lo que sale de su caja, y al tocar una tarjeta su salto y su sombra se cortaban arriba.
+     En el móvil, al tocar, la tarjeta no salta: solo se marca el borde verde, y el carrusel deja 4 px arriba para que quepa entero */
+  #formatos .card:hover,.pasos li:hover,.tres > .caja:hover,#como .cols > .card:hover,#blog .cols > .card:hover{transform:none;box-shadow:0 0 0 1.5px var(--brand)}
+  #formatos,.pasos,.tres,#como .cols,#blog .cols,.related .grid{padding-top:4px}
+  #formatos,.pasos,.tres{margin-top:12px}
 }
+.puntos{display:none}   /* fuera del móvil no hay carruseles */
+@media (max-width:600px){ .puntos:not(.sin-desliz){display:flex} }

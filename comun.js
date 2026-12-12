@@ -56,7 +56,8 @@ if(nav){
     panel.appendChild(modo);
     nav.appendChild(mb); nav.appendChild(panel);
     var MQ=window.matchMedia('(max-width:920px)');   // 920 px, igual que el menú de comun.css (2026-11-16)
-    var abre=function(o){panel.classList.toggle('open',o); mb.setAttribute('aria-expanded',String(o));};
+    var velo=document.createElement('div'); velo.className='menu-velo'; velo.setAttribute('aria-hidden','true'); document.body.appendChild(velo);   // 2026-12-05: capa oscura sobre el contenido con el menú abierto (al tocarla se cierra: lo hace el clic fuera de la cabecera)
+    var abre=function(o){panel.classList.toggle('open',o); mb.setAttribute('aria-expanded',String(o)); document.documentElement.classList.toggle('menu-abierto',o);};
     var coloca=function(){   // el interruptor vive en el panel en móvil y tablet, y en la cabecera en ordenador
       if(MQ.matches){modo.appendChild(sw);} else {nav.insertBefore(sw,mb); abre(false);}
     };

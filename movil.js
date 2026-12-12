@@ -1,22 +1,5 @@
 /* Versión de móvil (probada el 1-12-2026 en las copias -movil; pasada a la web el 2-12-2026). Va con movil.css.
-   Flecha «Volver» en la cabecera, solo en el móvil (≤ 600 px, la oculta el CSS).
-   Vuelve a la página anterior si se llegó desde esta web; si no (entrada directa desde Google), lleva a la portada.
-   En la portada (la única página con #hero) no aparece; se mira así porque en la web final las páginas van en /ansiedad/, /contacto/… */
-(function(){
-  var nav=document.querySelector('.nav'), brand=nav&&nav.querySelector('.brand');
-  if(!brand) return;
-  if(document.getElementById('hero')) return;   // portada
-  var a=document.createElement('a');
-  a.className='atras';
-  a.href=brand.getAttribute('href')||'test1.html';
-  a.setAttribute('aria-label','Volver');
-  a.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-  a.addEventListener('click',function(e){
-    var mismaWeb=document.referrer&&document.referrer.indexOf(location.origin)===0;
-    if(mismaWeb&&history.length>1){e.preventDefault();history.back();}
-  });
-  nav.insertBefore(a,brand);
-})();
+   (La flecha «Volver» de la cabecera se quitó el 5-12-2026.) */
 
 /* 3A (2026-12-01): en el móvil, «Dónde», «Contacto» y «La web» del pie se pliegan; se abren al tocar el título.
    Aquí solo se marcan y se hacen pulsables; lo que se oculta lo decide el CSS (solo hasta 600 px). */
@@ -43,6 +26,46 @@
     t.addEventListener('click',alternar);
     t.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();alternar();} });
   });
+})();
+
+/* 19 (2026-12-05): puntos debajo de cada carrusel; el activo (más largo y verde) es la tarjeta que se ve.
+   Al tocar un punto, el carrusel va a esa tarjeta. Solo se ven hasta 600 px (CSS); si todo cabe, se esconden.
+   Algunos carruseles se rellenan con script (blog, «Sigue leyendo», formatos): se vuelve a mirar al cargar la página. */
+(function(){
+  var SEL='#como .cols,#blog .cols,.bgrid,.gal2,.gal,#formatos,.pasos,.tres,.related .grid';
+  function montar(c){
+    var items=[].slice.call(c.children).filter(function(x){ return x.nodeType===1; });
+    var p=c.nextElementSibling;
+    if(!p||!p.classList.contains('puntos')){ p=document.createElement('div'); p.className='puntos'; p.setAttribute('aria-hidden','true'); c.parentNode.insertBefore(p,c.nextSibling); }
+    if(p.children.length!==items.length){
+      p.innerHTML='';
+      items.forEach(function(it,i){
+        var b=document.createElement('button'); b.type='button'; b.tabIndex=-1;
+        b.addEventListener('click',function(){
+          var pad=parseFloat(getComputedStyle(c).scrollPaddingLeft)||0;
+          c.scrollTo({left:c.scrollLeft+it.getBoundingClientRect().left-c.getBoundingClientRect().left-pad,behavior:'smooth'});
+        });
+        p.appendChild(b);
+      });
+    }
+    function marcar(){
+      var bs=p.children; if(!bs.length) return;
+      p.classList.toggle('sin-desliz',c.scrollWidth<=c.clientWidth+2||bs.length<2);
+      var cl=c.getBoundingClientRect().left+(parseFloat(getComputedStyle(c).scrollPaddingLeft)||0), act=0, min=1e9;
+      if(c.scrollLeft+c.clientWidth>=c.scrollWidth-4) act=bs.length-1;   // al final del todo, el último
+      else items.forEach(function(it,i){ var d=Math.abs(it.getBoundingClientRect().left-cl); if(d<min){min=d;act=i;} });
+      for(var i=0;i<bs.length;i++) bs[i].classList.toggle('activo',i===act);
+    }
+    if(!c.__puntos){
+      c.__puntos=true; var r=0;
+      c.addEventListener('scroll',function(){ if(!r) r=requestAnimationFrame(function(){ r=0; c.__marcar(); }); },{passive:true});
+    }
+    c.__marcar=marcar; marcar();
+  }
+  function todos(){ document.querySelectorAll(SEL).forEach(montar); }
+  todos();
+  window.addEventListener('load',todos);
+  window.addEventListener('resize',function(){ document.querySelectorAll(SEL).forEach(function(c){ if(c.__marcar) c.__marcar(); }); });
 })();
 
 /* 13A (2026-12-01): barra fija abajo con «Pedir cita» y WhatsApp; aparece al bajar un poco.
