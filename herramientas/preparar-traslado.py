@@ -41,8 +41,8 @@ RAPIDO = '--rapido' in sys.argv
 # archivos y carpetas que usa la web (lo demás no se sube)
 ARCHIVOS = ['comun.css', 'comun.js', 'motivo.css', 'motivo.js', 'movil.css', 'movil.js', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png']
 CARPETAS = ['fuentes', 'vendor', 'img']
-MAQUETA = ['ilustraciones.js', 'dibujar.js', 'motivos-data.js', 'blog-data.js']   # maqueta/img/*.webp se copian aparte
-NO_PAGINAS = {'index.html'}            # index.html de pruebas solo redirige a test1.html
+MAQUETA = ['ilustraciones.js', 'dibujar.js', 'motivos-data.js']   # blog-data.js fuera: blog nuevo aparcado (2026-12-14, etiqueta git con-blog)   # maqueta/img/*.webp se copian aparte
+NO_PAGINAS = {'index.html', 'blog.html', 'articulo.html'}   # index.html de pruebas solo redirige a test1.html; blog y artículo aparcados (2026-12-14)
 TAL_CUAL = {'google908865174344a771.html'}   # sello de Search Console: en la raíz, sin tocar
 
 
@@ -260,9 +260,6 @@ def main():
              'User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: %s/sitemap.xml\n' % DOMINIO)
     urls = [d for p, d in sorted(mapa.items(), key=lambda kv: (kv[1] != '/', kv[1]))
             if d not in ('/404.html',) and p not in ('motivo.html', 'articulo.html')]
-    blog = leer(os.path.join(RAIZ, 'maqueta', 'blog-data.js'))
-    art = mapa.get('articulo.html', '/articulo/')
-    urls += [art + '?a=' + s for s in re.findall(r"""["']?slug["']?\s*:\s*["']([^"']+)["']""", blog)]
     for p in sorted(glob.glob(os.path.join(jv, '**', 'index.html'), recursive=True)):
         urls.append('/' + os.path.relpath(os.path.dirname(p), jv).replace(os.sep, '/') + '/')
     escribir(os.path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n'

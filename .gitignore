@@ -1,7 +1,5 @@
+# 2026-12-14: blog-antiguo/, blog-articulos/ y el PDF del blog SÍ van a git (copia para retomar el blog)
 imagenes despacho/
-blog-antiguo/
-blog-articulos/
-blog-antiguo-completo-con-fotos.pdf
 
 # Contraseña del correo del formulario: solo en el servidor, NUNCA en git (repo público)
 config-correo.php

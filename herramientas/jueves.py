@@ -360,7 +360,7 @@ def main():
                 t['pub'][:10], fecha_corta(t['pub']), a_texto(t['ruta']), html.escape(t['titulo']),
                 html.escape(adelanto(t['cuerpo']))))
         c.append('  </ul>%s</section>' % ('<button type="button" class="mas">Cargar más</button>' if len(lista) > POR_ANIO else ''))
-    c.append('  <a class="volver" href="%sblog.html">← Volver al blog</a>' % pre_archivo)
+    c.append('  <a class="volver" href="%stest1.html">← Volver al inicio</a>' % pre_archivo)   # 2026-12-14: blog nuevo aparcado (etiqueta git con-blog)
     c.append(JS_ARCHIVO)
     c.append('</main>')
     destino = os.path.join(SALIDA, dir_archivo)
