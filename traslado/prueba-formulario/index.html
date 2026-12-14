@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Prueba del formulario</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#10241C}h1{font-size:24px}label{display:block;margin:12px 0 4px;font-weight:600}input[type=text],textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #9bb;border-radius:8px;font:inherit}button{margin-top:16px;padding:12px 22px;border:0;border-radius:999px;background:#009966;color:#fff;font:600 16px system-ui;cursor:pointer}#r{margin-top:16px;font-weight:600}.trampa{position:absolute;left:-9999px}</style></head>
+<body>
+<h1>Prueba del formulario (borrar después)</h1>
+<p>Es el mismo envío que usará la web nueva. Si sale «Enviado», mira el correo en info@tupsicologoenmadrid.es.</p>
+<form id="f">
+  <label>Nombre</label><input type="text" name="nombre" value="Prueba del formulario" required>
+  <label>Teléfono o correo</label><input type="text" name="contacto" value="info@tupsicologoenmadrid.es" required>
+  <label>Mensaje</label><textarea name="mensaje" rows="3">Mensaje de prueba de la web nueva.</textarea>
+  <label style="font-weight:400"><input type="checkbox" name="privacidad" checked> Acepto la privacidad (prueba)</label>
+  <div class="trampa"><input type="text" name="web" tabindex="-1" autocomplete="off"></div>
+  <input type="hidden" name="t" id="t">
+  <button type="submit">Enviar prueba</button>
+</form>
+<p id="r"></p>
+<script>
+document.getElementById('t').value=Date.now()-5000;
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var r=document.getElementById('r');r.textContent='Enviando…';
+fetch('enviar.php',{method:'POST',body:new FormData(this)}).then(function(x){return x.json().then(function(j){return [x.status,j]})})
+.then(function(a){r.textContent=a[1].ok?'Enviado ✔ (código '+a[0]+'). Mira el correo.':'No se ha enviado ✘ (código '+a[0]+').'})
+.catch(function(){r.textContent='No se ha enviado ✘ (sin respuesta del servidor).'});});
+</script>
+</body></html>
