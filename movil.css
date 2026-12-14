@@ -224,7 +224,6 @@
   .duo{row-gap:14px;margin-top:18px}
   .persona{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:none;column-gap:14px;align-items:center;max-width:none;padding:16px}
   .persona .ph{grid-column:1;grid-row:1 / span 2;width:84px;aspect-ratio:1;border-radius:50%}
-  .persona .ph img[src*="persona-2"]{transform:scale(1.3);transform-origin:50% 42%}   /* Félix: su foto tiene más fondo sobre la cabeza; así las dos caras salen igual de grandes */
   .persona h3{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:22px}
   .persona .role{grid-column:2;grid-row:2;align-self:start;margin-top:4px}
   .persona > p:not(.role),.persona dl{grid-column:1 / -1}
