@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba · icono de WhatsApp en la pestaña · Symploké</title>
+<link rel="icon" href="favicon-whatsapp/a-tus-verdes.svg" type="image/svg+xml">
+<style>
+  body{font-family:system-ui,"Segoe UI",sans-serif;background:#f4f4f2;color:#222;margin:0;padding:32px;line-height:1.5}
+  h1{font-size:22px;margin:0 0 4px}
+  p.n{color:#666;margin:0 0 22px;font-size:14px}
+  .op{background:#fff;border-radius:12px;box-shadow:0 1px 3px #0001;padding:20px 22px;margin-bottom:18px}
+  .op h2{font-size:16px;margin:0 0 4px}
+  .op p{margin:0 0 14px;font-size:14px;color:#555}
+  .barras{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .barra{padding:8px 8px 0;border-radius:8px 8px 0 0;width:300px}
+  .barra.claro{background:#dfe3e7}
+  .barra.oscuro{background:#202124}
+  .tab{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:8px 8px 0 0;font-size:12px;white-space:nowrap;overflow:hidden}
+  .claro .tab{background:#fff;color:#1f1f1f}
+  .oscuro .tab{background:#35363a;color:#e8eaed}
+  .tab img{width:16px;height:16px;flex:none}
+  .tab.z img{width:20px;height:20px}
+  .grande{display:flex;gap:16px;align-items:center}
+  .grande img{width:64px;height:64px}
+  .etq{font-size:11px;color:#888;margin-top:4px}
+</style>
+</head>
+<body>
+<h1>Icono de la pestaña con el logo de WhatsApp</h1>
+<p class="n">Cada opción en una pestaña clara y otra oscura, a 16 px (tamaño normal) y a 20 px (como lo pinta tu pantalla al 125 %). Esta misma pestaña de Chrome ya lleva la opción A.</p>
+
+<div class="op">
+  <h2>A · El logo de tu imagen, sin círculo</h2>
+  <p>El dibujo de WhatsApp con los verdes de la imagen que me pasaste (#406B57 y #81B6A4).</p>
+  <div class="barras" data-src="favicon-whatsapp/a-tus-verdes.svg"></div>
+</div>
+
+<div class="op">
+  <h2>B · El logo de tu imagen, dentro del círculo blanco</h2>
+  <p>Tal cual se ve en tu captura. El círculo resta sitio: el rombo queda más pequeño.</p>
+  <div class="barras" data-src="favicon-whatsapp/b-circulo.svg"></div>
+</div>
+
+<div class="op">
+  <h2>C · El mismo dibujo con los verdes de la web</h2>
+  <p>#009966 y #5FE3A8, los del logo de la cabecera (era el icono anterior al trazo).</p>
+  <div class="barras" data-src="favicon-whatsapp/c-verdes-web.svg"></div>
+</div>
+
+<div class="op">
+  <h2>D · Como está ahora (el trazo)</h2>
+  <p>Para comparar.</p>
+  <div class="barras" data-src="../favicon.svg"></div>
+</div>
+
+<script>
+document.querySelectorAll('.barras').forEach(function(b){
+  var src=b.dataset.src, h='';
+  ['claro','oscuro'].forEach(function(m){
+    h+='<div><div class="barra '+m+'">'+
+      '<div class="tab"><img src="'+src+'" alt="">Ansiedad · Symploké</div></div>'+
+      '<div class="etq">'+m+' · 16 px</div></div>';
+    h+='<div><div class="barra '+m+'">'+
+      '<div class="tab z"><img src="'+src+'" alt="">Ansiedad · Symploké</div></div>'+
+      '<div class="etq">'+m+' · 20 px</div></div>';
+  });
+  h+='<div class="grande"><img src="'+src+'" alt=""><div class="etq">en grande</div></div>';
+  b.innerHTML=h;
+});
+</script>
+</body>
+</html>

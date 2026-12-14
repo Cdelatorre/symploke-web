@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba · foto de Google con el logo de WhatsApp · Symploké</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  body{font-family:"Google Sans",Roboto,system-ui,"Segoe UI",sans-serif;background:#f4f4f2;color:#1f1f1f;margin:0;padding:32px;line-height:1.5}
+  h1{font-size:22px;margin:0 0 4px}
+  h2{font-size:17px;margin:34px 0 12px}
+  p.n{color:#666;margin:0 0 18px;font-size:14px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1100px}
+  .col{background:#fff;border-radius:12px;box-shadow:0 1px 3px #0001;padding:18px 20px}
+  .col h3{margin:0 0 14px;font-size:15px}
+  .av{border-radius:50%;display:block;object-fit:cover;flex:none}
+  .ini{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:#5f6368;font-weight:500;flex:none}
+  /* barra de Gmail */
+  .gbar{display:flex;align-items:center;gap:14px;background:#f6f8fc;border-radius:10px;padding:8px 14px}
+  .gbar .buscar{flex:1;background:#e9eef6;border-radius:24px;height:40px;display:flex;align-items:center;padding:0 16px;color:#5f6368;font-size:14px}
+  .gbar .logo{font-size:20px;color:#5f6368;width:80px}
+  /* mensaje abierto */
+  .msg{border:1px solid #e3e3e3;border-radius:10px;padding:16px;margin-top:14px}
+  .msg .asunto{font-size:18px;margin:0 0 12px}
+  .de{display:flex;gap:12px;align-items:center}
+  .de b{font-size:14px}.de span{font-size:12px;color:#5f6368}
+  .cuerpo{font-size:14px;color:#444;margin-top:12px}
+  /* tarjeta de cuenta */
+  .cuenta{background:#e9eef6;border-radius:24px;padding:18px;margin-top:14px;text-align:center}
+  .cuenta .av,.cuenta .ini{margin:0 auto 8px}
+  .cuenta .mail{font-size:13px;color:#444;margin-bottom:6px}
+  .cuenta .hola{font-size:20px;margin-bottom:4px}
+  /* tamaños sueltos */
+  .tams{display:flex;gap:22px;align-items:flex-end;margin-top:16px;font-size:11px;color:#777;text-align:center}
+  .tams .av,.tams .ini{margin:0 auto 4px}
+</style>
+</head>
+<body>
+<h1>Foto de Google: ahora y con el logo de WhatsApp</h1>
+<p class="n">Simulación de Gmail y de tu cuenta de Google (nombre, correo y mensaje son de ejemplo). Es solo una prueba: no he cambiado nada en Google.</p>
+
+<div class="cols" id="cols"></div>
+
+<h2>La imagen que subirías a Google</h2>
+<p class="n">1080 × 1080, fondo blanco. Google la recorta en círculo; el rombo queda dentro con margen.<br>
+Archivo: pruebas/foto-google/perfil-whatsapp.jpg</p>
+<img src="foto-google/perfil-whatsapp.jpg" width="240" height="240" style="border-radius:12px;box-shadow:0 1px 3px #0002">
+
+<script>
+var ahora = { titulo:'Ahora', img:null };           // sin foto: la inicial
+var nuevo = { titulo:'Con el logo de WhatsApp', img:'foto-google/perfil-whatsapp.jpg' };
+function av(o,px){
+  return o.img ? '<img class="av" src="'+o.img+'" width="'+px+'" height="'+px+'" alt="">'
+               : '<div class="ini" style="width:'+px+'px;height:'+px+'px;font-size:'+Math.round(px*.45)+'px">D</div>';
+}
+function col(o){
+  return '<div class="col"><h3>'+o.titulo+'</h3>'+
+    '<div class="gbar"><span class="logo">Gmail</span><div class="buscar">Buscar en el correo</div>'+av(o,32)+'</div>'+
+    '<div class="msg"><p class="asunto">Re: Primera entrevista</p>'+
+      '<div class="de">'+av(o,40)+'<div><b>Symploké Psicólogos</b> <span>&lt;info@tupsicologoenmadrid.es&gt;</span><br><span>para mí · 10:42</span></div></div>'+
+      '<div class="cuerpo">Hola, gracias por escribirnos. Te proponemos el martes a las 18:00…</div></div>'+
+    '<div class="cuenta"><div class="mail">info@tupsicologoenmadrid.es</div>'+av(o,80)+'<div class="hola">¡Hola!</div></div>'+
+    '<div class="tams"><div>'+av(o,24)+'24 px</div><div>'+av(o,32)+'32 px</div><div>'+av(o,40)+'40 px</div><div>'+av(o,96)+'96 px</div></div>'+
+  '</div>';
+}
+document.getElementById('cols').innerHTML = col(ahora) + col(nuevo);
+</script>
+</body>
+</html>

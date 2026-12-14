@@ -233,8 +233,7 @@ footer{padding:28px clamp(20px,4.5vw,64px) 40px;color:var(--ink2);font-size:14px
 <main id="top">
   <section class="hero" id="hero">
     <div class="txt">
-      <label class="yo" title="Tu foto (toca para probar una)">
-        <span class="hint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>TU FOTO</span>
+      <label class="yo has"><img width="400" height="400" src="img/equipo/daniel-de-la-torre-cara.jpg" alt="Daniel de la Torre Díaz"><!-- 2026-12-14: cara y hombros -->
         <input type="file" accept="image/*" onchange="var f=this.files&&this.files[0];if(!f)return;var b=this.parentNode,i=b.querySelector('img');if(!i){i=document.createElement('img');i.alt='Daniel de la Torre Díaz';b.insertBefore(i,b.firstChild);}i.src=URL.createObjectURL(f);b.classList.add('has');">
       </label>
       <div class="eyebrow">DANIEL DE LA TORRE DÍAZ<span class="eb-sep"> · </span><span class="eb-col">COLEGIADO M-28688</span></div>

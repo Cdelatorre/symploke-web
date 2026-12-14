@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba · logo bordado en Google y pestaña · Symploké</title>
+<link rel="icon" href="logo-bordado/icono-32.png">
+<style>
+  body{font-family:system-ui,Segoe UI,sans-serif;background:#f4f4f2;color:#222;margin:0;padding:32px;line-height:1.5}
+  h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:36px 0 10px}
+  p.n{color:#666;margin:0 0 18px;font-size:14px}
+  .fila{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;background:#fff;padding:22px;border-radius:12px;box-shadow:0 1px 3px #0001}
+  .item{text-align:center;font-size:12px;color:#666}
+  .item img.c{border-radius:50%;display:block;margin:0 auto 6px;object-fit:cover}
+  /* simulacro de pestañas de Chrome */
+  .chrome{background:#dee1e6;border-radius:10px 10px 0 0;padding:8px 8px 0;display:flex;gap:2px;width:max-content}
+  .tab{display:flex;align-items:center;gap:8px;padding:8px 14px;width:220px;font-size:12px;color:#333;border-radius:8px 8px 0 0}
+  .tab.on{background:#fff}
+  .tab img{width:16px;height:16px;flex:none}
+  .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .barra{background:#fff;height:34px;width:100%;border-bottom:1px solid #ddd}
+  .marco{display:inline-block;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px #0002;margin-right:24px;margin-bottom:12px;vertical-align:top}
+  .et{font-size:14px;font-weight:600;margin:0 0 8px}
+  .oscuro .chrome{background:#202124}.oscuro .tab{color:#ddd}.oscuro .tab.on{background:#35363a}.oscuro .barra{background:#35363a;border-color:#444}
+</style>
+</head>
+<body>
+<h1>Logo del bordado: cómo se vería</h1>
+<p class="n">Es la misma imagen de tu WhatsApp (la foto del bordado real). Prueba: no está puesta en la web ni en Google.</p>
+
+<h2>1 · Foto de perfil (Google, Gmail, WhatsApp)</h2>
+<div class="fila">
+  <div class="item"><img class="c" src="logo-bordado/perfil-google-whatsapp.jpg" width="160" height="160">Perfil grande</div>
+  <div class="item"><img class="c" src="logo-bordado/perfil-google-whatsapp.jpg" width="96" height="96">Cuenta de Google</div>
+  <div class="item"><img class="c" src="logo-bordado/perfil-google-whatsapp.jpg" width="49" height="49">Chat de WhatsApp</div>
+  <div class="item"><img class="c" src="logo-bordado/perfil-google-whatsapp.jpg" width="40" height="40">Correo en Gmail</div>
+  <div class="item"><img class="c" src="logo-bordado/perfil-google-whatsapp.jpg" width="28" height="28">Esquina de Gmail</div>
+</div>
+
+<h2>2 · Icono de la pestaña (tamaño real)</h2>
+<p class="n">A la izquierda, el bordado. A la derecha, el de un trazo que elegiste el 21 de noviembre.</p>
+<div>
+  <div class="marco"><p class="et" style="padding:10px 12px 0;margin:0;background:#fff">A · Bordado</p>
+    <div class="chrome"><div class="tab on"><img src="logo-bordado/icono-32.png"><span>Psicólogos en Madrid · Symploké</span></div><div class="tab"><img src="logo-bordado/icono-32.png"><span>Ansiedad · Symploké</span></div></div><div class="barra"></div></div>
+  <div class="marco"><p class="et" style="padding:10px 12px 0;margin:0;background:#fff">B · Un trazo (el actual)</p>
+    <div class="chrome"><div class="tab on"><img src="../favicon.svg"><span>Psicólogos en Madrid · Symploké</span></div><div class="tab"><img src="../favicon.svg"><span>Ansiedad · Symploké</span></div></div><div class="barra"></div></div>
+</div>
+<div class="oscuro">
+  <div class="marco"><div class="chrome"><div class="tab on"><img src="logo-bordado/icono-32.png"><span>Psicólogos en Madrid · Symploké</span></div><div class="tab"><img src="logo-bordado/icono-32.png"><span>Ansiedad · Symploké</span></div></div><div class="barra"></div></div>
+  <div class="marco"><div class="chrome"><div class="tab on"><img src="../favicon.svg" style="filter:invert(1)"><span>Psicólogos en Madrid · Symploké</span></div><div class="tab"><img src="../favicon.svg" style="filter:invert(1)"><span>Ansiedad · Symploké</span></div></div><div class="barra"></div></div>
+</div>
+<p class="n">Fila de abajo: Chrome en modo oscuro. Esta misma pestaña de arriba ya lleva el bordado como icono.</p>
+</body>
+</html>
