@@ -1,0 +1,134 @@
+<?php
+/*
+ * Descomprime en la raíz del servidor los web-final-N.zip subidos junto a este archivo (traslado, 2026-12).
+ * Lo genera herramientas/empaquetar-subida.py. Uso (con la clave):
+ *   ?clave=…&paso=info     → versión de PHP, si puede descomprimir, límites de subida, zips presentes
+ *   ?clave=…&paso=simular  → dice qué archivos del servidor se sustituirían, sin escribir nada
+ *   ?clave=…&paso=extraer  → descomprime todos los web-final-*.zip (no escribe .php ni sale de la raíz);
+ *                            antes de sustituir un archivo que ya existía lo copia a /copia-antes-traslado-<clave8>/
+ *   ?clave=…&paso=deshacer → borra lo descomprimido, devuelve los archivos sustituidos y quita carpetas vacías
+ *   ?clave=…&paso=borrar   → borra los zips y este mismo archivo (solo cuando todo esté bien: sin zips no hay deshacer)
+ * BORRARLO EN CUANTO TERMINE LA SUBIDA.
+ */
+header('Content-Type: text/plain; charset=utf-8');
+header('X-Robots-Tag: noindex');
+header('Cache-Control: no-store');
+if (!isset($_GET['clave']) || !hash_equals('__CLAVE__', (string)$_GET['clave'])) {
+    http_response_code(404);
+    exit;
+}
+@set_time_limit(300);
+$raiz = __DIR__;
+$zips = glob($raiz . '/web-final-*.zip');
+sort($zips);
+$paso = isset($_GET['paso']) ? $_GET['paso'] : 'info';
+
+if ($paso === 'info') {
+    echo "PHP ", PHP_VERSION, "\n";
+    echo "ZipArchive: ", class_exists('ZipArchive') ? 'sí' : 'NO', "\n";
+    echo "PharData: ", class_exists('PharData') ? 'sí' : 'NO', "\n";
+    foreach (array('upload_max_filesize', 'post_max_size', 'max_execution_time', 'memory_limit') as $k) {
+        echo $k, " = ", ini_get($k), "\n";
+    }
+    echo "Espacio libre: ", round(@disk_free_space($raiz) / 1e6), " MB\n";
+    echo "Raíz escribible: ", is_writable($raiz) ? 'sí' : 'NO', "\n";
+    echo "Zips presentes (", count($zips), "):\n";
+    foreach ($zips as $z) echo "  ", basename($z), "  ", filesize($z), " bytes\n";
+    echo "Archivos esperados en total: __TOTAL__\n";
+    exit;
+}
+
+$copia = $raiz . '/copia-antes-traslado-' . substr('__CLAVE__', 0, 8);
+
+function leer_zip($zp) {
+    $entradas = array();
+    if (class_exists('ZipArchive')) {
+        $z = new ZipArchive();
+        if ($z->open($zp) !== true) { echo basename($zp), ": NO SE PUEDE ABRIR. No se ha escrito nada de este zip.\n"; exit; }
+        for ($i = 0; $i < $z->numFiles; $i++) {
+            $n = $z->getNameIndex($i);
+            if (substr($n, -1) === '/') continue;
+            $entradas[$n] = $z->getFromIndex($i);
+        }
+        $z->close();
+    } elseif (class_exists('PharData')) {
+        $ph = new PharData($zp);
+        foreach (new RecursiveIteratorIterator($ph) as $f) {
+            $n = ltrim(str_replace('\\', '/', substr($f->getPathname(), strlen('phar://' . $zp))), '/');
+            $entradas[$n] = file_get_contents($f->getPathname());
+        }
+    } else {
+        echo "Este servidor no puede descomprimir (ni ZipArchive ni PharData).\n"; exit;
+    }
+    return $entradas;
+}
+
+function valida($n) {
+    return !($n === '' || $n[0] === '/' || strpos($n, '..') !== false || preg_match('/\.(php\d?|phtml|phar|htaccess)$/i', $n));
+}
+
+if ($paso === 'simular') {
+    $total = 0; $existen = array();
+    foreach ($zips as $zp) foreach (leer_zip($zp) as $n => $d) { $total++; if (file_exists($raiz . '/' . $n)) $existen[] = $n; }
+    echo "Archivos en los zips: $total\nYa existen en el servidor (se sustituirían, con copia): ", count($existen), "\n";
+    foreach ($existen as $e) echo "  $e\n";
+    exit;
+}
+
+if ($paso === 'deshacer') {
+    $borrados = 0; $devueltos = 0; $dirs = array();
+    foreach ($zips as $zp) foreach (leer_zip($zp) as $n => $d) {
+        if (!valida($n)) continue;
+        $dest = $raiz . '/' . $n;
+        if (is_file($copia . '/' . $n)) { if (@copy($copia . '/' . $n, $dest)) $devueltos++; }
+        elseif (is_file($dest) && @unlink($dest)) $borrados++;
+        for ($d2 = dirname($n); $d2 !== '.' && $d2 !== ''; $d2 = dirname($d2)) $dirs[$d2] = true;
+    }
+    $dirs = array_keys($dirs);
+    usort($dirs, function ($a, $b) { return substr_count($b, '/') - substr_count($a, '/'); });
+    $quitadas = 0;
+    foreach ($dirs as $d2) if (@rmdir($raiz . '/' . $d2)) $quitadas++;
+    echo "Borrados: $borrados · devueltos a como estaban: $devueltos · carpetas vacías quitadas: $quitadas\n";
+    echo "Recuerda: si ya pusiste el portero, vuelve a subir el index.php original del WordPress.\n";
+    exit;
+}
+
+if ($paso === 'extraer') {
+    if (!$zips) { echo "No hay zips.\n"; exit; }
+    $escritos = 0; $sobrescritos = array(); $rechazados = array(); $fallos = array();
+    foreach ($zips as $zp) {
+        $entradas = leer_zip($zp);
+        foreach ($entradas as $n => $datos) {
+            $n = str_replace('\\', '/', $n);
+            if (!valida($n)) { $rechazados[] = $n; continue; }
+            $dest = $raiz . '/' . $n;
+            $dir = dirname($dest);
+            if (!is_dir($dir) && !@mkdir($dir, 0755, true)) { $fallos[] = $n . ': no se crea la carpeta'; continue; }
+            if (is_file($dest) && !is_file($copia . '/' . $n)) {
+                @mkdir(dirname($copia . '/' . $n), 0755, true);
+                if (!@copy($dest, $copia . '/' . $n)) { $fallos[] = $n . ': no se pudo copiar el original'; continue; }
+                $sobrescritos[] = $n;
+            }
+            if (@file_put_contents($dest, $datos) === false) { $fallos[] = $n . ': no se escribe'; continue; }
+            @chmod($dest, 0644);
+            $escritos++;
+        }
+        echo basename($zp), ": ", count($entradas), " archivos\n";
+    }
+    echo "\nESCRITOS: $escritos de __TOTAL__\n";
+    echo "YA EXISTÍAN (sustituidos): ", count($sobrescritos), "\n";
+    foreach (array_slice($sobrescritos, 0, 40) as $s) echo "  $s\n";
+    echo "RECHAZADOS: ", count($rechazados), "\n";
+    foreach ($rechazados as $s) echo "  $s\n";
+    echo "FALLOS: ", count($fallos), "\n";
+    foreach ($fallos as $s) echo "  $s\n";
+    echo ($escritos == __TOTAL__ && !$fallos) ? "\nTODO OK\n" : "\nREVISAR\n";
+    exit;
+}
+
+if ($paso === 'borrar') {
+    foreach ($zips as $z) echo basename($z), ": ", @unlink($z) ? 'borrado' : 'NO se pudo borrar', "\n";
+    echo basename(__FILE__), ": ", @unlink(__FILE__) ? 'borrado' : 'NO se pudo borrar', "\n";
+    exit;
+}
+echo "Paso desconocido.\n";
