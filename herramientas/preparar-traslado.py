@@ -95,6 +95,10 @@ def absolutas(t):
     def fija(v):
         if not v or re.match(r'(/|#|[a-z][a-z0-9+.-]*:)', v, re.I):
             return v
+        # dentro de código JavaScript (href="'+href+'"): NO tocar. El 15-12 se le puso una barra delante
+        # y las tarjetas de /terapia/ salieron como //ansiedad/ (= https://ansiedad/). Arreglado el 18-12.
+        if v[0] in '\'"+$' or '+' in v or '{' in v:
+            return v
         return '/' + v[2:] if v.startswith('./') else '/' + v
     t = ATTR.sub(lambda m: m.group(1) + fija(m.group(2)) + m.group(3), t)
     t = re.sub(r'(\ssrcset=")([^"]*)(")', lambda m: m.group(1) + ', '.join(

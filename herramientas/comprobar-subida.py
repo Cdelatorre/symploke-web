@@ -4,11 +4,14 @@ Comprueba desde fuera cómo responde https://tupsicologoenmadrid.es durante el t
 
     python herramientas/comprobar-subida.py extraida   (tras descomprimir: carpetas nuevas servidas; portada aún WordPress)
     python herramientas/comprobar-subida.py final      (tras poner el portero: portada nueva, 404, formulario)
+    python herramientas/comprobar-subida.py identica   (tras CUALQUIER subida: las páginas principales y el código
+                                                        del servidor son idénticos byte a byte a traslado/web-final,
+                                                        que es lo que revisó revisar-web-final.py; ≈ 2 min, despacio)
 
 No cambia nada en el servidor. El formulario se prueba con un envío VACÍO (Contact Form 7 responde
 «validation_failed» y no manda correo).
 """
-import json, random, ssl, string, sys, urllib.error, urllib.request
+import glob, json, os, random, ssl, string, sys, time, urllib.error, urllib.request
 try:
     sys.stdout.reconfigure(encoding='utf-8')
 except Exception:
@@ -19,13 +22,15 @@ fase = sys.argv[1] if len(sys.argv) > 1 else 'final'
 ctx = ssl.create_default_context()
 
 
-def get(path, data=None):
+def get(path, data=None, bruto=False):
     req = urllib.request.Request(D + path, data=data, headers={'User-Agent': 'comprobar-traslado', 'Cache-Control': 'no-cache'})
     try:
         r = urllib.request.urlopen(req, timeout=30, context=ctx)
-        return r.status, r.read().decode('utf-8', 'replace'), r.geturl()
+        b = r.read()
+        return r.status, (b if bruto else b.decode('utf-8', 'replace')), r.geturl()
     except urllib.error.HTTPError as e:
-        return e.code, e.read().decode('utf-8', 'replace'), path
+        b = e.read()
+        return e.code, (b if bruto else b.decode('utf-8', 'replace')), path
 
 
 bien = mal = 0
@@ -41,6 +46,22 @@ def check(nombre, ok, detalle=''):
 NUESTRA = 'comun.css'          # todas las páginas nuevas cargan /comun.css; el WordPress no
 
 print(f'== Comprobando {D} · fase «{fase}» ==')
+if fase == 'identica':
+    # OJO: despacio (3 s entre peticiones) y con user-agent propio; NUNCA fingir Googlebot ni ráfagas (15-12: nos bloquearon la IP)
+    WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'traslado', 'web-final')
+    locales = [os.path.join(WEB, 'index.html')] + sorted(glob.glob(os.path.join(WEB, '*', 'index.html')))
+    locales = [p for p in locales if 'http-equiv="refresh"' not in open(p, encoding='utf-8', errors='replace').read()]
+    locales += sorted(glob.glob(os.path.join(WEB, '*.css')) + glob.glob(os.path.join(WEB, '*.js')) +
+                      glob.glob(os.path.join(WEB, 'maqueta', '*.js')) + glob.glob(os.path.join(WEB, 'vendor', '*.js')) +
+                      glob.glob(os.path.join(WEB, 'fuentes', '*.css')) + [os.path.join(WEB, 'sitemap.xml'), os.path.join(WEB, 'robots.txt')])
+    for p in locales:
+        rel = os.path.relpath(p, WEB).replace(os.sep, '/')
+        ruta = '/' + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+        s, b, _ = get(ruta, bruto=True)
+        check(f'{ruta} igual que en web-final', s == 200 and b == open(p, 'rb').read(), f'código {s}' + ('' if s != 200 else ', CONTENIDO DISTINTO: falta subirlo o se subió otro'))
+        time.sleep(3)
+    print(f'\n{bien} bien, {mal} fallos')
+    sys.exit(1 if mal else 0)
 for p in ['/ansiedad/', '/depresion/', '/pareja/', '/quienes-somos/', '/contacto/', '/privacidad/']:
     s, t, _ = get(p)
     check(f'{p} es la web nueva', s == 200 and NUESTRA in t, f'código {s}')

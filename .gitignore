@@ -15,3 +15,6 @@ traslado/prueba-subida-zip/
 traslado/prueba-subida.zip
 # paquete de subida: lleva la clave del desempaquetador → NUNCA a git (el repo es público)
 traslado/paquete-subida/
+traslado/revision-web-final.txt
+# arreglos sueltos subidos al servidor (copias de web-final, sin noindex)
+traslado/arreglo-*/

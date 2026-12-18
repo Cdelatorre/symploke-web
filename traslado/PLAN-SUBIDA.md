@@ -7,11 +7,17 @@ Método: se suben **6 archivos** con WP File Manager y un programa PHP los desco
 
 ```
 python herramientas/preparar-traslado.py     # web final (≈ 3 min)
-python herramientas/revisar-enlaces.py       # tiene que dar 0 rotos
+python herramientas/revisar-enlaces.py       # tiene que dar 0 rotos (páginas de trabajo)
+python herramientas/revisar-web-final.py     # OBLIGATORIO: tiene que acabar en «TODO BIEN» (la web FINAL, en Chrome)
 python herramientas/empaquetar-subida.py     # 5 zip < 2 MB + desempaquetar-XXXX.php + portero/index.php + CLAVE.txt
 ```
 
 Todo sale en `traslado/paquete-subida/` (fuera de git: lleva la clave). Las direcciones exactas con la clave están en `CLAVE.txt`.
+
+> **Lección del 15-12:** se subió con las tarjetas de /terapia/ rotas (llevaban a «https://ansiedad/»).
+> preparar-traslado.py metía una barra dentro del código JavaScript, y ningún revisor miraba la web FINAL
+> abierta en un navegador. Arreglado el 18-12 y creado `revisar-web-final.py`, que abre cada página de
+> traslado/web-final en Chrome, sigue los enlaces ya resueltos y tiene una página trampa para probarse a sí mismo.
 
 ## Lo que hace Daniel
 
@@ -29,7 +35,8 @@ Todo sale en `traslado/paquete-subida/` (fuera de git: lleva la clave). Las dire
 6. **Extraer**: dirección 2 → tiene que acabar en «TODO OK» (747 de 747).
 7. Comprobar desde aquí: `python herramientas/comprobar-subida.py extraida`.
 8. **Portero**: subir `paquete-subida/portero/index.php` a la raíz, SUSTITUYENDO al index.php del WordPress (el original está guardado en `traslado/index-original-wordpress/index.php`). OPcache tarda hasta 5 min en notarlo.
-9. Comprobar: `python herramientas/comprobar-subida.py final` (portada nueva, 404, /wp-json/, formulario con envío vacío).
+9. Comprobar: `python herramientas/comprobar-subida.py final` (portada nueva, 404, /wp-json/, formulario con envío vacío)
+   y `python herramientas/comprobar-subida.py identica` (lo del servidor = lo revisado, byte a byte; ≈ 2 min).
 10. Una prueba REAL del formulario desde /contacto/ (con el sí de Daniel): tiene que llegar a tupsicologoenmadrid@gmail.com.
 11. **Recoger**: dirección 3 de CLAVE.txt (borra zips y el .php) → desactivar y BORRAR WP File Manager.
 12. **Search Console**: Sitemaps → enviar `sitemap.xml`. Inspeccionar la portada y pedir indexación.
@@ -40,6 +47,14 @@ Todo sale en `traslado/paquete-subida/` (fuera de git: lleva la clave). Las dire
 - Antes del portero: `&paso=deshacer` borra lo descomprimido y devuelve lo sustituido. La web vieja sigue funcionando.
 - Después del portero: subir `traslado/index-original-wordpress/index.php` a la raíz (vuelve el WordPress en la portada) y luego `&paso=deshacer`.
 - `&paso=deshacer` solo funciona mientras los zips sigan en el servidor: no hacer el paso 11 hasta que todo esté bien.
+
+## Subir un arreglo suelto (pocos archivos, después del traslado)
+
+1. Arreglar en web-coine → `preparar-traslado.py` → `revisar-web-final.py` («TODO BIEN»).
+2. `comprobar-subida.py identica`: dice exactamente qué archivos del servidor son distintos → esos son los que se suben.
+3. WordPress → instalar y activar WP File Manager → entrar en la carpeta (p. ej. `terapia/`) → subir el archivo
+   SUSTITUYENDO → desactivar y BORRAR el plugin en la misma sesión (QDQ lo borra solo a los 6-15 min).
+4. `comprobar-subida.py identica` otra vez: todo OK. Y repaso a ojo de esa página, en el móvil también.
 
 ## Después
 
