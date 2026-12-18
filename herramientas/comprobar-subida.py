@@ -23,6 +23,7 @@ ctx = ssl.create_default_context()
 
 
 def get(path, data=None, bruto=False):
+    time.sleep(2)   # nunca ráfagas: el 15-12 el cortafuegos del servidor bloqueó nuestra IP
     req = urllib.request.Request(D + path, data=data, headers={'User-Agent': 'comprobar-traslado', 'Cache-Control': 'no-cache'})
     try:
         r = urllib.request.urlopen(req, timeout=30, context=ctx)

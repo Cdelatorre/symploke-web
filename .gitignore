@@ -18,3 +18,4 @@ traslado/paquete-subida/
 traslado/revision-web-final.txt
 # arreglos sueltos subidos al servidor (copias de web-final, sin noindex)
 traslado/arreglo-*/
+__pycache__/
